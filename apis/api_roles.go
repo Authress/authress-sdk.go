@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // RolesApi Roles service
@@ -20,15 +20,15 @@ type RolesApi struct {
 type ApiCreateRoleRequest struct {
 	ctx            context.Context
 	ThisApiHandler *RolesApi
-	role           *Role
+	role           *models.Role
 }
 
-func (r ApiCreateRoleRequest) Role(role Role) ApiCreateRoleRequest {
+func (r ApiCreateRoleRequest) Role(role models.Role) ApiCreateRoleRequest {
 	r.role = &role
 	return r
 }
 
-func (r ApiCreateRoleRequest) Execute() (*Role, *http.Response, error) {
+func (r ApiCreateRoleRequest) Execute() (*models.Role, *http.Response, error) {
 	return r.ThisApiHandler.CreateRoleExecute(r)
 }
 
@@ -50,12 +50,12 @@ func (a *RolesApi) CreateRole(ctx context.Context) ApiCreateRoleRequest {
 // Execute executes the request
 //
 //	@return Role
-func (a *RolesApi) CreateRoleExecute(r ApiCreateRoleRequest) (*Role, *http.Response, error) {
+func (a *RolesApi) CreateRoleExecute(r ApiCreateRoleRequest) (*models.Role, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Role
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Role
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "RolesApi.CreateRole")
@@ -160,7 +160,7 @@ func (a *RolesApi) DeleteRoleExecute(r ApiDeleteRoleRequest) (*http.Response, er
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "RolesApi.DeleteRole")
@@ -232,7 +232,7 @@ type ApiGetRoleRequest struct {
 	roleId         string
 }
 
-func (r ApiGetRoleRequest) Execute() (*Role, *http.Response, error) {
+func (r ApiGetRoleRequest) Execute() (*models.Role, *http.Response, error) {
 	return r.ThisApiHandler.GetRoleExecute(r)
 }
 
@@ -256,12 +256,12 @@ func (a *RolesApi) GetRole(ctx context.Context, roleId string) ApiGetRoleRequest
 // Execute executes the request
 //
 //	@return Role
-func (a *RolesApi) GetRoleExecute(r ApiGetRoleRequest) (*Role, *http.Response, error) {
+func (a *RolesApi) GetRoleExecute(r ApiGetRoleRequest) (*models.Role, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Role
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Role
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "RolesApi.GetRole")
@@ -362,7 +362,7 @@ func (r ApiGetRolesRequest) Filter(filter string) ApiGetRolesRequest {
 	return r
 }
 
-func (r ApiGetRolesRequest) Execute() (*RoleCollection, *http.Response, error) {
+func (r ApiGetRolesRequest) Execute() (*models.RoleCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetRolesExecute(r)
 }
 
@@ -384,12 +384,12 @@ func (a *RolesApi) GetRoles(ctx context.Context) ApiGetRolesRequest {
 // Execute executes the request
 //
 //	@return RoleCollection
-func (a *RolesApi) GetRolesExecute(r ApiGetRolesRequest) (*RoleCollection, *http.Response, error) {
+func (a *RolesApi) GetRolesExecute(r ApiGetRolesRequest) (*models.RoleCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *RoleCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.RoleCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "RolesApi.GetRoles")
@@ -473,15 +473,15 @@ type ApiUpdateRoleRequest struct {
 	ctx            context.Context
 	ThisApiHandler *RolesApi
 	roleId         string
-	role           *Role
+	role           *models.Role
 }
 
-func (r ApiUpdateRoleRequest) Role(role Role) ApiUpdateRoleRequest {
+func (r ApiUpdateRoleRequest) Role(role models.Role) ApiUpdateRoleRequest {
 	r.role = &role
 	return r
 }
 
-func (r ApiUpdateRoleRequest) Execute() (*Role, *http.Response, error) {
+func (r ApiUpdateRoleRequest) Execute() (*models.Role, *http.Response, error) {
 	return r.ThisApiHandler.UpdateRoleExecute(r)
 }
 
@@ -505,12 +505,12 @@ func (a *RolesApi) UpdateRole(ctx context.Context, roleId string) ApiUpdateRoleR
 // Execute executes the request
 //
 //	@return Role
-func (a *RolesApi) UpdateRoleExecute(r ApiUpdateRoleRequest) (*Role, *http.Response, error) {
+func (a *RolesApi) UpdateRoleExecute(r ApiUpdateRoleRequest) (*models.Role, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Role
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Role
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "RolesApi.UpdateRole")

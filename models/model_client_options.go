@@ -3,18 +3,18 @@ package models
 import (
 	"encoding/json"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the ClientOptions type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ClientOptions{}
+var _ utilities.MappedNullable = &ClientOptions{}
 
 // ClientOptions A set of client specific options
 type ClientOptions struct {
 	// Grant the client access to verify authorization on behalf of any user.
-	GrantUserPermissionsAccess NullableBool `json:"grantUserPermissionsAccess,omitempty"`
+	GrantUserPermissionsAccess utilities.NullableBool `json:"grantUserPermissionsAccess,omitempty"`
 	// Grant the client access to generate oauth tokens on behalf of the Authress account. **Security Warning**: This means that this client can impersonate any user, and should only be used when connecting an existing custom Authorization Server to Authress, when that server does not support a standard OAuth connection.
-	GrantTokenGeneration NullableBool `json:"grantTokenGeneration,omitempty"`
+	GrantTokenGeneration utilities.NullableBool `json:"grantTokenGeneration,omitempty"`
 }
 
 // NewClientOptions instantiates a new ClientOptions object
@@ -24,9 +24,9 @@ type ClientOptions struct {
 func NewClientOptions() *ClientOptions {
 	this := ClientOptions{}
 	var grantUserPermissionsAccess bool = false
-	this.GrantUserPermissionsAccess = *NewNullableBool(&grantUserPermissionsAccess)
+	this.GrantUserPermissionsAccess = *utilities.NewNullableBool(&grantUserPermissionsAccess)
 	var grantTokenGeneration bool = false
-	this.GrantTokenGeneration = *NewNullableBool(&grantTokenGeneration)
+	this.GrantTokenGeneration = *utilities.NewNullableBool(&grantTokenGeneration)
 	return &this
 }
 
@@ -36,15 +36,15 @@ func NewClientOptions() *ClientOptions {
 func NewClientOptionsWithDefaults() *ClientOptions {
 	this := ClientOptions{}
 	var grantUserPermissionsAccess bool = false
-	this.GrantUserPermissionsAccess = *NewNullableBool(&grantUserPermissionsAccess)
+	this.GrantUserPermissionsAccess = *utilities.NewNullableBool(&grantUserPermissionsAccess)
 	var grantTokenGeneration bool = false
-	this.GrantTokenGeneration = *NewNullableBool(&grantTokenGeneration)
+	this.GrantTokenGeneration = *utilities.NewNullableBool(&grantTokenGeneration)
 	return &this
 }
 
 // GetGrantUserPermissionsAccess returns the GrantUserPermissionsAccess field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ClientOptions) GetGrantUserPermissionsAccess() bool {
-	if o == nil || IsNil(o.GrantUserPermissionsAccess.Get()) {
+	if o == nil || utilities.IsNil(o.GrantUserPermissionsAccess.Get()) {
 		var ret bool
 		return ret
 	}
@@ -87,7 +87,7 @@ func (o *ClientOptions) UnsetGrantUserPermissionsAccess() {
 
 // GetGrantTokenGeneration returns the GrantTokenGeneration field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ClientOptions) GetGrantTokenGeneration() bool {
-	if o == nil || IsNil(o.GrantTokenGeneration.Get()) {
+	if o == nil || utilities.IsNil(o.GrantTokenGeneration.Get()) {
 		var ret bool
 		return ret
 	}

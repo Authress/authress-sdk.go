@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Identity type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Identity{}
+var _ utilities.MappedNullable = &Identity{}
 
 // Identity The identifying information which uniquely links a JWT OIDC token to an identity provider
 type Identity struct {
@@ -18,7 +18,7 @@ type Identity struct {
 	// The audience of the JWT token. This can be either an audience for your entire app, or one particular audience for it. If there is more than one audience, multiple identities can be created.
 	Audience string `json:"audience"`
 	// By default, the **sub** claim of the JWT is used to identify the user from this provider. To use an alternate claim or a compound userId resolution, specify an expression. The resolved userId must be the same one that is later used in Authress access records.
-	UserIdExpression NullableString `json:"userIdExpression,omitempty"`
+	UserIdExpression utilities.NullableString `json:"userIdExpression,omitempty"`
 }
 
 type _Identity Identity
@@ -32,7 +32,7 @@ func NewIdentity(issuer string, audience string) *Identity {
 	this.Issuer = issuer
 	this.Audience = audience
 	var userIdExpression string = "{sub}"
-	this.UserIdExpression = *NewNullableString(&userIdExpression)
+	this.UserIdExpression = *utilities.NewNullableString(&userIdExpression)
 	return &this
 }
 
@@ -42,7 +42,7 @@ func NewIdentity(issuer string, audience string) *Identity {
 func NewIdentityWithDefaults() *Identity {
 	this := Identity{}
 	var userIdExpression string = "{sub}"
-	this.UserIdExpression = *NewNullableString(&userIdExpression)
+	this.UserIdExpression = *utilities.NewNullableString(&userIdExpression)
 	return &this
 }
 
@@ -96,7 +96,7 @@ func (o *Identity) SetAudience(v string) {
 
 // GetUserIdExpression returns the UserIdExpression field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Identity) GetUserIdExpression() string {
-	if o == nil || IsNil(o.UserIdExpression.Get()) {
+	if o == nil || utilities.IsNil(o.UserIdExpression.Get()) {
 		var ret string
 		return ret
 	}

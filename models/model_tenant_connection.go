@@ -3,15 +3,15 @@ package models
 import (
 	"encoding/json"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the TenantConnection type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &TenantConnection{}
+var _ utilities.MappedNullable = &TenantConnection{}
 
 // TenantConnection struct for TenantConnection
 type TenantConnection struct {
-	ConnectionId NullableString `json:"connectionId,omitempty"`
+	ConnectionId utilities.NullableString `json:"connectionId,omitempty"`
 }
 
 // NewTenantConnection instantiates a new TenantConnection object
@@ -33,7 +33,7 @@ func NewTenantConnectionWithDefaults() *TenantConnection {
 
 // GetConnectionId returns the ConnectionId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *TenantConnection) GetConnectionId() string {
-	if o == nil || IsNil(o.ConnectionId.Get()) {
+	if o == nil || utilities.IsNil(o.ConnectionId.Get()) {
 		var ret string
 		return ret
 	}

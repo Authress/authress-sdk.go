@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Resource type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Resource{}
+var _ utilities.MappedNullable = &Resource{}
 
 // Resource struct for Resource
 type Resource struct {

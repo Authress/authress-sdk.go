@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Invite type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Invite{}
+var _ utilities.MappedNullable = &Invite{}
 
 // Invite The user invite used to invite users to your application or to Authress as an admin.
 type Invite struct {
@@ -70,7 +70,7 @@ func (o *Invite) SetInviteId(v string) {
 
 // GetDefaultLoginTenantId returns the DefaultLoginTenantId field value if set, zero value otherwise.
 func (o *Invite) GetDefaultLoginTenantId() string {
-	if o == nil || IsNil(o.DefaultLoginTenantId) {
+	if o == nil || utilities.IsNil(o.DefaultLoginTenantId) {
 		var ret string
 		return ret
 	}
@@ -80,7 +80,7 @@ func (o *Invite) GetDefaultLoginTenantId() string {
 // GetDefaultLoginTenantIdOk returns a tuple with the DefaultLoginTenantId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Invite) GetDefaultLoginTenantIdOk() (*string, bool) {
-	if o == nil || IsNil(o.DefaultLoginTenantId) {
+	if o == nil || utilities.IsNil(o.DefaultLoginTenantId) {
 		return nil, false
 	}
 	return &o.DefaultLoginTenantId, true
@@ -88,7 +88,7 @@ func (o *Invite) GetDefaultLoginTenantIdOk() (*string, bool) {
 
 // HasDefaultLoginTenantId returns a boolean if a field has been set.
 func (o *Invite) HasDefaultLoginTenantId() bool {
-	if o != nil && !IsNil(o.DefaultLoginTenantId) {
+	if o != nil && !utilities.IsNil(o.DefaultLoginTenantId) {
 		return true
 	}
 
@@ -102,7 +102,7 @@ func (o *Invite) SetDefaultLoginTenantId(v string) {
 
 // GetLinkedUserId returns the LinkedUserId field value if set, zero value otherwise.
 func (o *Invite) GetLinkedUserId() string {
-	if o == nil || IsNil(o.LinkedUserId) {
+	if o == nil || utilities.IsNil(o.LinkedUserId) {
 		var ret string
 		return ret
 	}
@@ -112,7 +112,7 @@ func (o *Invite) GetLinkedUserId() string {
 // GetLinkedUserIdOk returns a tuple with the LinkedUserId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Invite) GetLinkedUserIdOk() (*string, bool) {
-	if o == nil || IsNil(o.LinkedUserId) {
+	if o == nil || utilities.IsNil(o.LinkedUserId) {
 		return nil, false
 	}
 	return &o.LinkedUserId, true
@@ -120,7 +120,7 @@ func (o *Invite) GetLinkedUserIdOk() (*string, bool) {
 
 // HasLinkedUserId returns a boolean if a field has been set.
 func (o *Invite) HasLinkedUserId() bool {
-	if o != nil && !IsNil(o.LinkedUserId) {
+	if o != nil && !utilities.IsNil(o.LinkedUserId) {
 		return true
 	}
 
@@ -158,7 +158,7 @@ func (o *Invite) SetStatements(v []InviteStatement) {
 
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *Invite) GetLinks() AccountLinks {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		var ret AccountLinks
 		return ret
 	}
@@ -168,7 +168,7 @@ func (o *Invite) GetLinks() AccountLinks {
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Invite) GetLinksOk() (*AccountLinks, bool) {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		return nil, false
 	}
 	return o.Links, true
@@ -176,7 +176,7 @@ func (o *Invite) GetLinksOk() (*AccountLinks, bool) {
 
 // HasLinks returns a boolean if a field has been set.
 func (o *Invite) HasLinks() bool {
-	if o != nil && !IsNil(o.Links) {
+	if o != nil && !utilities.IsNil(o.Links) {
 		return true
 	}
 
@@ -199,14 +199,14 @@ func (o Invite) MarshalJSON() ([]byte, error) {
 func (o Invite) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["inviteId"] = o.InviteId
-	if !IsNil(o.DefaultLoginTenantId) {
+	if !utilities.IsNil(o.DefaultLoginTenantId) {
 		toSerialize["defaultLoginTenantId"] = o.DefaultLoginTenantId
 	}
-	if !IsNil(o.LinkedUserId) {
+	if !utilities.IsNil(o.LinkedUserId) {
 		toSerialize["linkedUserId"] = o.LinkedUserId
 	}
 	toSerialize["statements"] = o.Statements
-	if !IsNil(o.Links) {
+	if !utilities.IsNil(o.Links) {
 		toSerialize["links"] = o.Links
 	}
 	return toSerialize, nil

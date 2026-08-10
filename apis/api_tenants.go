@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // TenantsApi Tenants service
@@ -20,15 +20,15 @@ type TenantsApi struct {
 type ApiCreateTenantRequest struct {
 	ctx            context.Context
 	ThisApiHandler *TenantsApi
-	tenant         *Tenant
+	tenant         *models.Tenant
 }
 
-func (r ApiCreateTenantRequest) Tenant(tenant Tenant) ApiCreateTenantRequest {
+func (r ApiCreateTenantRequest) Tenant(tenant models.Tenant) ApiCreateTenantRequest {
 	r.tenant = &tenant
 	return r
 }
 
-func (r ApiCreateTenantRequest) Execute() (*Tenant, *http.Response, error) {
+func (r ApiCreateTenantRequest) Execute() (*models.Tenant, *http.Response, error) {
 	return r.ThisApiHandler.CreateTenantExecute(r)
 }
 
@@ -50,12 +50,12 @@ func (a *TenantsApi) CreateTenant(ctx context.Context) ApiCreateTenantRequest {
 // Execute executes the request
 //
 //	@return Tenant
-func (a *TenantsApi) CreateTenantExecute(r ApiCreateTenantRequest) (*Tenant, *http.Response, error) {
+func (a *TenantsApi) CreateTenantExecute(r ApiCreateTenantRequest) (*models.Tenant, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Tenant
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Tenant
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "TenantsApi.CreateTenant")
@@ -131,7 +131,7 @@ func (a *TenantsApi) CreateTenantExecute(r ApiCreateTenantRequest) (*Tenant, *ht
 type ApiDeleteTenantRequest struct {
 	ctx            context.Context
 	ThisApiHandler *TenantsApi
-	tenantId       TenantId
+	tenantId       models.TenantId
 }
 
 func (r ApiDeleteTenantRequest) Execute() (*http.Response, error) {
@@ -147,7 +147,7 @@ Delete a tenant. If a connection was created for the tenant then it is deleted a
 	@param tenantId The tenantId.
 	@return ApiDeleteTenantRequest
 */
-func (a *TenantsApi) DeleteTenant(ctx context.Context, tenantId TenantId) ApiDeleteTenantRequest {
+func (a *TenantsApi) DeleteTenant(ctx context.Context, tenantId models.TenantId) ApiDeleteTenantRequest {
 	return ApiDeleteTenantRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -160,7 +160,7 @@ func (a *TenantsApi) DeleteTenantExecute(r ApiDeleteTenantRequest) (*http.Respon
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "TenantsApi.DeleteTenant")
@@ -223,10 +223,10 @@ func (a *TenantsApi) DeleteTenantExecute(r ApiDeleteTenantRequest) (*http.Respon
 type ApiGetTenantRequest struct {
 	ctx            context.Context
 	ThisApiHandler *TenantsApi
-	tenantId       TenantId
+	tenantId       models.TenantId
 }
 
-func (r ApiGetTenantRequest) Execute() (*Tenant, *http.Response, error) {
+func (r ApiGetTenantRequest) Execute() (*models.Tenant, *http.Response, error) {
 	return r.ThisApiHandler.GetTenantExecute(r)
 }
 
@@ -239,7 +239,7 @@ Get the tenant details for an Authress tenant.
 	@param tenantId The tenantId.
 	@return ApiGetTenantRequest
 */
-func (a *TenantsApi) GetTenant(ctx context.Context, tenantId TenantId) ApiGetTenantRequest {
+func (a *TenantsApi) GetTenant(ctx context.Context, tenantId models.TenantId) ApiGetTenantRequest {
 	return ApiGetTenantRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -250,12 +250,12 @@ func (a *TenantsApi) GetTenant(ctx context.Context, tenantId TenantId) ApiGetTen
 // Execute executes the request
 //
 //	@return Tenant
-func (a *TenantsApi) GetTenantExecute(r ApiGetTenantRequest) (*Tenant, *http.Response, error) {
+func (a *TenantsApi) GetTenantExecute(r ApiGetTenantRequest) (*models.Tenant, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Tenant
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Tenant
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "TenantsApi.GetTenant")
@@ -329,7 +329,7 @@ type ApiGetTenantsRequest struct {
 	ThisApiHandler *TenantsApi
 }
 
-func (r ApiGetTenantsRequest) Execute() (*TenantCollection, *http.Response, error) {
+func (r ApiGetTenantsRequest) Execute() (*models.TenantCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetTenantsExecute(r)
 }
 
@@ -351,12 +351,12 @@ func (a *TenantsApi) GetTenants(ctx context.Context) ApiGetTenantsRequest {
 // Execute executes the request
 //
 //	@return TenantCollection
-func (a *TenantsApi) GetTenantsExecute(r ApiGetTenantsRequest) (*TenantCollection, *http.Response, error) {
+func (a *TenantsApi) GetTenantsExecute(r ApiGetTenantsRequest) (*models.TenantCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *TenantCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.TenantCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "TenantsApi.GetTenants")
@@ -427,16 +427,16 @@ func (a *TenantsApi) GetTenantsExecute(r ApiGetTenantsRequest) (*TenantCollectio
 type ApiUpdateTenantRequest struct {
 	ctx            context.Context
 	ThisApiHandler *TenantsApi
-	tenantId       TenantId
-	tenant         *Tenant
+	tenantId       models.TenantId
+	tenant         *models.Tenant
 }
 
-func (r ApiUpdateTenantRequest) Tenant(tenant Tenant) ApiUpdateTenantRequest {
+func (r ApiUpdateTenantRequest) Tenant(tenant models.Tenant) ApiUpdateTenantRequest {
 	r.tenant = &tenant
 	return r
 }
 
-func (r ApiUpdateTenantRequest) Execute() (*Tenant, *http.Response, error) {
+func (r ApiUpdateTenantRequest) Execute() (*models.Tenant, *http.Response, error) {
 	return r.ThisApiHandler.UpdateTenantExecute(r)
 }
 
@@ -449,7 +449,7 @@ Updates the tenants information and linked tenant if it exists.
 	@param tenantId The tenantId.
 	@return ApiUpdateTenantRequest
 */
-func (a *TenantsApi) UpdateTenant(ctx context.Context, tenantId TenantId) ApiUpdateTenantRequest {
+func (a *TenantsApi) UpdateTenant(ctx context.Context, tenantId models.TenantId) ApiUpdateTenantRequest {
 	return ApiUpdateTenantRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -460,12 +460,12 @@ func (a *TenantsApi) UpdateTenant(ctx context.Context, tenantId TenantId) ApiUpd
 // Execute executes the request
 //
 //	@return Tenant
-func (a *TenantsApi) UpdateTenantExecute(r ApiUpdateTenantRequest) (*Tenant, *http.Response, error) {
+func (a *TenantsApi) UpdateTenantExecute(r ApiUpdateTenantRequest) (*models.Tenant, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Tenant
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Tenant
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "TenantsApi.UpdateTenant")

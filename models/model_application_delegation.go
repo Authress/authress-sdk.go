@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the ApplicationDelegation type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ApplicationDelegation{}
+var _ utilities.MappedNullable = &ApplicationDelegation{}
 
 // ApplicationDelegation The delegation response.
 type ApplicationDelegation struct {

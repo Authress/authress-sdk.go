@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the UserIdentityCollection type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &UserIdentityCollection{}
+var _ utilities.MappedNullable = &UserIdentityCollection{}
 
 // UserIdentityCollection A collection of user identities
 type UserIdentityCollection struct {
@@ -66,7 +66,7 @@ func (o *UserIdentityCollection) SetUsers(v []UserIdentity) {
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
 func (o *UserIdentityCollection) GetPagination() Pagination {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		var ret Pagination
 		return ret
 	}
@@ -76,7 +76,7 @@ func (o *UserIdentityCollection) GetPagination() Pagination {
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UserIdentityCollection) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		return nil, false
 	}
 	return o.Pagination, true
@@ -84,7 +84,7 @@ func (o *UserIdentityCollection) GetPaginationOk() (*Pagination, bool) {
 
 // HasPagination returns a boolean if a field has been set.
 func (o *UserIdentityCollection) HasPagination() bool {
-	if o != nil && !IsNil(o.Pagination) {
+	if o != nil && !utilities.IsNil(o.Pagination) {
 		return true
 	}
 
@@ -131,7 +131,7 @@ func (o UserIdentityCollection) MarshalJSON() ([]byte, error) {
 func (o UserIdentityCollection) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["users"] = o.Users
-	if !IsNil(o.Pagination) {
+	if !utilities.IsNil(o.Pagination) {
 		toSerialize["pagination"] = o.Pagination
 	}
 	toSerialize["links"] = o.Links

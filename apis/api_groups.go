@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // GroupsApi Groups service
@@ -21,15 +21,15 @@ type GroupsApi struct {
 type ApiCreateGroupRequest struct {
 	ctx            context.Context
 	ThisApiHandler *GroupsApi
-	group          *Group
+	group          *models.Group
 }
 
-func (r ApiCreateGroupRequest) Group(group Group) ApiCreateGroupRequest {
+func (r ApiCreateGroupRequest) Group(group models.Group) ApiCreateGroupRequest {
 	r.group = &group
 	return r
 }
 
-func (r ApiCreateGroupRequest) Execute() (*Group, *http.Response, error) {
+func (r ApiCreateGroupRequest) Execute() (*models.Group, *http.Response, error) {
 	return r.ThisApiHandler.CreateGroupExecute(r)
 }
 
@@ -51,12 +51,12 @@ func (a *GroupsApi) CreateGroup(ctx context.Context) ApiCreateGroupRequest {
 // Execute executes the request
 //
 //	@return Group
-func (a *GroupsApi) CreateGroupExecute(r ApiCreateGroupRequest) (*Group, *http.Response, error) {
+func (a *GroupsApi) CreateGroupExecute(r ApiCreateGroupRequest) (*models.Group, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Group
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Group
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "GroupsApi.CreateGroup")
@@ -132,7 +132,7 @@ func (a *GroupsApi) CreateGroupExecute(r ApiCreateGroupRequest) (*Group, *http.R
 type ApiDeleteGroupRequest struct {
 	ctx            context.Context
 	ThisApiHandler *GroupsApi
-	groupId        GroupId
+	groupId        models.GroupId
 }
 
 func (r ApiDeleteGroupRequest) Execute() (*http.Response, error) {
@@ -148,7 +148,7 @@ Remove a group, users will lose any role that was assigned through membership of
 	@param groupId The identifier of the group.
 	@return ApiDeleteGroupRequest
 */
-func (a *GroupsApi) DeleteGroup(ctx context.Context, groupId GroupId) ApiDeleteGroupRequest {
+func (a *GroupsApi) DeleteGroup(ctx context.Context, groupId models.GroupId) ApiDeleteGroupRequest {
 	return ApiDeleteGroupRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -161,7 +161,7 @@ func (a *GroupsApi) DeleteGroupExecute(r ApiDeleteGroupRequest) (*http.Response,
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "GroupsApi.DeleteGroup")
@@ -224,10 +224,10 @@ func (a *GroupsApi) DeleteGroupExecute(r ApiDeleteGroupRequest) (*http.Response,
 type ApiGetGroupRequest struct {
 	ctx            context.Context
 	ThisApiHandler *GroupsApi
-	groupId        GroupId
+	groupId        models.GroupId
 }
 
-func (r ApiGetGroupRequest) Execute() (*Group, *http.Response, error) {
+func (r ApiGetGroupRequest) Execute() (*models.Group, *http.Response, error) {
 	return r.ThisApiHandler.GetGroupExecute(r)
 }
 
@@ -240,7 +240,7 @@ A group contains multiple users which can be added to an access record, and shou
 	@param groupId The identifier of the group.
 	@return ApiGetGroupRequest
 */
-func (a *GroupsApi) GetGroup(ctx context.Context, groupId GroupId) ApiGetGroupRequest {
+func (a *GroupsApi) GetGroup(ctx context.Context, groupId models.GroupId) ApiGetGroupRequest {
 	return ApiGetGroupRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -251,12 +251,12 @@ func (a *GroupsApi) GetGroup(ctx context.Context, groupId GroupId) ApiGetGroupRe
 // Execute executes the request
 //
 //	@return Group
-func (a *GroupsApi) GetGroupExecute(r ApiGetGroupRequest) (*Group, *http.Response, error) {
+func (a *GroupsApi) GetGroupExecute(r ApiGetGroupRequest) (*models.Group, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Group
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Group
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "GroupsApi.GetGroup")
@@ -351,7 +351,7 @@ func (r ApiGetGroupsRequest) Filter(filter string) ApiGetGroupsRequest {
 	return r
 }
 
-func (r ApiGetGroupsRequest) Execute() (*GroupCollection, *http.Response, error) {
+func (r ApiGetGroupsRequest) Execute() (*models.GroupCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetGroupsExecute(r)
 }
 
@@ -373,12 +373,12 @@ func (a *GroupsApi) GetGroups(ctx context.Context) ApiGetGroupsRequest {
 // Execute executes the request
 //
 //	@return GroupCollection
-func (a *GroupsApi) GetGroupsExecute(r ApiGetGroupsRequest) (*GroupCollection, *http.Response, error) {
+func (a *GroupsApi) GetGroupsExecute(r ApiGetGroupsRequest) (*models.GroupCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *GroupCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.GroupCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "GroupsApi.GetGroups")
@@ -461,12 +461,12 @@ func (a *GroupsApi) GetGroupsExecute(r ApiGetGroupsRequest) (*GroupCollection, *
 type ApiUpdateGroupRequest struct {
 	ctx               context.Context
 	ThisApiHandler    *GroupsApi
-	groupId           GroupId
-	group             *Group
+	groupId           models.GroupId
+	group             *models.Group
 	ifUnmodifiedSince *time.Time
 }
 
-func (r ApiUpdateGroupRequest) Group(group Group) ApiUpdateGroupRequest {
+func (r ApiUpdateGroupRequest) Group(group models.Group) ApiUpdateGroupRequest {
 	r.group = &group
 	return r
 }
@@ -477,7 +477,7 @@ func (r ApiUpdateGroupRequest) IfUnmodifiedSince(ifUnmodifiedSince time.Time) Ap
 	return r
 }
 
-func (r ApiUpdateGroupRequest) Execute() (*Group, *http.Response, error) {
+func (r ApiUpdateGroupRequest) Execute() (*models.Group, *http.Response, error) {
 	return r.ThisApiHandler.UpdateGroupExecute(r)
 }
 
@@ -490,7 +490,7 @@ Updates a group adding or removing user. Change a group updates the permissions 
 	@param groupId The identifier of the group.
 	@return ApiUpdateGroupRequest
 */
-func (a *GroupsApi) UpdateGroup(ctx context.Context, groupId GroupId) ApiUpdateGroupRequest {
+func (a *GroupsApi) UpdateGroup(ctx context.Context, groupId models.GroupId) ApiUpdateGroupRequest {
 	return ApiUpdateGroupRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -501,12 +501,12 @@ func (a *GroupsApi) UpdateGroup(ctx context.Context, groupId GroupId) ApiUpdateG
 // Execute executes the request
 //
 //	@return Group
-func (a *GroupsApi) UpdateGroupExecute(r ApiUpdateGroupRequest) (*Group, *http.Response, error) {
+func (a *GroupsApi) UpdateGroupExecute(r ApiUpdateGroupRequest) (*models.Group, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Group
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Group
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "GroupsApi.UpdateGroup")

@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the AccessRequest type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &AccessRequest{}
+var _ utilities.MappedNullable = &AccessRequest{}
 
 // AccessRequest The access requested by a user.
 type AccessRequest struct {
@@ -73,7 +73,7 @@ func (o *AccessRequest) SetRequestId(v string) {
 
 // GetLastUpdated returns the LastUpdated field value if set, zero value otherwise.
 func (o *AccessRequest) GetLastUpdated() time.Time {
-	if o == nil || IsNil(o.LastUpdated) {
+	if o == nil || utilities.IsNil(o.LastUpdated) {
 		var ret time.Time
 		return ret
 	}
@@ -83,7 +83,7 @@ func (o *AccessRequest) GetLastUpdated() time.Time {
 // GetLastUpdatedOk returns a tuple with the LastUpdated field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRequest) GetLastUpdatedOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.LastUpdated) {
+	if o == nil || utilities.IsNil(o.LastUpdated) {
 		return nil, false
 	}
 	return o.LastUpdated, true
@@ -91,7 +91,7 @@ func (o *AccessRequest) GetLastUpdatedOk() (*time.Time, bool) {
 
 // HasLastUpdated returns a boolean if a field has been set.
 func (o *AccessRequest) HasLastUpdated() bool {
-	if o != nil && !IsNil(o.LastUpdated) {
+	if o != nil && !utilities.IsNil(o.LastUpdated) {
 		return true
 	}
 
@@ -105,7 +105,7 @@ func (o *AccessRequest) SetLastUpdated(v time.Time) {
 
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *AccessRequest) GetStatus() string {
-	if o == nil || IsNil(o.Status) {
+	if o == nil || utilities.IsNil(o.Status) {
 		var ret string
 		return ret
 	}
@@ -115,7 +115,7 @@ func (o *AccessRequest) GetStatus() string {
 // GetStatusOk returns a tuple with the Status field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRequest) GetStatusOk() (*string, bool) {
-	if o == nil || IsNil(o.Status) {
+	if o == nil || utilities.IsNil(o.Status) {
 		return nil, false
 	}
 	return o.Status, true
@@ -123,7 +123,7 @@ func (o *AccessRequest) GetStatusOk() (*string, bool) {
 
 // HasStatus returns a boolean if a field has been set.
 func (o *AccessRequest) HasStatus() bool {
-	if o != nil && !IsNil(o.Status) {
+	if o != nil && !utilities.IsNil(o.Status) {
 		return true
 	}
 
@@ -161,7 +161,7 @@ func (o *AccessRequest) SetAccess(v AccessTemplate) {
 
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *AccessRequest) GetLinks() AccountLinks {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		var ret AccountLinks
 		return ret
 	}
@@ -171,7 +171,7 @@ func (o *AccessRequest) GetLinks() AccountLinks {
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRequest) GetLinksOk() (*AccountLinks, bool) {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		return nil, false
 	}
 	return o.Links, true
@@ -179,7 +179,7 @@ func (o *AccessRequest) GetLinksOk() (*AccountLinks, bool) {
 
 // HasLinks returns a boolean if a field has been set.
 func (o *AccessRequest) HasLinks() bool {
-	if o != nil && !IsNil(o.Links) {
+	if o != nil && !utilities.IsNil(o.Links) {
 		return true
 	}
 
@@ -204,7 +204,7 @@ func (o *AccessRequest) GetTags() map[string]string {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccessRequest) GetTagsOk() (*map[string]string, bool) {
-	if o == nil || IsNil(o.Tags) {
+	if o == nil || utilities.IsNil(o.Tags) {
 		return nil, false
 	}
 	return &o.Tags, true
@@ -212,7 +212,7 @@ func (o *AccessRequest) GetTagsOk() (*map[string]string, bool) {
 
 // HasTags returns a boolean if a field has been set.
 func (o *AccessRequest) HasTags() bool {
-	if o != nil && IsNil(o.Tags) {
+	if o != nil && utilities.IsNil(o.Tags) {
 		return true
 	}
 
@@ -235,14 +235,14 @@ func (o AccessRequest) MarshalJSON() ([]byte, error) {
 func (o AccessRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["requestId"] = o.RequestId
-	if !IsNil(o.LastUpdated) {
+	if !utilities.IsNil(o.LastUpdated) {
 		toSerialize["lastUpdated"] = o.LastUpdated
 	}
-	if !IsNil(o.Status) {
+	if !utilities.IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
 	toSerialize["access"] = o.Access
-	if !IsNil(o.Links) {
+	if !utilities.IsNil(o.Links) {
 		toSerialize["links"] = o.Links
 	}
 	if o.Tags != nil {

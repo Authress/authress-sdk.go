@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the UserToken type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &UserToken{}
+var _ utilities.MappedNullable = &UserToken{}
 
 // UserToken A JWT token with represents the user.
 type UserToken struct {
@@ -46,7 +46,7 @@ func NewUserTokenWithDefaults() *UserToken {
 
 // GetAccount returns the Account field value if set, zero value otherwise.
 func (o *UserToken) GetAccount() PermissionCollectionAccount {
-	if o == nil || IsNil(o.Account) {
+	if o == nil || utilities.IsNil(o.Account) {
 		var ret PermissionCollectionAccount
 		return ret
 	}
@@ -56,7 +56,7 @@ func (o *UserToken) GetAccount() PermissionCollectionAccount {
 // GetAccountOk returns a tuple with the Account field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UserToken) GetAccountOk() (*PermissionCollectionAccount, bool) {
-	if o == nil || IsNil(o.Account) {
+	if o == nil || utilities.IsNil(o.Account) {
 		return nil, false
 	}
 	return o.Account, true
@@ -64,7 +64,7 @@ func (o *UserToken) GetAccountOk() (*PermissionCollectionAccount, bool) {
 
 // HasAccount returns a boolean if a field has been set.
 func (o *UserToken) HasAccount() bool {
-	if o != nil && !IsNil(o.Account) {
+	if o != nil && !utilities.IsNil(o.Account) {
 		return true
 	}
 
@@ -150,7 +150,7 @@ func (o *UserToken) SetToken(v string) {
 
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *UserToken) GetLinks() AccountLinks {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		var ret AccountLinks
 		return ret
 	}
@@ -160,7 +160,7 @@ func (o *UserToken) GetLinks() AccountLinks {
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UserToken) GetLinksOk() (*AccountLinks, bool) {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		return nil, false
 	}
 	return o.Links, true
@@ -168,7 +168,7 @@ func (o *UserToken) GetLinksOk() (*AccountLinks, bool) {
 
 // HasLinks returns a boolean if a field has been set.
 func (o *UserToken) HasLinks() bool {
-	if o != nil && !IsNil(o.Links) {
+	if o != nil && !utilities.IsNil(o.Links) {
 		return true
 	}
 
@@ -190,13 +190,13 @@ func (o UserToken) MarshalJSON() ([]byte, error) {
 
 func (o UserToken) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Account) {
+	if !utilities.IsNil(o.Account) {
 		toSerialize["account"] = o.Account
 	}
 	toSerialize["userId"] = o.UserId
 	toSerialize["tokenId"] = o.TokenId
 	toSerialize["token"] = o.Token
-	if !IsNil(o.Links) {
+	if !utilities.IsNil(o.Links) {
 		toSerialize["links"] = o.Links
 	}
 	return toSerialize, nil

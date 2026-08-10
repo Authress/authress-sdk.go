@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // ConnectionsApi Connections service
@@ -20,15 +20,15 @@ type ConnectionsApi struct {
 type ApiCreateConnectionRequest struct {
 	ctx            context.Context
 	ThisApiHandler *ConnectionsApi
-	connection     *Connection
+	connection     *models.Connection
 }
 
-func (r ApiCreateConnectionRequest) Connection(connection Connection) ApiCreateConnectionRequest {
+func (r ApiCreateConnectionRequest) Connection(connection models.Connection) ApiCreateConnectionRequest {
 	r.connection = &connection
 	return r
 }
 
-func (r ApiCreateConnectionRequest) Execute() (*Connection, *http.Response, error) {
+func (r ApiCreateConnectionRequest) Execute() (*models.Connection, *http.Response, error) {
 	return r.ThisApiHandler.CreateConnectionExecute(r)
 }
 
@@ -50,12 +50,12 @@ func (a *ConnectionsApi) CreateConnection(ctx context.Context) ApiCreateConnecti
 // Execute executes the request
 //
 //	@return Connection
-func (a *ConnectionsApi) CreateConnectionExecute(r ApiCreateConnectionRequest) (*Connection, *http.Response, error) {
+func (a *ConnectionsApi) CreateConnectionExecute(r ApiCreateConnectionRequest) (*models.Connection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Connection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Connection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.CreateConnection")
@@ -160,7 +160,7 @@ func (a *ConnectionsApi) DeleteConnectionExecute(r ApiDeleteConnectionRequest) (
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.DeleteConnection")
@@ -232,7 +232,7 @@ type ApiGetConnectionRequest struct {
 	connectionId   string
 }
 
-func (r ApiGetConnectionRequest) Execute() (*Connection, *http.Response, error) {
+func (r ApiGetConnectionRequest) Execute() (*models.Connection, *http.Response, error) {
 	return r.ThisApiHandler.GetConnectionExecute(r)
 }
 
@@ -256,12 +256,12 @@ func (a *ConnectionsApi) GetConnection(ctx context.Context, connectionId string)
 // Execute executes the request
 //
 //	@return Connection
-func (a *ConnectionsApi) GetConnectionExecute(r ApiGetConnectionRequest) (*Connection, *http.Response, error) {
+func (a *ConnectionsApi) GetConnectionExecute(r ApiGetConnectionRequest) (*models.Connection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Connection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Connection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.GetConnection")
@@ -340,10 +340,10 @@ type ApiGetConnectionCredentialsRequest struct {
 	ctx            context.Context
 	ThisApiHandler *ConnectionsApi
 	connectionId   string
-	userId         UserId
+	userId         models.UserId
 }
 
-func (r ApiGetConnectionCredentialsRequest) Execute() (*UserConnectionCredentials, *http.Response, error) {
+func (r ApiGetConnectionCredentialsRequest) Execute() (*models.UserConnectionCredentials, *http.Response, error) {
 	return r.ThisApiHandler.GetConnectionCredentialsExecute(r)
 }
 
@@ -357,7 +357,7 @@ Get the credentials for the user that were generated as part of the latest user 
 	@param userId The connection user.
 	@return ApiGetConnectionCredentialsRequest
 */
-func (a *ConnectionsApi) GetConnectionCredentials(ctx context.Context, connectionId string, userId UserId) ApiGetConnectionCredentialsRequest {
+func (a *ConnectionsApi) GetConnectionCredentials(ctx context.Context, connectionId string, userId models.UserId) ApiGetConnectionCredentialsRequest {
 	return ApiGetConnectionCredentialsRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -369,12 +369,12 @@ func (a *ConnectionsApi) GetConnectionCredentials(ctx context.Context, connectio
 // Execute executes the request
 //
 //	@return UserConnectionCredentials
-func (a *ConnectionsApi) GetConnectionCredentialsExecute(r ApiGetConnectionCredentialsRequest) (*UserConnectionCredentials, *http.Response, error) {
+func (a *ConnectionsApi) GetConnectionCredentialsExecute(r ApiGetConnectionCredentialsRequest) (*models.UserConnectionCredentials, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *UserConnectionCredentials
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.UserConnectionCredentials
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.GetConnectionCredentials")
@@ -455,7 +455,7 @@ type ApiGetConnectionsRequest struct {
 	ThisApiHandler *ConnectionsApi
 }
 
-func (r ApiGetConnectionsRequest) Execute() (*ConnectionCollection, *http.Response, error) {
+func (r ApiGetConnectionsRequest) Execute() (*models.ConnectionCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetConnectionsExecute(r)
 }
 
@@ -477,12 +477,12 @@ func (a *ConnectionsApi) GetConnections(ctx context.Context) ApiGetConnectionsRe
 // Execute executes the request
 //
 //	@return ConnectionCollection
-func (a *ConnectionsApi) GetConnectionsExecute(r ApiGetConnectionsRequest) (*ConnectionCollection, *http.Response, error) {
+func (a *ConnectionsApi) GetConnectionsExecute(r ApiGetConnectionsRequest) (*models.ConnectionCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *ConnectionCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.ConnectionCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.GetConnections")
@@ -554,15 +554,15 @@ type ApiUpdateConnectionRequest struct {
 	ctx            context.Context
 	ThisApiHandler *ConnectionsApi
 	connectionId   string
-	connection     *Connection
+	connection     *models.Connection
 }
 
-func (r ApiUpdateConnectionRequest) Connection(connection Connection) ApiUpdateConnectionRequest {
+func (r ApiUpdateConnectionRequest) Connection(connection models.Connection) ApiUpdateConnectionRequest {
 	r.connection = &connection
 	return r
 }
 
-func (r ApiUpdateConnectionRequest) Execute() (*Connection, *http.Response, error) {
+func (r ApiUpdateConnectionRequest) Execute() (*models.Connection, *http.Response, error) {
 	return r.ThisApiHandler.UpdateConnectionExecute(r)
 }
 
@@ -586,12 +586,12 @@ func (a *ConnectionsApi) UpdateConnection(ctx context.Context, connectionId stri
 // Execute executes the request
 //
 //	@return Connection
-func (a *ConnectionsApi) UpdateConnectionExecute(r ApiUpdateConnectionRequest) (*Connection, *http.Response, error) {
+func (a *ConnectionsApi) UpdateConnectionExecute(r ApiUpdateConnectionRequest) (*models.Connection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Connection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Connection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.UpdateConnection")

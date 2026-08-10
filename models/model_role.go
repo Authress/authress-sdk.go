@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Role type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Role{}
+var _ utilities.MappedNullable = &Role{}
 
 // Role The role which contains a list of permissions.
 type Role struct {
@@ -18,7 +18,7 @@ type Role struct {
 	// A helpful name for this role
 	Name string `json:"name"`
 	// A description for when to the user as well as additional information.
-	Description NullableString `json:"description,omitempty"`
+	Description utilities.NullableString `json:"description,omitempty"`
 	// A list of the permissions
 	Permissions []PermissionObject `json:"permissions"`
 }
@@ -46,7 +46,7 @@ func NewRoleWithDefaults() *Role {
 
 // GetRoleId returns the RoleId field value if set, zero value otherwise.
 func (o *Role) GetRoleId() string {
-	if o == nil || IsNil(o.RoleId) {
+	if o == nil || utilities.IsNil(o.RoleId) {
 		var ret string
 		return ret
 	}
@@ -56,7 +56,7 @@ func (o *Role) GetRoleId() string {
 // GetRoleIdOk returns a tuple with the RoleId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Role) GetRoleIdOk() (*string, bool) {
-	if o == nil || IsNil(o.RoleId) {
+	if o == nil || utilities.IsNil(o.RoleId) {
 		return nil, false
 	}
 	return o.RoleId, true
@@ -64,7 +64,7 @@ func (o *Role) GetRoleIdOk() (*string, bool) {
 
 // HasRoleId returns a boolean if a field has been set.
 func (o *Role) HasRoleId() bool {
-	if o != nil && !IsNil(o.RoleId) {
+	if o != nil && !utilities.IsNil(o.RoleId) {
 		return true
 	}
 
@@ -102,7 +102,7 @@ func (o *Role) SetName(v string) {
 
 // GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Role) GetDescription() string {
-	if o == nil || IsNil(o.Description.Get()) {
+	if o == nil || utilities.IsNil(o.Description.Get()) {
 		var ret string
 		return ret
 	}
@@ -177,7 +177,7 @@ func (o Role) MarshalJSON() ([]byte, error) {
 
 func (o Role) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.RoleId) {
+	if !utilities.IsNil(o.RoleId) {
 		toSerialize["roleId"] = o.RoleId
 	}
 	toSerialize["name"] = o.Name

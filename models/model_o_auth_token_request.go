@@ -5,28 +5,28 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the OAuthTokenRequest type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &OAuthTokenRequest{}
+var _ utilities.MappedNullable = &OAuthTokenRequest{}
 
 // OAuthTokenRequest The OAuth 2.1 token request that follows [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749). The properties in the request must be snake_case to follow the standard.
 type OAuthTokenRequest struct {
 	// The client identifier to constrain the token to.
 	ClientId string `json:"client_id"`
 	// The secret associated with the client that authorizes the generation of token it's behalf. (Either the `client_secret` or the `code_verifier` is required)
-	ClientSecret NullableString `json:"client_secret,omitempty"`
+	ClientSecret utilities.NullableString `json:"client_secret,omitempty"`
 	// The code verifier is the the value used in the generation of the OAuth authorization request `code_challenge` property. (Either the `client_secret` or the `code_verifier` is required)
 	CodeVerifier *string `json:"code_verifier,omitempty"`
 	// A suggestion to the token generation which type of credentials are being provided.
 	GrantType *string `json:"grant_type,omitempty"`
 	// When using the user password grant_type, specify the username. Authress recommends this should always be an email address.
-	Username NullableString `json:"username,omitempty"`
+	Username utilities.NullableString `json:"username,omitempty"`
 	// When using the user password grant_type, specify the user's password.
-	Password NullableString `json:"password,omitempty"`
+	Password utilities.NullableString `json:"password,omitempty"`
 	// Enables additional configuration of the grant_type. In the case of user password grant_type, set this to **signup**, to enable the creation of users. Set this to **update**, force update the password associated with the user.
-	LoginType NullableString `json:"loginType,omitempty"`
+	LoginType utilities.NullableString `json:"loginType,omitempty"`
 }
 
 type _OAuthTokenRequest OAuthTokenRequest
@@ -75,7 +75,7 @@ func (o *OAuthTokenRequest) SetClientId(v string) {
 
 // GetClientSecret returns the ClientSecret field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OAuthTokenRequest) GetClientSecret() string {
-	if o == nil || IsNil(o.ClientSecret.Get()) {
+	if o == nil || utilities.IsNil(o.ClientSecret.Get()) {
 		var ret string
 		return ret
 	}
@@ -118,7 +118,7 @@ func (o *OAuthTokenRequest) UnsetClientSecret() {
 
 // GetCodeVerifier returns the CodeVerifier field value if set, zero value otherwise.
 func (o *OAuthTokenRequest) GetCodeVerifier() string {
-	if o == nil || IsNil(o.CodeVerifier) {
+	if o == nil || utilities.IsNil(o.CodeVerifier) {
 		var ret string
 		return ret
 	}
@@ -128,7 +128,7 @@ func (o *OAuthTokenRequest) GetCodeVerifier() string {
 // GetCodeVerifierOk returns a tuple with the CodeVerifier field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *OAuthTokenRequest) GetCodeVerifierOk() (*string, bool) {
-	if o == nil || IsNil(o.CodeVerifier) {
+	if o == nil || utilities.IsNil(o.CodeVerifier) {
 		return nil, false
 	}
 	return o.CodeVerifier, true
@@ -136,7 +136,7 @@ func (o *OAuthTokenRequest) GetCodeVerifierOk() (*string, bool) {
 
 // HasCodeVerifier returns a boolean if a field has been set.
 func (o *OAuthTokenRequest) HasCodeVerifier() bool {
-	if o != nil && !IsNil(o.CodeVerifier) {
+	if o != nil && !utilities.IsNil(o.CodeVerifier) {
 		return true
 	}
 
@@ -150,7 +150,7 @@ func (o *OAuthTokenRequest) SetCodeVerifier(v string) {
 
 // GetGrantType returns the GrantType field value if set, zero value otherwise.
 func (o *OAuthTokenRequest) GetGrantType() string {
-	if o == nil || IsNil(o.GrantType) {
+	if o == nil || utilities.IsNil(o.GrantType) {
 		var ret string
 		return ret
 	}
@@ -160,7 +160,7 @@ func (o *OAuthTokenRequest) GetGrantType() string {
 // GetGrantTypeOk returns a tuple with the GrantType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *OAuthTokenRequest) GetGrantTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.GrantType) {
+	if o == nil || utilities.IsNil(o.GrantType) {
 		return nil, false
 	}
 	return o.GrantType, true
@@ -168,7 +168,7 @@ func (o *OAuthTokenRequest) GetGrantTypeOk() (*string, bool) {
 
 // HasGrantType returns a boolean if a field has been set.
 func (o *OAuthTokenRequest) HasGrantType() bool {
-	if o != nil && !IsNil(o.GrantType) {
+	if o != nil && !utilities.IsNil(o.GrantType) {
 		return true
 	}
 
@@ -182,7 +182,7 @@ func (o *OAuthTokenRequest) SetGrantType(v string) {
 
 // GetUsername returns the Username field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OAuthTokenRequest) GetUsername() string {
-	if o == nil || IsNil(o.Username.Get()) {
+	if o == nil || utilities.IsNil(o.Username.Get()) {
 		var ret string
 		return ret
 	}
@@ -225,7 +225,7 @@ func (o *OAuthTokenRequest) UnsetUsername() {
 
 // GetPassword returns the Password field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OAuthTokenRequest) GetPassword() string {
-	if o == nil || IsNil(o.Password.Get()) {
+	if o == nil || utilities.IsNil(o.Password.Get()) {
 		var ret string
 		return ret
 	}
@@ -268,7 +268,7 @@ func (o *OAuthTokenRequest) UnsetPassword() {
 
 // GetLoginType returns the LoginType field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OAuthTokenRequest) GetLoginType() string {
-	if o == nil || IsNil(o.LoginType.Get()) {
+	if o == nil || utilities.IsNil(o.LoginType.Get()) {
 		var ret string
 		return ret
 	}
@@ -323,10 +323,10 @@ func (o OAuthTokenRequest) ToMap() (map[string]interface{}, error) {
 	if o.ClientSecret.IsSet() {
 		toSerialize["client_secret"] = o.ClientSecret.Get()
 	}
-	if !IsNil(o.CodeVerifier) {
+	if !utilities.IsNil(o.CodeVerifier) {
 		toSerialize["code_verifier"] = o.CodeVerifier
 	}
-	if !IsNil(o.GrantType) {
+	if !utilities.IsNil(o.GrantType) {
 		toSerialize["grant_type"] = o.GrantType
 	}
 	if o.Username.IsSet() {

@@ -3,22 +3,22 @@ package models
 import (
 	"encoding/json"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the IdentityRequest type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &IdentityRequest{}
+var _ utilities.MappedNullable = &IdentityRequest{}
 
 // IdentityRequest Request to link an identity provider's audience and your app's audience with Authress.
 type IdentityRequest struct {
 	// A valid JWT OIDC compliant token which will still pass authentication requests to the identity provider. Must contain a unique audience and issuer.
-	Jwt NullableString `json:"jwt,omitempty"`
+	Jwt utilities.NullableString `json:"jwt,omitempty"`
 	// The issuer of the OAuth OIDC provider's JWTs. This value should match the `iss` claim in the provided tokens exactly.
-	Issuer NullableString `json:"issuer,omitempty"`
+	Issuer utilities.NullableString `json:"issuer,omitempty"`
 	// If the `jwt` token contains more than one valid audience, then the single audience that should associated with Authress. If more than one audience is preferred, repeat this call with each one.
-	PreferredAudience NullableString `json:"preferredAudience,omitempty"`
+	PreferredAudience utilities.NullableString `json:"preferredAudience,omitempty"`
 	// By default, the **sub** claim of the JWT is used to identify the user from this provider. To use an alternate claim or a compound userId resolution, specify an expression. The resolved userId must be the same one that is later used in Authress access records.
-	UserIdExpression NullableString `json:"userIdExpression,omitempty"`
+	UserIdExpression utilities.NullableString `json:"userIdExpression,omitempty"`
 }
 
 // NewIdentityRequest instantiates a new IdentityRequest object
@@ -36,15 +36,15 @@ func NewIdentityRequest() *IdentityRequest {
 func NewIdentityRequestWithDefaults() *IdentityRequest {
 	this := IdentityRequest{}
 	var preferredAudience string = "*"
-	this.PreferredAudience = *NewNullableString(&preferredAudience)
+	this.PreferredAudience = *utilities.NewNullableString(&preferredAudience)
 	var userIdExpression string = "{sub}"
-	this.UserIdExpression = *NewNullableString(&userIdExpression)
+	this.UserIdExpression = *utilities.NewNullableString(&userIdExpression)
 	return &this
 }
 
 // GetJwt returns the Jwt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *IdentityRequest) GetJwt() string {
-	if o == nil || IsNil(o.Jwt.Get()) {
+	if o == nil || utilities.IsNil(o.Jwt.Get()) {
 		var ret string
 		return ret
 	}
@@ -87,7 +87,7 @@ func (o *IdentityRequest) UnsetJwt() {
 
 // GetIssuer returns the Issuer field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *IdentityRequest) GetIssuer() string {
-	if o == nil || IsNil(o.Issuer.Get()) {
+	if o == nil || utilities.IsNil(o.Issuer.Get()) {
 		var ret string
 		return ret
 	}
@@ -130,7 +130,7 @@ func (o *IdentityRequest) UnsetIssuer() {
 
 // GetPreferredAudience returns the PreferredAudience field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *IdentityRequest) GetPreferredAudience() string {
-	if o == nil || IsNil(o.PreferredAudience.Get()) {
+	if o == nil || utilities.IsNil(o.PreferredAudience.Get()) {
 		var ret string
 		return ret
 	}
@@ -173,7 +173,7 @@ func (o *IdentityRequest) UnsetPreferredAudience() {
 
 // GetUserIdExpression returns the UserIdExpression field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *IdentityRequest) GetUserIdExpression() string {
-	if o == nil || IsNil(o.UserIdExpression.Get()) {
+	if o == nil || utilities.IsNil(o.UserIdExpression.Get()) {
 		var ret string
 		return ret
 	}

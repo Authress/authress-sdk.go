@@ -3,11 +3,11 @@ package models
 import (
 	"encoding/json"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Pagination type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Pagination{}
+var _ utilities.MappedNullable = &Pagination{}
 
 // Pagination Details containing how to pagination through the collection. Consists of an optional *next* property that may contain a cursor. Pagination is mutable and the list can change between requests.
 type Pagination struct {
@@ -33,7 +33,7 @@ func NewPaginationWithDefaults() *Pagination {
 
 // GetNext returns the Next field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Pagination) GetNext() PaginationNext {
-	if o == nil || IsNil(o.Next.Get()) {
+	if o == nil || utilities.IsNil(o.Next.Get()) {
 		var ret PaginationNext
 		return ret
 	}

@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // ResourcePermissionsApi ResourcePermissions service
@@ -23,7 +23,7 @@ type ApiGetPermissionedResourceRequest struct {
 	resourceUri    string
 }
 
-func (r ApiGetPermissionedResourceRequest) Execute() (*PermissionedResource, *http.Response, error) {
+func (r ApiGetPermissionedResourceRequest) Execute() (*models.PermissionedResource, *http.Response, error) {
 	return r.ThisApiHandler.GetPermissionedResourceExecute(r)
 }
 
@@ -47,12 +47,12 @@ func (a *ResourcePermissionsApi) GetPermissionedResource(ctx context.Context, re
 // Execute executes the request
 //
 //	@return PermissionedResource
-func (a *ResourcePermissionsApi) GetPermissionedResourceExecute(r ApiGetPermissionedResourceRequest) (*PermissionedResource, *http.Response, error) {
+func (a *ResourcePermissionsApi) GetPermissionedResourceExecute(r ApiGetPermissionedResourceRequest) (*models.PermissionedResource, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *PermissionedResource
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.PermissionedResource
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ResourcePermissionsApi.GetPermissionedResource")
@@ -132,7 +132,7 @@ type ApiGetPermissionedResourcesRequest struct {
 	ThisApiHandler *ResourcePermissionsApi
 }
 
-func (r ApiGetPermissionedResourcesRequest) Execute() (*PermissionedResourceCollection, *http.Response, error) {
+func (r ApiGetPermissionedResourcesRequest) Execute() (*models.PermissionedResourceCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetPermissionedResourcesExecute(r)
 }
 
@@ -154,12 +154,12 @@ func (a *ResourcePermissionsApi) GetPermissionedResources(ctx context.Context) A
 // Execute executes the request
 //
 //	@return PermissionedResourceCollection
-func (a *ResourcePermissionsApi) GetPermissionedResourcesExecute(r ApiGetPermissionedResourcesRequest) (*PermissionedResourceCollection, *http.Response, error) {
+func (a *ResourcePermissionsApi) GetPermissionedResourcesExecute(r ApiGetPermissionedResourcesRequest) (*models.PermissionedResourceCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *PermissionedResourceCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.PermissionedResourceCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ResourcePermissionsApi.GetPermissionedResources")
@@ -247,7 +247,7 @@ func (r ApiGetResourceUsersRequest) Cursor(cursor string) ApiGetResourceUsersReq
 	return r
 }
 
-func (r ApiGetResourceUsersRequest) Execute() (*ResourceUsersCollection, *http.Response, error) {
+func (r ApiGetResourceUsersRequest) Execute() (*models.ResourceUsersCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetResourceUsersExecute(r)
 }
 
@@ -271,12 +271,12 @@ func (a *ResourcePermissionsApi) GetResourceUsers(ctx context.Context, resourceU
 // Execute executes the request
 //
 //	@return ResourceUsersCollection
-func (a *ResourcePermissionsApi) GetResourceUsersExecute(r ApiGetResourceUsersRequest) (*ResourceUsersCollection, *http.Response, error) {
+func (a *ResourcePermissionsApi) GetResourceUsersExecute(r ApiGetResourceUsersRequest) (*models.ResourceUsersCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *ResourceUsersCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.ResourceUsersCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ResourcePermissionsApi.GetResourceUsers")
@@ -364,11 +364,11 @@ type ApiUpdatePermissionedResourceRequest struct {
 	ctx                  context.Context
 	ThisApiHandler       *ResourcePermissionsApi
 	resourceUri          string
-	permissionedResource *PermissionedResource
+	permissionedResource *models.PermissionedResource
 }
 
 // The contents of the permission to set on the resource. Overwrites existing data.
-func (r ApiUpdatePermissionedResourceRequest) PermissionedResource(permissionedResource PermissionedResource) ApiUpdatePermissionedResourceRequest {
+func (r ApiUpdatePermissionedResourceRequest) PermissionedResource(permissionedResource models.PermissionedResource) ApiUpdatePermissionedResourceRequest {
 	r.permissionedResource = &permissionedResource
 	return r
 }
@@ -399,7 +399,7 @@ func (a *ResourcePermissionsApi) UpdatePermissionedResourceExecute(r ApiUpdatePe
 	var (
 		localVarHTTPMethod = http.MethodPut
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ResourcePermissionsApi.UpdatePermissionedResource")

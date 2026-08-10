@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Group type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Group{}
+var _ utilities.MappedNullable = &Group{}
 
 // Group A group of users, which can be added to access records.
 type Group struct {
@@ -53,7 +53,7 @@ func NewGroupWithDefaults() *Group {
 
 // GetGroupId returns the GroupId field value if set, zero value otherwise.
 func (o *Group) GetGroupId() string {
-	if o == nil || IsNil(o.GroupId) {
+	if o == nil || utilities.IsNil(o.GroupId) {
 		var ret string
 		return ret
 	}
@@ -63,7 +63,7 @@ func (o *Group) GetGroupId() string {
 // GetGroupIdOk returns a tuple with the GroupId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Group) GetGroupIdOk() (*string, bool) {
-	if o == nil || IsNil(o.GroupId) {
+	if o == nil || utilities.IsNil(o.GroupId) {
 		return nil, false
 	}
 	return o.GroupId, true
@@ -71,7 +71,7 @@ func (o *Group) GetGroupIdOk() (*string, bool) {
 
 // HasGroupId returns a boolean if a field has been set.
 func (o *Group) HasGroupId() bool {
-	if o != nil && !IsNil(o.GroupId) {
+	if o != nil && !utilities.IsNil(o.GroupId) {
 		return true
 	}
 
@@ -109,7 +109,7 @@ func (o *Group) SetName(v string) {
 
 // GetLastUpdated returns the LastUpdated field value if set, zero value otherwise.
 func (o *Group) GetLastUpdated() time.Time {
-	if o == nil || IsNil(o.LastUpdated) {
+	if o == nil || utilities.IsNil(o.LastUpdated) {
 		var ret time.Time
 		return ret
 	}
@@ -119,7 +119,7 @@ func (o *Group) GetLastUpdated() time.Time {
 // GetLastUpdatedOk returns a tuple with the LastUpdated field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Group) GetLastUpdatedOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.LastUpdated) {
+	if o == nil || utilities.IsNil(o.LastUpdated) {
 		return nil, false
 	}
 	return o.LastUpdated, true
@@ -127,7 +127,7 @@ func (o *Group) GetLastUpdatedOk() (*time.Time, bool) {
 
 // HasLastUpdated returns a boolean if a field has been set.
 func (o *Group) HasLastUpdated() bool {
-	if o != nil && !IsNil(o.LastUpdated) {
+	if o != nil && !utilities.IsNil(o.LastUpdated) {
 		return true
 	}
 
@@ -189,7 +189,7 @@ func (o *Group) SetAdmins(v []User) {
 
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *Group) GetLinks() AccountLinks {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		var ret AccountLinks
 		return ret
 	}
@@ -199,7 +199,7 @@ func (o *Group) GetLinks() AccountLinks {
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Group) GetLinksOk() (*AccountLinks, bool) {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		return nil, false
 	}
 	return o.Links, true
@@ -207,7 +207,7 @@ func (o *Group) GetLinksOk() (*AccountLinks, bool) {
 
 // HasLinks returns a boolean if a field has been set.
 func (o *Group) HasLinks() bool {
-	if o != nil && !IsNil(o.Links) {
+	if o != nil && !utilities.IsNil(o.Links) {
 		return true
 	}
 
@@ -232,7 +232,7 @@ func (o *Group) GetTags() map[string]string {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Group) GetTagsOk() (*map[string]string, bool) {
-	if o == nil || IsNil(o.Tags) {
+	if o == nil || utilities.IsNil(o.Tags) {
 		return nil, false
 	}
 	return &o.Tags, true
@@ -240,7 +240,7 @@ func (o *Group) GetTagsOk() (*map[string]string, bool) {
 
 // HasTags returns a boolean if a field has been set.
 func (o *Group) HasTags() bool {
-	if o != nil && IsNil(o.Tags) {
+	if o != nil && utilities.IsNil(o.Tags) {
 		return true
 	}
 
@@ -262,16 +262,16 @@ func (o Group) MarshalJSON() ([]byte, error) {
 
 func (o Group) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.GroupId) {
+	if !utilities.IsNil(o.GroupId) {
 		toSerialize["groupId"] = o.GroupId
 	}
 	toSerialize["name"] = o.Name
-	if !IsNil(o.LastUpdated) {
+	if !utilities.IsNil(o.LastUpdated) {
 		toSerialize["lastUpdated"] = o.LastUpdated
 	}
 	toSerialize["users"] = o.Users
 	toSerialize["admins"] = o.Admins
-	if !IsNil(o.Links) {
+	if !utilities.IsNil(o.Links) {
 		toSerialize["links"] = o.Links
 	}
 	if o.Tags != nil {

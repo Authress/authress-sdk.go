@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the TokenRequest type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &TokenRequest{}
+var _ utilities.MappedNullable = &TokenRequest{}
 
 // TokenRequest struct for TokenRequest
 type TokenRequest struct {

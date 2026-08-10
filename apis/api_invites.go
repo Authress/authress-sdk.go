@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // InvitesApi Invites service
@@ -20,15 +20,15 @@ type InvitesApi struct {
 type ApiCreateInviteRequest struct {
 	ctx            context.Context
 	ThisApiHandler *InvitesApi
-	invite         *Invite
+	invite         *models.Invite
 }
 
-func (r ApiCreateInviteRequest) Invite(invite Invite) ApiCreateInviteRequest {
+func (r ApiCreateInviteRequest) Invite(invite models.Invite) ApiCreateInviteRequest {
 	r.invite = &invite
 	return r
 }
 
-func (r ApiCreateInviteRequest) Execute() (*Invite, *http.Response, error) {
+func (r ApiCreateInviteRequest) Execute() (*models.Invite, *http.Response, error) {
 	return r.ThisApiHandler.CreateInviteExecute(r)
 }
 
@@ -61,12 +61,12 @@ func (a *InvitesApi) CreateInvite(ctx context.Context) ApiCreateInviteRequest {
 // Execute executes the request
 //
 //	@return Invite
-func (a *InvitesApi) CreateInviteExecute(r ApiCreateInviteRequest) (*Invite, *http.Response, error) {
+func (a *InvitesApi) CreateInviteExecute(r ApiCreateInviteRequest) (*models.Invite, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Invite
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Invite
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "InvitesApi.CreateInvite")
@@ -171,7 +171,7 @@ func (a *InvitesApi) DeleteInviteExecute(r ApiDeleteInviteRequest) (*http.Respon
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "InvitesApi.DeleteInvite")
@@ -243,7 +243,7 @@ type ApiGetInviteRequest struct {
 	inviteId       string
 }
 
-func (r ApiGetInviteRequest) Execute() (*Invite, *http.Response, error) {
+func (r ApiGetInviteRequest) Execute() (*models.Invite, *http.Response, error) {
 	return r.ThisApiHandler.GetInviteExecute(r)
 }
 
@@ -267,12 +267,12 @@ func (a *InvitesApi) GetInvite(ctx context.Context, inviteId string) ApiGetInvit
 // Execute executes the request
 //
 //	@return Invite
-func (a *InvitesApi) GetInviteExecute(r ApiGetInviteRequest) (*Invite, *http.Response, error) {
+func (a *InvitesApi) GetInviteExecute(r ApiGetInviteRequest) (*models.Invite, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Invite
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Invite
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "InvitesApi.GetInvite")
@@ -377,9 +377,9 @@ func (a *InvitesApi) RespondToInvite(ctx context.Context, inviteId string) ApiRe
 // Execute executes the request
 func (a *InvitesApi) RespondToInviteExecute(r ApiRespondToInviteRequest) (*http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPatch
-		localVarPostBody    interface{}
-		formFiles           []FormFile
+		localVarHTTPMethod = http.MethodPatch
+		localVarPostBody   interface{}
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "InvitesApi.RespondToInvite")

@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the AccessRecordAccount type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &AccessRecordAccount{}
+var _ utilities.MappedNullable = &AccessRecordAccount{}
 
 // AccessRecordAccount struct for AccessRecordAccount
 type AccessRecordAccount struct {

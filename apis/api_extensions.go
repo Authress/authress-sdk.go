@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // ExtensionsApi Extensions service
@@ -20,15 +20,15 @@ type ExtensionsApi struct {
 type ApiCreateExtensionRequest struct {
 	ctx            context.Context
 	ThisApiHandler *ExtensionsApi
-	extension      *Extension
+	extension      *models.Extension
 }
 
-func (r ApiCreateExtensionRequest) Extension(extension Extension) ApiCreateExtensionRequest {
+func (r ApiCreateExtensionRequest) Extension(extension models.Extension) ApiCreateExtensionRequest {
 	r.extension = &extension
 	return r
 }
 
-func (r ApiCreateExtensionRequest) Execute() (*Extension, *http.Response, error) {
+func (r ApiCreateExtensionRequest) Execute() (*models.Extension, *http.Response, error) {
 	return r.ThisApiHandler.CreateExtensionExecute(r)
 }
 
@@ -50,12 +50,12 @@ func (a *ExtensionsApi) CreateExtension(ctx context.Context) ApiCreateExtensionR
 // Execute executes the request
 //
 //	@return Extension
-func (a *ExtensionsApi) CreateExtensionExecute(r ApiCreateExtensionRequest) (*Extension, *http.Response, error) {
+func (a *ExtensionsApi) CreateExtensionExecute(r ApiCreateExtensionRequest) (*models.Extension, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Extension
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Extension
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.CreateExtension")
@@ -160,7 +160,7 @@ func (a *ExtensionsApi) DeleteExtensionExecute(r ApiDeleteExtensionRequest) (*ht
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.DeleteExtension")
@@ -232,7 +232,7 @@ type ApiGetExtensionRequest struct {
 	extensionId    string
 }
 
-func (r ApiGetExtensionRequest) Execute() (*Extension, *http.Response, error) {
+func (r ApiGetExtensionRequest) Execute() (*models.Extension, *http.Response, error) {
 	return r.ThisApiHandler.GetExtensionExecute(r)
 }
 
@@ -256,12 +256,12 @@ func (a *ExtensionsApi) GetExtension(ctx context.Context, extensionId string) Ap
 // Execute executes the request
 //
 //	@return Extension
-func (a *ExtensionsApi) GetExtensionExecute(r ApiGetExtensionRequest) (*Extension, *http.Response, error) {
+func (a *ExtensionsApi) GetExtensionExecute(r ApiGetExtensionRequest) (*models.Extension, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Extension
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Extension
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.GetExtension")
@@ -355,7 +355,7 @@ func (r ApiGetExtensionsRequest) Cursor(cursor string) ApiGetExtensionsRequest {
 	return r
 }
 
-func (r ApiGetExtensionsRequest) Execute() (*ExtensionCollection, *http.Response, error) {
+func (r ApiGetExtensionsRequest) Execute() (*models.ExtensionCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetExtensionsExecute(r)
 }
 
@@ -377,12 +377,12 @@ func (a *ExtensionsApi) GetExtensions(ctx context.Context) ApiGetExtensionsReque
 // Execute executes the request
 //
 //	@return ExtensionCollection
-func (a *ExtensionsApi) GetExtensionsExecute(r ApiGetExtensionsRequest) (*ExtensionCollection, *http.Response, error) {
+func (a *ExtensionsApi) GetExtensionsExecute(r ApiGetExtensionsRequest) (*models.ExtensionCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *ExtensionCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.ExtensionCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.GetExtensions")
@@ -492,7 +492,7 @@ func (r ApiLoginRequest) CodeChallengeMethod(codeChallengeMethod string) ApiLogi
 	return r
 }
 
-func (r ApiLoginRequest) Execute() (*OAuthAuthorizeResponse, *http.Response, error) {
+func (r ApiLoginRequest) Execute() (*models.OAuthAuthorizeResponse, *http.Response, error) {
 	return r.ThisApiHandler.LoginExecute(r)
 }
 
@@ -514,12 +514,12 @@ func (a *ExtensionsApi) Login(ctx context.Context) ApiLoginRequest {
 // Execute executes the request
 //
 //	@return OAuthAuthorizeResponse
-func (a *ExtensionsApi) LoginExecute(r ApiLoginRequest) (*OAuthAuthorizeResponse, *http.Response, error) {
+func (a *ExtensionsApi) LoginExecute(r ApiLoginRequest) (*models.OAuthAuthorizeResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *OAuthAuthorizeResponse
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.OAuthAuthorizeResponse
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.Login")
@@ -608,16 +608,16 @@ func (a *ExtensionsApi) LoginExecute(r ApiLoginRequest) (*OAuthAuthorizeResponse
 type ApiRequestTokenRequest struct {
 	ctx               context.Context
 	ThisApiHandler    *ExtensionsApi
-	oAuthTokenRequest *OAuthTokenRequest
+	oAuthTokenRequest *models.OAuthTokenRequest
 }
 
 // The contents of an OAuth token request.
-func (r ApiRequestTokenRequest) OAuthTokenRequest(oAuthTokenRequest OAuthTokenRequest) ApiRequestTokenRequest {
+func (r ApiRequestTokenRequest) OAuthTokenRequest(oAuthTokenRequest models.OAuthTokenRequest) ApiRequestTokenRequest {
 	r.oAuthTokenRequest = &oAuthTokenRequest
 	return r
 }
 
-func (r ApiRequestTokenRequest) Execute() (*OAuthTokenResponse, *http.Response, error) {
+func (r ApiRequestTokenRequest) Execute() (*models.OAuthTokenResponse, *http.Response, error) {
 	return r.ThisApiHandler.RequestTokenExecute(r)
 }
 
@@ -641,12 +641,12 @@ func (a *ExtensionsApi) RequestToken(ctx context.Context) ApiRequestTokenRequest
 // Execute executes the request
 //
 //	@return OAuthTokenResponse
-func (a *ExtensionsApi) RequestTokenExecute(r ApiRequestTokenRequest) (*OAuthTokenResponse, *http.Response, error) {
+func (a *ExtensionsApi) RequestTokenExecute(r ApiRequestTokenRequest) (*models.OAuthTokenResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *OAuthTokenResponse
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.OAuthTokenResponse
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.RequestToken")
@@ -723,15 +723,15 @@ type ApiUpdateExtensionRequest struct {
 	ctx            context.Context
 	ThisApiHandler *ExtensionsApi
 	extensionId    string
-	extension      *Extension
+	extension      *models.Extension
 }
 
-func (r ApiUpdateExtensionRequest) Extension(extension Extension) ApiUpdateExtensionRequest {
+func (r ApiUpdateExtensionRequest) Extension(extension models.Extension) ApiUpdateExtensionRequest {
 	r.extension = &extension
 	return r
 }
 
-func (r ApiUpdateExtensionRequest) Execute() (*Extension, *http.Response, error) {
+func (r ApiUpdateExtensionRequest) Execute() (*models.Extension, *http.Response, error) {
 	return r.ThisApiHandler.UpdateExtensionExecute(r)
 }
 
@@ -755,12 +755,12 @@ func (a *ExtensionsApi) UpdateExtension(ctx context.Context, extensionId string)
 // Execute executes the request
 //
 //	@return Extension
-func (a *ExtensionsApi) UpdateExtensionExecute(r ApiUpdateExtensionRequest) (*Extension, *http.Response, error) {
+func (a *ExtensionsApi) UpdateExtensionExecute(r ApiUpdateExtensionRequest) (*models.Extension, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Extension
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Extension
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.UpdateExtension")

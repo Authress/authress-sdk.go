@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Statement type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Statement{}
+var _ utilities.MappedNullable = &Statement{}
 
 // Statement struct for Statement
 type Statement struct {
@@ -92,7 +92,7 @@ func (o *Statement) SetResources(v []Resource) {
 
 // GetUsers returns the Users field value if set, zero value otherwise.
 func (o *Statement) GetUsers() []User {
-	if o == nil || IsNil(o.Users) {
+	if o == nil || utilities.IsNil(o.Users) {
 		var ret []User
 		return ret
 	}
@@ -102,7 +102,7 @@ func (o *Statement) GetUsers() []User {
 // GetUsersOk returns a tuple with the Users field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Statement) GetUsersOk() ([]User, bool) {
-	if o == nil || IsNil(o.Users) {
+	if o == nil || utilities.IsNil(o.Users) {
 		return nil, false
 	}
 	return o.Users, true
@@ -110,7 +110,7 @@ func (o *Statement) GetUsersOk() ([]User, bool) {
 
 // HasUsers returns a boolean if a field has been set.
 func (o *Statement) HasUsers() bool {
-	if o != nil && !IsNil(o.Users) {
+	if o != nil && !utilities.IsNil(o.Users) {
 		return true
 	}
 
@@ -124,7 +124,7 @@ func (o *Statement) SetUsers(v []User) {
 
 // GetGroups returns the Groups field value if set, zero value otherwise.
 func (o *Statement) GetGroups() []LinkedGroup {
-	if o == nil || IsNil(o.Groups) {
+	if o == nil || utilities.IsNil(o.Groups) {
 		var ret []LinkedGroup
 		return ret
 	}
@@ -134,7 +134,7 @@ func (o *Statement) GetGroups() []LinkedGroup {
 // GetGroupsOk returns a tuple with the Groups field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Statement) GetGroupsOk() ([]LinkedGroup, bool) {
-	if o == nil || IsNil(o.Groups) {
+	if o == nil || utilities.IsNil(o.Groups) {
 		return nil, false
 	}
 	return o.Groups, true
@@ -142,7 +142,7 @@ func (o *Statement) GetGroupsOk() ([]LinkedGroup, bool) {
 
 // HasGroups returns a boolean if a field has been set.
 func (o *Statement) HasGroups() bool {
-	if o != nil && !IsNil(o.Groups) {
+	if o != nil && !utilities.IsNil(o.Groups) {
 		return true
 	}
 
@@ -166,10 +166,10 @@ func (o Statement) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["roles"] = o.Roles
 	toSerialize["resources"] = o.Resources
-	if !IsNil(o.Users) {
+	if !utilities.IsNil(o.Users) {
 		toSerialize["users"] = o.Users
 	}
-	if !IsNil(o.Groups) {
+	if !utilities.IsNil(o.Groups) {
 		toSerialize["groups"] = o.Groups
 	}
 	return toSerialize, nil

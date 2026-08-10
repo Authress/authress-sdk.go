@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the OAuthTokenResponse type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &OAuthTokenResponse{}
+var _ utilities.MappedNullable = &OAuthTokenResponse{}
 
 // OAuthTokenResponse struct for OAuthTokenResponse
 type OAuthTokenResponse struct {

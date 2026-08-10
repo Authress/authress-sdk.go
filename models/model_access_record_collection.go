@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the AccessRecordCollection type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &AccessRecordCollection{}
+var _ utilities.MappedNullable = &AccessRecordCollection{}
 
 // AccessRecordCollection A collection of access records
 type AccessRecordCollection struct {
@@ -66,7 +66,7 @@ func (o *AccessRecordCollection) SetRecords(v []AccessRecord) {
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
 func (o *AccessRecordCollection) GetPagination() Pagination {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		var ret Pagination
 		return ret
 	}
@@ -76,7 +76,7 @@ func (o *AccessRecordCollection) GetPagination() Pagination {
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRecordCollection) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		return nil, false
 	}
 	return o.Pagination, true
@@ -84,7 +84,7 @@ func (o *AccessRecordCollection) GetPaginationOk() (*Pagination, bool) {
 
 // HasPagination returns a boolean if a field has been set.
 func (o *AccessRecordCollection) HasPagination() bool {
-	if o != nil && !IsNil(o.Pagination) {
+	if o != nil && !utilities.IsNil(o.Pagination) {
 		return true
 	}
 
@@ -131,7 +131,7 @@ func (o AccessRecordCollection) MarshalJSON() ([]byte, error) {
 func (o AccessRecordCollection) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["records"] = o.Records
-	if !IsNil(o.Pagination) {
+	if !utilities.IsNil(o.Pagination) {
 		toSerialize["pagination"] = o.Pagination
 	}
 	toSerialize["links"] = o.Links

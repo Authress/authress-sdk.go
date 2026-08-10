@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the IdentityCollection type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &IdentityCollection{}
+var _ utilities.MappedNullable = &IdentityCollection{}
 
 // IdentityCollection struct for IdentityCollection
 type IdentityCollection struct {

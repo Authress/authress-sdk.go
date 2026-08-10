@@ -3,11 +3,11 @@ package models
 import (
 	"encoding/json"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the PermissionCollectionAccount type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &PermissionCollectionAccount{}
+var _ utilities.MappedNullable = &PermissionCollectionAccount{}
 
 // PermissionCollectionAccount struct for PermissionCollectionAccount
 type PermissionCollectionAccount struct {
@@ -33,7 +33,7 @@ func NewPermissionCollectionAccountWithDefaults() *PermissionCollectionAccount {
 
 // GetAccountId returns the AccountId field value if set, zero value otherwise.
 func (o *PermissionCollectionAccount) GetAccountId() string {
-	if o == nil || IsNil(o.AccountId) {
+	if o == nil || utilities.IsNil(o.AccountId) {
 		var ret string
 		return ret
 	}
@@ -43,7 +43,7 @@ func (o *PermissionCollectionAccount) GetAccountId() string {
 // GetAccountIdOk returns a tuple with the AccountId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *PermissionCollectionAccount) GetAccountIdOk() (*string, bool) {
-	if o == nil || IsNil(o.AccountId) {
+	if o == nil || utilities.IsNil(o.AccountId) {
 		return nil, false
 	}
 	return o.AccountId, true
@@ -51,7 +51,7 @@ func (o *PermissionCollectionAccount) GetAccountIdOk() (*string, bool) {
 
 // HasAccountId returns a boolean if a field has been set.
 func (o *PermissionCollectionAccount) HasAccountId() bool {
-	if o != nil && !IsNil(o.AccountId) {
+	if o != nil && !utilities.IsNil(o.AccountId) {
 		return true
 	}
 
@@ -73,7 +73,7 @@ func (o PermissionCollectionAccount) MarshalJSON() ([]byte, error) {
 
 func (o PermissionCollectionAccount) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AccountId) {
+	if !utilities.IsNil(o.AccountId) {
 		toSerialize["accountId"] = o.AccountId
 	}
 	return toSerialize, nil

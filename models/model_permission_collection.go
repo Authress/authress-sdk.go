@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the PermissionCollection type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &PermissionCollection{}
+var _ utilities.MappedNullable = &PermissionCollection{}
 
 // PermissionCollection A collect of permissions that the user has to a resource.
 type PermissionCollection struct {
@@ -42,7 +42,7 @@ func NewPermissionCollectionWithDefaults() *PermissionCollection {
 
 // GetAccount returns the Account field value if set, zero value otherwise.
 func (o *PermissionCollection) GetAccount() PermissionCollectionAccount {
-	if o == nil || IsNil(o.Account) {
+	if o == nil || utilities.IsNil(o.Account) {
 		var ret PermissionCollectionAccount
 		return ret
 	}
@@ -52,7 +52,7 @@ func (o *PermissionCollection) GetAccount() PermissionCollectionAccount {
 // GetAccountOk returns a tuple with the Account field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *PermissionCollection) GetAccountOk() (*PermissionCollectionAccount, bool) {
-	if o == nil || IsNil(o.Account) {
+	if o == nil || utilities.IsNil(o.Account) {
 		return nil, false
 	}
 	return o.Account, true
@@ -60,7 +60,7 @@ func (o *PermissionCollection) GetAccountOk() (*PermissionCollectionAccount, boo
 
 // HasAccount returns a boolean if a field has been set.
 func (o *PermissionCollection) HasAccount() bool {
-	if o != nil && !IsNil(o.Account) {
+	if o != nil && !utilities.IsNil(o.Account) {
 		return true
 	}
 
@@ -130,7 +130,7 @@ func (o PermissionCollection) MarshalJSON() ([]byte, error) {
 
 func (o PermissionCollection) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Account) {
+	if !utilities.IsNil(o.Account) {
 		toSerialize["account"] = o.Account
 	}
 	toSerialize["userId"] = o.UserId

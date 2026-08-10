@@ -22,7 +22,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 type HttpClient struct {
@@ -93,7 +93,7 @@ func parameterValueToString(obj interface{}, key string) string {
 	if reflect.TypeOf(obj).Kind() != reflect.Ptr {
 		return fmt.Sprintf("%v", obj)
 	}
-	var param, ok = obj.(MappedNullable)
+	var param, ok = obj.(utilities.MappedNullable)
 	if !ok {
 		return ""
 	}
@@ -117,7 +117,7 @@ func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix stri
 			value = "invalid"
 
 		case reflect.Struct:
-			if t, ok := obj.(MappedNullable); ok {
+			if t, ok := obj.(utilities.MappedNullable); ok {
 				dataMap, err := t.ToMap()
 				if err != nil {
 					return
@@ -233,7 +233,7 @@ func (c *HttpClient) prepareRequest(
 	headerParams map[string]string,
 	queryParams url.Values,
 	formParams url.Values,
-	formFiles []FormFile) (localVarRequest *http.Request, err error) {
+	formFiles []utilities.FormFile) (localVarRequest *http.Request, err error) {
 
 	var body *bytes.Buffer
 

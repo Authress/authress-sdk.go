@@ -3,16 +3,16 @@ package models
 import (
 	"encoding/json"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the ConnectionUserDataConfiguration type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ConnectionUserDataConfiguration{}
+var _ utilities.MappedNullable = &ConnectionUserDataConfiguration{}
 
 // ConnectionUserDataConfiguration struct for ConnectionUserDataConfiguration
 type ConnectionUserDataConfiguration struct {
 	// User data residency - The data residency to store the user specific data in. To ensure high performance and reliability, set to **null**, or to store the user's data only in one specific region, set the region here. Specifying the region reduces reliability, durability, and performance at the benefit of controlling the locality.
-	Location NullableString `json:"location,omitempty"`
+	Location utilities.NullableString `json:"location,omitempty"`
 }
 
 // NewConnectionUserDataConfiguration instantiates a new ConnectionUserDataConfiguration object
@@ -34,7 +34,7 @@ func NewConnectionUserDataConfigurationWithDefaults() *ConnectionUserDataConfigu
 
 // GetLocation returns the Location field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ConnectionUserDataConfiguration) GetLocation() string {
-	if o == nil || IsNil(o.Location.Get()) {
+	if o == nil || utilities.IsNil(o.Location.Get()) {
 		var ret string
 		return ret
 	}

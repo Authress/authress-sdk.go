@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the ExtensionClient type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ExtensionClient{}
+var _ utilities.MappedNullable = &ExtensionClient{}
 
 // ExtensionClient The extension's client configuration.
 type ExtensionClient struct {
@@ -64,7 +64,7 @@ func (o *ExtensionClient) SetClientId(v string) {
 
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *ExtensionClient) GetLinks() Links {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		var ret Links
 		return ret
 	}
@@ -74,7 +74,7 @@ func (o *ExtensionClient) GetLinks() Links {
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ExtensionClient) GetLinksOk() (*Links, bool) {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		return nil, false
 	}
 	return o.Links, true
@@ -82,7 +82,7 @@ func (o *ExtensionClient) GetLinksOk() (*Links, bool) {
 
 // HasLinks returns a boolean if a field has been set.
 func (o *ExtensionClient) HasLinks() bool {
-	if o != nil && !IsNil(o.Links) {
+	if o != nil && !utilities.IsNil(o.Links) {
 		return true
 	}
 
@@ -105,7 +105,7 @@ func (o ExtensionClient) MarshalJSON() ([]byte, error) {
 func (o ExtensionClient) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["clientId"] = o.ClientId
-	if !IsNil(o.Links) {
+	if !utilities.IsNil(o.Links) {
 		toSerialize["links"] = o.Links
 	}
 	return toSerialize, nil

@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the AccessRequestResponse type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &AccessRequestResponse{}
+var _ utilities.MappedNullable = &AccessRequestResponse{}
 
 // AccessRequestResponse A dynamic body to support request PATCH operations
 type AccessRequestResponse struct {

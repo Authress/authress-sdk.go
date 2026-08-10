@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // ServiceClientsApi ServiceClients service
@@ -20,15 +20,15 @@ type ServiceClientsApi struct {
 type ApiCreateClientRequest struct {
 	ctx            context.Context
 	ThisApiHandler *ServiceClientsApi
-	client         *Client
+	client         *models.Client
 }
 
-func (r ApiCreateClientRequest) Client(client Client) ApiCreateClientRequest {
+func (r ApiCreateClientRequest) Client(client models.Client) ApiCreateClientRequest {
 	r.client = &client
 	return r
 }
 
-func (r ApiCreateClientRequest) Execute() (*Client, *http.Response, error) {
+func (r ApiCreateClientRequest) Execute() (*models.Client, *http.Response, error) {
 	return r.ThisApiHandler.CreateClientExecute(r)
 }
 
@@ -50,12 +50,12 @@ func (a *ServiceClientsApi) CreateClient(ctx context.Context) ApiCreateClientReq
 // Execute executes the request
 //
 //	@return Client
-func (a *ServiceClientsApi) CreateClientExecute(r ApiCreateClientRequest) (*Client, *http.Response, error) {
+func (a *ServiceClientsApi) CreateClientExecute(r ApiCreateClientRequest) (*models.Client, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Client
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Client
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ServiceClientsApi.CreateClient")
@@ -163,7 +163,7 @@ func (a *ServiceClientsApi) DeleteAccessKeyExecute(r ApiDeleteAccessKeyRequest) 
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ServiceClientsApi.DeleteAccessKey")
@@ -268,7 +268,7 @@ func (a *ServiceClientsApi) DeleteClientExecute(r ApiDeleteClientRequest) (*http
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ServiceClientsApi.DeleteClient")
@@ -340,7 +340,7 @@ type ApiGetClientRequest struct {
 	clientId       string
 }
 
-func (r ApiGetClientRequest) Execute() (*Client, *http.Response, error) {
+func (r ApiGetClientRequest) Execute() (*models.Client, *http.Response, error) {
 	return r.ThisApiHandler.GetClientExecute(r)
 }
 
@@ -364,12 +364,12 @@ func (a *ServiceClientsApi) GetClient(ctx context.Context, clientId string) ApiG
 // Execute executes the request
 //
 //	@return Client
-func (a *ServiceClientsApi) GetClientExecute(r ApiGetClientRequest) (*Client, *http.Response, error) {
+func (a *ServiceClientsApi) GetClientExecute(r ApiGetClientRequest) (*models.Client, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Client
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Client
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ServiceClientsApi.GetClient")
@@ -463,7 +463,7 @@ func (r ApiGetClientsRequest) Cursor(cursor string) ApiGetClientsRequest {
 	return r
 }
 
-func (r ApiGetClientsRequest) Execute() (*ClientCollection, *http.Response, error) {
+func (r ApiGetClientsRequest) Execute() (*models.ClientCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetClientsExecute(r)
 }
 
@@ -485,12 +485,12 @@ func (a *ServiceClientsApi) GetClients(ctx context.Context) ApiGetClientsRequest
 // Execute executes the request
 //
 //	@return ClientCollection
-func (a *ServiceClientsApi) GetClientsExecute(r ApiGetClientsRequest) (*ClientCollection, *http.Response, error) {
+func (a *ServiceClientsApi) GetClientsExecute(r ApiGetClientsRequest) (*models.ClientCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *ClientCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.ClientCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ServiceClientsApi.GetClients")
@@ -573,7 +573,7 @@ type ApiRequestAccessKeyRequest struct {
 	clientId       string
 }
 
-func (r ApiRequestAccessKeyRequest) Execute() (*ClientAccessKey, *http.Response, error) {
+func (r ApiRequestAccessKeyRequest) Execute() (*models.ClientAccessKey, *http.Response, error) {
 	return r.ThisApiHandler.RequestAccessKeyExecute(r)
 }
 
@@ -597,12 +597,12 @@ func (a *ServiceClientsApi) RequestAccessKey(ctx context.Context, clientId strin
 // Execute executes the request
 //
 //	@return ClientAccessKey
-func (a *ServiceClientsApi) RequestAccessKeyExecute(r ApiRequestAccessKeyRequest) (*ClientAccessKey, *http.Response, error) {
+func (a *ServiceClientsApi) RequestAccessKeyExecute(r ApiRequestAccessKeyRequest) (*models.ClientAccessKey, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *ClientAccessKey
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.ClientAccessKey
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ServiceClientsApi.RequestAccessKey")
@@ -681,15 +681,15 @@ type ApiUpdateClientRequest struct {
 	ctx            context.Context
 	ThisApiHandler *ServiceClientsApi
 	clientId       string
-	client         *Client
+	client         *models.Client
 }
 
-func (r ApiUpdateClientRequest) Client(client Client) ApiUpdateClientRequest {
+func (r ApiUpdateClientRequest) Client(client models.Client) ApiUpdateClientRequest {
 	r.client = &client
 	return r
 }
 
-func (r ApiUpdateClientRequest) Execute() (*Client, *http.Response, error) {
+func (r ApiUpdateClientRequest) Execute() (*models.Client, *http.Response, error) {
 	return r.ThisApiHandler.UpdateClientExecute(r)
 }
 
@@ -713,12 +713,12 @@ func (a *ServiceClientsApi) UpdateClient(ctx context.Context, clientId string) A
 // Execute executes the request
 //
 //	@return Client
-func (a *ServiceClientsApi) UpdateClientExecute(r ApiUpdateClientRequest) (*Client, *http.Response, error) {
+func (a *ServiceClientsApi) UpdateClientExecute(r ApiUpdateClientRequest) (*models.Client, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Client
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Client
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ServiceClientsApi.UpdateClient")

@@ -6,20 +6,20 @@ import (
 	"fmt"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Extension type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Extension{}
+var _ utilities.MappedNullable = &Extension{}
 
 // Extension struct for Extension
 type Extension struct {
 	ExtensionId string `json:"extensionId"`
 	// The name of the extension. This name is visible in the Authress management portal
-	Name        NullableString        `json:"name,omitempty"`
-	CreatedTime time.Time             `json:"createdTime"`
-	Application *ExtensionApplication `json:"application,omitempty"`
-	Client      ExtensionClient       `json:"client,omitempty"`
+	Name        utilities.NullableString `json:"name,omitempty"`
+	CreatedTime time.Time                `json:"createdTime"`
+	Application *ExtensionApplication    `json:"application,omitempty"`
+	Client      ExtensionClient          `json:"client,omitempty"`
 	// The tags associated with this resource, this property is an map. { key1: value1, key2: value2 }
 	Tags map[string]string `json:"tags,omitempty"`
 }
@@ -71,7 +71,7 @@ func (o *Extension) SetExtensionId(v string) {
 
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Extension) GetName() string {
-	if o == nil || IsNil(o.Name.Get()) {
+	if o == nil || utilities.IsNil(o.Name.Get()) {
 		var ret string
 		return ret
 	}
@@ -138,7 +138,7 @@ func (o *Extension) SetCreatedTime(v time.Time) {
 
 // GetApplication returns the Application field value if set, zero value otherwise.
 func (o *Extension) GetApplication() ExtensionApplication {
-	if o == nil || IsNil(o.Application) {
+	if o == nil || utilities.IsNil(o.Application) {
 		var ret ExtensionApplication
 		return ret
 	}
@@ -148,7 +148,7 @@ func (o *Extension) GetApplication() ExtensionApplication {
 // GetApplicationOk returns a tuple with the Application field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Extension) GetApplicationOk() (*ExtensionApplication, bool) {
-	if o == nil || IsNil(o.Application) {
+	if o == nil || utilities.IsNil(o.Application) {
 		return nil, false
 	}
 	return o.Application, true
@@ -156,7 +156,7 @@ func (o *Extension) GetApplicationOk() (*ExtensionApplication, bool) {
 
 // HasApplication returns a boolean if a field has been set.
 func (o *Extension) HasApplication() bool {
-	if o != nil && !IsNil(o.Application) {
+	if o != nil && !utilities.IsNil(o.Application) {
 		return true
 	}
 
@@ -205,7 +205,7 @@ func (o *Extension) GetTags() map[string]string {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Extension) GetTagsOk() (*map[string]string, bool) {
-	if o == nil || IsNil(o.Tags) {
+	if o == nil || utilities.IsNil(o.Tags) {
 		return nil, false
 	}
 	return &o.Tags, true
@@ -213,7 +213,7 @@ func (o *Extension) GetTagsOk() (*map[string]string, bool) {
 
 // HasTags returns a boolean if a field has been set.
 func (o *Extension) HasTags() bool {
-	if o != nil && IsNil(o.Tags) {
+	if o != nil && utilities.IsNil(o.Tags) {
 		return true
 	}
 
@@ -240,10 +240,10 @@ func (o Extension) ToMap() (map[string]interface{}, error) {
 		toSerialize["name"] = o.Name.Get()
 	}
 	toSerialize["createdTime"] = o.CreatedTime
-	if !IsNil(o.Application) {
+	if !utilities.IsNil(o.Application) {
 		toSerialize["application"] = o.Application
 	}
-	if !IsNil(o.Client) {
+	if !utilities.IsNil(o.Client) {
 		toSerialize["client"] = o.Client
 	}
 	if o.Tags != nil {

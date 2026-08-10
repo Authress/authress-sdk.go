@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the UserRole type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &UserRole{}
+var _ utilities.MappedNullable = &UserRole{}
 
 // UserRole A role with associated role data.
 type UserRole struct {

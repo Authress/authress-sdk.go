@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the RoleCollection type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &RoleCollection{}
+var _ utilities.MappedNullable = &RoleCollection{}
 
 // RoleCollection A collection of roles
 type RoleCollection struct {
@@ -66,7 +66,7 @@ func (o *RoleCollection) SetRoles(v []Role) {
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
 func (o *RoleCollection) GetPagination() Pagination {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		var ret Pagination
 		return ret
 	}
@@ -76,7 +76,7 @@ func (o *RoleCollection) GetPagination() Pagination {
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *RoleCollection) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		return nil, false
 	}
 	return o.Pagination, true
@@ -84,7 +84,7 @@ func (o *RoleCollection) GetPaginationOk() (*Pagination, bool) {
 
 // HasPagination returns a boolean if a field has been set.
 func (o *RoleCollection) HasPagination() bool {
-	if o != nil && !IsNil(o.Pagination) {
+	if o != nil && !utilities.IsNil(o.Pagination) {
 		return true
 	}
 
@@ -131,7 +131,7 @@ func (o RoleCollection) MarshalJSON() ([]byte, error) {
 func (o RoleCollection) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["roles"] = o.Roles
-	if !IsNil(o.Pagination) {
+	if !utilities.IsNil(o.Pagination) {
 		toSerialize["pagination"] = o.Pagination
 	}
 	toSerialize["links"] = o.Links

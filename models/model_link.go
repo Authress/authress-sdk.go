@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Link type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Link{}
+var _ utilities.MappedNullable = &Link{}
 
 // Link A url linking object that complies to application/links+json RFC. Either is an IANA approved link relation or has a custom rel specified.
 type Link struct {
@@ -65,7 +65,7 @@ func (o *Link) SetHref(v string) {
 
 // GetRel returns the Rel field value if set, zero value otherwise.
 func (o *Link) GetRel() string {
-	if o == nil || IsNil(o.Rel) {
+	if o == nil || utilities.IsNil(o.Rel) {
 		var ret string
 		return ret
 	}
@@ -75,7 +75,7 @@ func (o *Link) GetRel() string {
 // GetRelOk returns a tuple with the Rel field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Link) GetRelOk() (*string, bool) {
-	if o == nil || IsNil(o.Rel) {
+	if o == nil || utilities.IsNil(o.Rel) {
 		return nil, false
 	}
 	return o.Rel, true
@@ -83,7 +83,7 @@ func (o *Link) GetRelOk() (*string, bool) {
 
 // HasRel returns a boolean if a field has been set.
 func (o *Link) HasRel() bool {
-	if o != nil && !IsNil(o.Rel) {
+	if o != nil && !utilities.IsNil(o.Rel) {
 		return true
 	}
 
@@ -106,7 +106,7 @@ func (o Link) MarshalJSON() ([]byte, error) {
 func (o Link) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["href"] = o.Href
-	if !IsNil(o.Rel) {
+	if !utilities.IsNil(o.Rel) {
 		toSerialize["rel"] = o.Rel
 	}
 	return toSerialize, nil

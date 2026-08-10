@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the CollectionLinks type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &CollectionLinks{}
+var _ utilities.MappedNullable = &CollectionLinks{}
 
 // CollectionLinks struct for CollectionLinks
 type CollectionLinks struct {
@@ -65,7 +65,7 @@ func (o *CollectionLinks) SetSelf(v Link) {
 
 // GetNext returns the Next field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CollectionLinks) GetNext() Link {
-	if o == nil || IsNil(o.Next.Get()) {
+	if o == nil || utilities.IsNil(o.Next.Get()) {
 		var ret Link
 		return ret
 	}

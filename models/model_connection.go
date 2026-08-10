@@ -4,28 +4,28 @@ import (
 	"encoding/json"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Connection type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Connection{}
+var _ utilities.MappedNullable = &Connection{}
 
 // Connection struct for Connection
 type Connection struct {
-	Type         *string        `json:"type,omitempty"`
-	ConnectionId NullableString `json:"connectionId,omitempty"`
+	Type         *string                  `json:"type,omitempty"`
+	ConnectionId utilities.NullableString `json:"connectionId,omitempty"`
 	// Authorization URL of the provider (where the user logs in). For OAuth this is the authorization URL, for SAML, this is the **SSO URL**.
 	AuthenticationUrl *string `json:"authenticationUrl,omitempty"`
 	// The token exchange url (where we validate the token).
-	TokenUrl NullableString `json:"tokenUrl,omitempty"`
+	TokenUrl utilities.NullableString `json:"tokenUrl,omitempty"`
 	// The unique identifier tied to the provider's domain used for TLS verification. In OAuth, this is the JWT **iss** property. in SAML this is the **Entity ID**.
-	IssuerUrl NullableString `json:"issuerUrl,omitempty"`
+	IssuerUrl utilities.NullableString `json:"issuerUrl,omitempty"`
 	// The Provider's SAML public certificate which can be used to verify the signature in signed SAML assertions from the provider.
-	ProviderCertificate NullableString `json:"providerCertificate,omitempty"`
+	ProviderCertificate utilities.NullableString `json:"providerCertificate,omitempty"`
 	// Provider's client ID used to verify the token
-	ClientId NullableString `json:"clientId,omitempty"`
+	ClientId utilities.NullableString `json:"clientId,omitempty"`
 	// Provider's client secret used to verify the token
-	ClientSecret                NullableString                                `json:"clientSecret,omitempty"`
+	ClientSecret                utilities.NullableString                      `json:"clientSecret,omitempty"`
 	UserDataConfiguration       NullableConnectionUserDataConfiguration       `json:"userDataConfiguration,omitempty"`
 	Data                        NullableConnectionData                        `json:"data,omitempty"`
 	DefaultConnectionProperties NullableConnectionDefaultConnectionProperties `json:"defaultConnectionProperties,omitempty"`
@@ -57,7 +57,7 @@ func NewConnectionWithDefaults() *Connection {
 
 // GetType returns the Type field value if set, zero value otherwise.
 func (o *Connection) GetType() string {
-	if o == nil || IsNil(o.Type) {
+	if o == nil || utilities.IsNil(o.Type) {
 		var ret string
 		return ret
 	}
@@ -67,7 +67,7 @@ func (o *Connection) GetType() string {
 // GetTypeOk returns a tuple with the Type field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Connection) GetTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil || utilities.IsNil(o.Type) {
 		return nil, false
 	}
 	return o.Type, true
@@ -75,7 +75,7 @@ func (o *Connection) GetTypeOk() (*string, bool) {
 
 // HasType returns a boolean if a field has been set.
 func (o *Connection) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
+	if o != nil && !utilities.IsNil(o.Type) {
 		return true
 	}
 
@@ -89,7 +89,7 @@ func (o *Connection) SetType(v string) {
 
 // GetConnectionId returns the ConnectionId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Connection) GetConnectionId() string {
-	if o == nil || IsNil(o.ConnectionId.Get()) {
+	if o == nil || utilities.IsNil(o.ConnectionId.Get()) {
 		var ret string
 		return ret
 	}
@@ -132,7 +132,7 @@ func (o *Connection) UnsetConnectionId() {
 
 // GetAuthenticationUrl returns the AuthenticationUrl field value if set, zero value otherwise.
 func (o *Connection) GetAuthenticationUrl() string {
-	if o == nil || IsNil(o.AuthenticationUrl) {
+	if o == nil || utilities.IsNil(o.AuthenticationUrl) {
 		var ret string
 		return ret
 	}
@@ -142,7 +142,7 @@ func (o *Connection) GetAuthenticationUrl() string {
 // GetAuthenticationUrlOk returns a tuple with the AuthenticationUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Connection) GetAuthenticationUrlOk() (*string, bool) {
-	if o == nil || IsNil(o.AuthenticationUrl) {
+	if o == nil || utilities.IsNil(o.AuthenticationUrl) {
 		return nil, false
 	}
 	return o.AuthenticationUrl, true
@@ -150,7 +150,7 @@ func (o *Connection) GetAuthenticationUrlOk() (*string, bool) {
 
 // HasAuthenticationUrl returns a boolean if a field has been set.
 func (o *Connection) HasAuthenticationUrl() bool {
-	if o != nil && !IsNil(o.AuthenticationUrl) {
+	if o != nil && !utilities.IsNil(o.AuthenticationUrl) {
 		return true
 	}
 
@@ -164,7 +164,7 @@ func (o *Connection) SetAuthenticationUrl(v string) {
 
 // GetTokenUrl returns the TokenUrl field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Connection) GetTokenUrl() string {
-	if o == nil || IsNil(o.TokenUrl.Get()) {
+	if o == nil || utilities.IsNil(o.TokenUrl.Get()) {
 		var ret string
 		return ret
 	}
@@ -207,7 +207,7 @@ func (o *Connection) UnsetTokenUrl() {
 
 // GetIssuerUrl returns the IssuerUrl field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Connection) GetIssuerUrl() string {
-	if o == nil || IsNil(o.IssuerUrl.Get()) {
+	if o == nil || utilities.IsNil(o.IssuerUrl.Get()) {
 		var ret string
 		return ret
 	}
@@ -250,7 +250,7 @@ func (o *Connection) UnsetIssuerUrl() {
 
 // GetProviderCertificate returns the ProviderCertificate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Connection) GetProviderCertificate() string {
-	if o == nil || IsNil(o.ProviderCertificate.Get()) {
+	if o == nil || utilities.IsNil(o.ProviderCertificate.Get()) {
 		var ret string
 		return ret
 	}
@@ -293,7 +293,7 @@ func (o *Connection) UnsetProviderCertificate() {
 
 // GetClientId returns the ClientId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Connection) GetClientId() string {
-	if o == nil || IsNil(o.ClientId.Get()) {
+	if o == nil || utilities.IsNil(o.ClientId.Get()) {
 		var ret string
 		return ret
 	}
@@ -336,7 +336,7 @@ func (o *Connection) UnsetClientId() {
 
 // GetClientSecret returns the ClientSecret field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Connection) GetClientSecret() string {
-	if o == nil || IsNil(o.ClientSecret.Get()) {
+	if o == nil || utilities.IsNil(o.ClientSecret.Get()) {
 		var ret string
 		return ret
 	}
@@ -379,7 +379,7 @@ func (o *Connection) UnsetClientSecret() {
 
 // GetUserDataConfiguration returns the UserDataConfiguration field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Connection) GetUserDataConfiguration() ConnectionUserDataConfiguration {
-	if o == nil || IsNil(o.UserDataConfiguration.Get()) {
+	if o == nil || utilities.IsNil(o.UserDataConfiguration.Get()) {
 		var ret ConnectionUserDataConfiguration
 		return ret
 	}
@@ -422,7 +422,7 @@ func (o *Connection) UnsetUserDataConfiguration() {
 
 // GetData returns the Data field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Connection) GetData() ConnectionData {
-	if o == nil || IsNil(o.Data.Get()) {
+	if o == nil || utilities.IsNil(o.Data.Get()) {
 		var ret ConnectionData
 		return ret
 	}
@@ -465,7 +465,7 @@ func (o *Connection) UnsetData() {
 
 // GetDefaultConnectionProperties returns the DefaultConnectionProperties field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Connection) GetDefaultConnectionProperties() ConnectionDefaultConnectionProperties {
-	if o == nil || IsNil(o.DefaultConnectionProperties.Get()) {
+	if o == nil || utilities.IsNil(o.DefaultConnectionProperties.Get()) {
 		var ret ConnectionDefaultConnectionProperties
 		return ret
 	}
@@ -508,7 +508,7 @@ func (o *Connection) UnsetDefaultConnectionProperties() {
 
 // GetCreatedTime returns the CreatedTime field value if set, zero value otherwise.
 func (o *Connection) GetCreatedTime() time.Time {
-	if o == nil || IsNil(o.CreatedTime) {
+	if o == nil || utilities.IsNil(o.CreatedTime) {
 		var ret time.Time
 		return ret
 	}
@@ -518,7 +518,7 @@ func (o *Connection) GetCreatedTime() time.Time {
 // GetCreatedTimeOk returns a tuple with the CreatedTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Connection) GetCreatedTimeOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.CreatedTime) {
+	if o == nil || utilities.IsNil(o.CreatedTime) {
 		return nil, false
 	}
 	return o.CreatedTime, true
@@ -526,7 +526,7 @@ func (o *Connection) GetCreatedTimeOk() (*time.Time, bool) {
 
 // HasCreatedTime returns a boolean if a field has been set.
 func (o *Connection) HasCreatedTime() bool {
-	if o != nil && !IsNil(o.CreatedTime) {
+	if o != nil && !utilities.IsNil(o.CreatedTime) {
 		return true
 	}
 
@@ -551,7 +551,7 @@ func (o *Connection) GetTags() map[string]string {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Connection) GetTagsOk() (*map[string]string, bool) {
-	if o == nil || IsNil(o.Tags) {
+	if o == nil || utilities.IsNil(o.Tags) {
 		return nil, false
 	}
 	return &o.Tags, true
@@ -559,7 +559,7 @@ func (o *Connection) GetTagsOk() (*map[string]string, bool) {
 
 // HasTags returns a boolean if a field has been set.
 func (o *Connection) HasTags() bool {
-	if o != nil && IsNil(o.Tags) {
+	if o != nil && utilities.IsNil(o.Tags) {
 		return true
 	}
 
@@ -581,13 +581,13 @@ func (o Connection) MarshalJSON() ([]byte, error) {
 
 func (o Connection) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Type) {
+	if !utilities.IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
 	if o.ConnectionId.IsSet() {
 		toSerialize["connectionId"] = o.ConnectionId.Get()
 	}
-	if !IsNil(o.AuthenticationUrl) {
+	if !utilities.IsNil(o.AuthenticationUrl) {
 		toSerialize["authenticationUrl"] = o.AuthenticationUrl
 	}
 	if o.TokenUrl.IsSet() {
@@ -614,7 +614,7 @@ func (o Connection) ToMap() (map[string]interface{}, error) {
 	if o.DefaultConnectionProperties.IsSet() {
 		toSerialize["defaultConnectionProperties"] = o.DefaultConnectionProperties.Get()
 	}
-	if !IsNil(o.CreatedTime) {
+	if !utilities.IsNil(o.CreatedTime) {
 		toSerialize["createdTime"] = o.CreatedTime
 	}
 	if o.Tags != nil {

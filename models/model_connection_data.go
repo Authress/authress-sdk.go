@@ -3,24 +3,24 @@ package models
 import (
 	"encoding/json"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the ConnectionData type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ConnectionData{}
+var _ utilities.MappedNullable = &ConnectionData{}
 
 // ConnectionData struct for ConnectionData
 type ConnectionData struct {
 	// The name of this connection when displayed in the Authress management portal
-	Name NullableString `json:"name,omitempty"`
+	Name utilities.NullableString `json:"name,omitempty"`
 	// URL encode OAuth token parameters - Some authentication APIs don't support JSON, in these cases enable the url encoded form data parameters.
-	SupportedContentType NullableString `json:"supportedContentType,omitempty"`
+	SupportedContentType utilities.NullableString `json:"supportedContentType,omitempty"`
 	// By default, the **sub** claim of the JWT is used to identify the user from this provider. However, not all providers are OpenID compliant. Here you can provide an optional user data endpoint to fetch additional user profile information and an expression to identify a new user ID from available properties.
-	OidcUserEndpointUrl NullableString `json:"oidcUserEndpointUrl,omitempty"`
+	OidcUserEndpointUrl utilities.NullableString `json:"oidcUserEndpointUrl,omitempty"`
 	// By default, the **sub** claim of the JWT is used to identify the user from this provider. However, not all providers are OpenID compliant. Here you can provide an optional user expression to identify a new user ID from available properties found from the oidcUserEndpointUrl. (The default is **{sub}**, any claims may be used.)
-	UserIdExpression NullableString `json:"userIdExpression,omitempty"`
+	UserIdExpression utilities.NullableString `json:"userIdExpression,omitempty"`
 	// Authress generates unique user IDs for every user, however if you trust your identity provider to handle unique ID generate across **ALL customers**, then it is safe to reuse the user ID from the provider.
-	TrustIdentityUserId NullableBool `json:"trustIdentityUserId,omitempty"`
+	TrustIdentityUserId utilities.NullableBool `json:"trustIdentityUserId,omitempty"`
 }
 
 // NewConnectionData instantiates a new ConnectionData object
@@ -30,11 +30,11 @@ type ConnectionData struct {
 func NewConnectionData() *ConnectionData {
 	this := ConnectionData{}
 	var supportedContentType SUPPORTED_CONTENT_TYPE = "application/json"
-	this.SupportedContentType = *NewNullableString(&supportedContentType)
+	this.SupportedContentType = *utilities.NewNullableString(&supportedContentType)
 	var userIdExpression string = "{sub}"
-	this.UserIdExpression = *NewNullableString(&userIdExpression)
+	this.UserIdExpression = *utilities.NewNullableString(&userIdExpression)
 	var trustIdentityUserId bool = false
-	this.TrustIdentityUserId = *NewNullableBool(&trustIdentityUserId)
+	this.TrustIdentityUserId = *utilities.NewNullableBool(&trustIdentityUserId)
 	return &this
 }
 
@@ -44,17 +44,17 @@ func NewConnectionData() *ConnectionData {
 func NewConnectionDataWithDefaults() *ConnectionData {
 	this := ConnectionData{}
 	var supportedContentType SUPPORTED_CONTENT_TYPE = "application/json"
-	this.SupportedContentType = *NewNullableString(&supportedContentType)
+	this.SupportedContentType = *utilities.NewNullableString(&supportedContentType)
 	var userIdExpression string = "{sub}"
-	this.UserIdExpression = *NewNullableString(&userIdExpression)
+	this.UserIdExpression = *utilities.NewNullableString(&userIdExpression)
 	var trustIdentityUserId bool = false
-	this.TrustIdentityUserId = *NewNullableBool(&trustIdentityUserId)
+	this.TrustIdentityUserId = *utilities.NewNullableBool(&trustIdentityUserId)
 	return &this
 }
 
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ConnectionData) GetName() string {
-	if o == nil || IsNil(o.Name.Get()) {
+	if o == nil || utilities.IsNil(o.Name.Get()) {
 		var ret string
 		return ret
 	}
@@ -97,7 +97,7 @@ func (o *ConnectionData) UnsetName() {
 
 // GetSupportedContentType returns the SupportedContentType field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ConnectionData) GetSupportedContentType() string {
-	if o == nil || IsNil(o.SupportedContentType.Get()) {
+	if o == nil || utilities.IsNil(o.SupportedContentType.Get()) {
 		var ret string
 		return ret
 	}
@@ -140,7 +140,7 @@ func (o *ConnectionData) UnsetSupportedContentType() {
 
 // GetOidcUserEndpointUrl returns the OidcUserEndpointUrl field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ConnectionData) GetOidcUserEndpointUrl() string {
-	if o == nil || IsNil(o.OidcUserEndpointUrl.Get()) {
+	if o == nil || utilities.IsNil(o.OidcUserEndpointUrl.Get()) {
 		var ret string
 		return ret
 	}
@@ -183,7 +183,7 @@ func (o *ConnectionData) UnsetOidcUserEndpointUrl() {
 
 // GetUserIdExpression returns the UserIdExpression field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ConnectionData) GetUserIdExpression() string {
-	if o == nil || IsNil(o.UserIdExpression.Get()) {
+	if o == nil || utilities.IsNil(o.UserIdExpression.Get()) {
 		var ret string
 		return ret
 	}
@@ -226,7 +226,7 @@ func (o *ConnectionData) UnsetUserIdExpression() {
 
 // GetTrustIdentityUserId returns the TrustIdentityUserId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ConnectionData) GetTrustIdentityUserId() bool {
-	if o == nil || IsNil(o.TrustIdentityUserId.Get()) {
+	if o == nil || utilities.IsNil(o.TrustIdentityUserId.Get()) {
 		var ret bool
 		return ret
 	}

@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the PaginationNext type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &PaginationNext{}
+var _ utilities.MappedNullable = &PaginationNext{}
 
 // PaginationNext A reference to the next page in the collection, pass the cursor as a query parameter in the subsequent request to get the next page.
 type PaginationNext struct {

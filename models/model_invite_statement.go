@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Statement type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &InviteStatement{}
+var _ utilities.MappedNullable = &InviteStatement{}
 
 // InviteStatement struct for InviteStatement
 type InviteStatement struct {

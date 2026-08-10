@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the UserConnectionCredentials type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &UserConnectionCredentials{}
+var _ utilities.MappedNullable = &UserConnectionCredentials{}
 
 // UserConnectionCredentials The user credentials for this connection which can be used to access the connection provider APIs.
 type UserConnectionCredentials struct {

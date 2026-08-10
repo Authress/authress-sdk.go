@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the PermissionedResourceCollection type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &PermissionedResourceCollection{}
+var _ utilities.MappedNullable = &PermissionedResourceCollection{}
 
 // PermissionedResourceCollection A collection of resource permissions that have been defined.
 type PermissionedResourceCollection struct {
@@ -65,7 +65,7 @@ func (o *PermissionedResourceCollection) SetResources(v []PermissionedResource) 
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
 func (o *PermissionedResourceCollection) GetPagination() Pagination {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		var ret Pagination
 		return ret
 	}
@@ -75,7 +75,7 @@ func (o *PermissionedResourceCollection) GetPagination() Pagination {
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *PermissionedResourceCollection) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		return nil, false
 	}
 	return o.Pagination, true
@@ -83,7 +83,7 @@ func (o *PermissionedResourceCollection) GetPaginationOk() (*Pagination, bool) {
 
 // HasPagination returns a boolean if a field has been set.
 func (o *PermissionedResourceCollection) HasPagination() bool {
-	if o != nil && !IsNil(o.Pagination) {
+	if o != nil && !utilities.IsNil(o.Pagination) {
 		return true
 	}
 
@@ -130,7 +130,7 @@ func (o PermissionedResourceCollection) MarshalJSON() ([]byte, error) {
 func (o PermissionedResourceCollection) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["resources"] = o.Resources
-	if !IsNil(o.Pagination) {
+	if !utilities.IsNil(o.Pagination) {
 		toSerialize["pagination"] = o.Pagination
 	}
 	toSerialize["links"] = o.Links

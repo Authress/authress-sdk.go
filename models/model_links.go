@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Links type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Links{}
+var _ utilities.MappedNullable = &Links{}
 
 // Links struct for Links
 type Links struct {

@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // UsersApi Users service
@@ -20,7 +20,7 @@ type UsersApi struct {
 type ApiDeleteUserRequest struct {
 	ctx            context.Context
 	ThisApiHandler *UsersApi
-	userId         UserId
+	userId         models.UserId
 }
 
 func (r ApiDeleteUserRequest) Execute() (*http.Response, error) {
@@ -36,7 +36,7 @@ Removes the user, all access the user has been granted through Authress access r
 	@param userId The user identifier.
 	@return ApiDeleteUserRequest
 */
-func (a *UsersApi) DeleteUser(ctx context.Context, userId UserId) ApiDeleteUserRequest {
+func (a *UsersApi) DeleteUser(ctx context.Context, userId models.UserId) ApiDeleteUserRequest {
 	return ApiDeleteUserRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -49,7 +49,7 @@ func (a *UsersApi) DeleteUserExecute(r ApiDeleteUserRequest) (*http.Response, er
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "UsersApi.DeleteUser")
@@ -112,10 +112,10 @@ func (a *UsersApi) DeleteUserExecute(r ApiDeleteUserRequest) (*http.Response, er
 type ApiGetUserRequest struct {
 	ctx            context.Context
 	ThisApiHandler *UsersApi
-	userId         UserId
+	userId         models.UserId
 }
 
-func (r ApiGetUserRequest) Execute() (*UserIdentity, *http.Response, error) {
+func (r ApiGetUserRequest) Execute() (*models.UserIdentity, *http.Response, error) {
 	return r.ThisApiHandler.GetUserExecute(r)
 }
 
@@ -128,7 +128,7 @@ Get the user data associated with a user. The data returned by this endpoint is 
 	@param userId The user identifier.
 	@return ApiGetUserRequest
 */
-func (a *UsersApi) GetUser(ctx context.Context, userId UserId) ApiGetUserRequest {
+func (a *UsersApi) GetUser(ctx context.Context, userId models.UserId) ApiGetUserRequest {
 	return ApiGetUserRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -139,12 +139,12 @@ func (a *UsersApi) GetUser(ctx context.Context, userId UserId) ApiGetUserRequest
 // Execute executes the request
 //
 //	@return UserIdentity
-func (a *UsersApi) GetUserExecute(r ApiGetUserRequest) (*UserIdentity, *http.Response, error) {
+func (a *UsersApi) GetUserExecute(r ApiGetUserRequest) (*models.UserIdentity, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *UserIdentity
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.UserIdentity
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "UsersApi.GetUser")
@@ -219,7 +219,7 @@ type ApiGetUsersRequest struct {
 	limit          *int32
 	cursor         *string
 	filter         *string
-	tenantId       *TenantId
+	tenantId       *models.TenantId
 }
 
 // Max number of results to return
@@ -241,12 +241,12 @@ func (r ApiGetUsersRequest) Filter(filter string) ApiGetUsersRequest {
 }
 
 // Return only users that are part of the specified tenant. Users can only be part of one tenant, using this parameter will limit returned users that have logged into this tenant.
-func (r ApiGetUsersRequest) TenantId(tenantId TenantId) ApiGetUsersRequest {
+func (r ApiGetUsersRequest) TenantId(tenantId models.TenantId) ApiGetUsersRequest {
 	r.tenantId = &tenantId
 	return r
 }
 
-func (r ApiGetUsersRequest) Execute() (*UserIdentityCollection, *http.Response, error) {
+func (r ApiGetUsersRequest) Execute() (*models.UserIdentityCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetUsersExecute(r)
 }
 
@@ -268,12 +268,12 @@ func (a *UsersApi) GetUsers(ctx context.Context) ApiGetUsersRequest {
 // Execute executes the request
 //
 //	@return UserIdentityCollection
-func (a *UsersApi) GetUsersExecute(r ApiGetUsersRequest) (*UserIdentityCollection, *http.Response, error) {
+func (a *UsersApi) GetUsersExecute(r ApiGetUsersRequest) (*models.UserIdentityCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *UserIdentityCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.UserIdentityCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "UsersApi.GetUsers")

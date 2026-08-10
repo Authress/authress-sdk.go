@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the AccessRecord type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &AccessRecord{}
+var _ utilities.MappedNullable = &AccessRecord{}
 
 // AccessRecord The access record which links users to roles.
 type AccessRecord struct {
@@ -19,7 +19,7 @@ type AccessRecord struct {
 	// A helpful name for this record
 	Name string `json:"name"`
 	// More details about this record
-	Description NullableString `json:"description,omitempty"`
+	Description utilities.NullableString `json:"description,omitempty"`
 	// Percentage capacity of record that is filled.
 	Capacity *float32 `json:"capacity,omitempty"`
 	// The expected last time the record was updated
@@ -63,7 +63,7 @@ func NewAccessRecordWithDefaults() *AccessRecord {
 
 // GetRecordId returns the RecordId field value if set, zero value otherwise.
 func (o *AccessRecord) GetRecordId() string {
-	if o == nil || IsNil(o.RecordId) {
+	if o == nil || utilities.IsNil(o.RecordId) {
 		var ret string
 		return ret
 	}
@@ -73,7 +73,7 @@ func (o *AccessRecord) GetRecordId() string {
 // GetRecordIdOk returns a tuple with the RecordId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRecord) GetRecordIdOk() (*string, bool) {
-	if o == nil || IsNil(o.RecordId) {
+	if o == nil || utilities.IsNil(o.RecordId) {
 		return nil, false
 	}
 	return o.RecordId, true
@@ -81,7 +81,7 @@ func (o *AccessRecord) GetRecordIdOk() (*string, bool) {
 
 // HasRecordId returns a boolean if a field has been set.
 func (o *AccessRecord) HasRecordId() bool {
-	if o != nil && !IsNil(o.RecordId) {
+	if o != nil && !utilities.IsNil(o.RecordId) {
 		return true
 	}
 
@@ -119,7 +119,7 @@ func (o *AccessRecord) SetName(v string) {
 
 // GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccessRecord) GetDescription() string {
-	if o == nil || IsNil(o.Description.Get()) {
+	if o == nil || utilities.IsNil(o.Description.Get()) {
 		var ret string
 		return ret
 	}
@@ -162,7 +162,7 @@ func (o *AccessRecord) UnsetDescription() {
 
 // GetCapacity returns the Capacity field value if set, zero value otherwise.
 func (o *AccessRecord) GetCapacity() float32 {
-	if o == nil || IsNil(o.Capacity) {
+	if o == nil || utilities.IsNil(o.Capacity) {
 		var ret float32
 		return ret
 	}
@@ -172,7 +172,7 @@ func (o *AccessRecord) GetCapacity() float32 {
 // GetCapacityOk returns a tuple with the Capacity field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRecord) GetCapacityOk() (*float32, bool) {
-	if o == nil || IsNil(o.Capacity) {
+	if o == nil || utilities.IsNil(o.Capacity) {
 		return nil, false
 	}
 	return o.Capacity, true
@@ -180,7 +180,7 @@ func (o *AccessRecord) GetCapacityOk() (*float32, bool) {
 
 // HasCapacity returns a boolean if a field has been set.
 func (o *AccessRecord) HasCapacity() bool {
-	if o != nil && !IsNil(o.Capacity) {
+	if o != nil && !utilities.IsNil(o.Capacity) {
 		return true
 	}
 
@@ -194,7 +194,7 @@ func (o *AccessRecord) SetCapacity(v float32) {
 
 // GetLastUpdated returns the LastUpdated field value if set, zero value otherwise.
 func (o *AccessRecord) GetLastUpdated() time.Time {
-	if o == nil || IsNil(o.LastUpdated) {
+	if o == nil || utilities.IsNil(o.LastUpdated) {
 		var ret time.Time
 		return ret
 	}
@@ -204,7 +204,7 @@ func (o *AccessRecord) GetLastUpdated() time.Time {
 // GetLastUpdatedOk returns a tuple with the LastUpdated field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRecord) GetLastUpdatedOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.LastUpdated) {
+	if o == nil || utilities.IsNil(o.LastUpdated) {
 		return nil, false
 	}
 	return o.LastUpdated, true
@@ -212,7 +212,7 @@ func (o *AccessRecord) GetLastUpdatedOk() (*time.Time, bool) {
 
 // HasLastUpdated returns a boolean if a field has been set.
 func (o *AccessRecord) HasLastUpdated() bool {
-	if o != nil && !IsNil(o.LastUpdated) {
+	if o != nil && !utilities.IsNil(o.LastUpdated) {
 		return true
 	}
 
@@ -226,7 +226,7 @@ func (o *AccessRecord) SetLastUpdated(v time.Time) {
 
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *AccessRecord) GetStatus() string {
-	if o == nil || IsNil(o.Status) {
+	if o == nil || utilities.IsNil(o.Status) {
 		var ret string
 		return ret
 	}
@@ -236,7 +236,7 @@ func (o *AccessRecord) GetStatus() string {
 // GetStatusOk returns a tuple with the Status field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRecord) GetStatusOk() (*string, bool) {
-	if o == nil || IsNil(o.Status) {
+	if o == nil || utilities.IsNil(o.Status) {
 		return nil, false
 	}
 	return o.Status, true
@@ -244,7 +244,7 @@ func (o *AccessRecord) GetStatusOk() (*string, bool) {
 
 // HasStatus returns a boolean if a field has been set.
 func (o *AccessRecord) HasStatus() bool {
-	if o != nil && !IsNil(o.Status) {
+	if o != nil && !utilities.IsNil(o.Status) {
 		return true
 	}
 
@@ -258,7 +258,7 @@ func (o *AccessRecord) SetStatus(v string) {
 
 // GetAccount returns the Account field value if set, zero value otherwise.
 func (o *AccessRecord) GetAccount() AccessRecordAccount {
-	if o == nil || IsNil(o.Account) {
+	if o == nil || utilities.IsNil(o.Account) {
 		var ret AccessRecordAccount
 		return ret
 	}
@@ -268,7 +268,7 @@ func (o *AccessRecord) GetAccount() AccessRecordAccount {
 // GetAccountOk returns a tuple with the Account field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRecord) GetAccountOk() (*AccessRecordAccount, bool) {
-	if o == nil || IsNil(o.Account) {
+	if o == nil || utilities.IsNil(o.Account) {
 		return nil, false
 	}
 	return o.Account, true
@@ -276,7 +276,7 @@ func (o *AccessRecord) GetAccountOk() (*AccessRecordAccount, bool) {
 
 // HasAccount returns a boolean if a field has been set.
 func (o *AccessRecord) HasAccount() bool {
-	if o != nil && !IsNil(o.Account) {
+	if o != nil && !utilities.IsNil(o.Account) {
 		return true
 	}
 
@@ -301,7 +301,7 @@ func (o *AccessRecord) GetUsers() []User {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccessRecord) GetUsersOk() ([]User, bool) {
-	if o == nil || IsNil(o.Users) {
+	if o == nil || utilities.IsNil(o.Users) {
 		return nil, false
 	}
 	return o.Users, true
@@ -309,7 +309,7 @@ func (o *AccessRecord) GetUsersOk() ([]User, bool) {
 
 // HasUsers returns a boolean if a field has been set.
 func (o *AccessRecord) HasUsers() bool {
-	if o != nil && IsNil(o.Users) {
+	if o != nil && utilities.IsNil(o.Users) {
 		return true
 	}
 
@@ -334,7 +334,7 @@ func (o *AccessRecord) GetAdmins() []User {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccessRecord) GetAdminsOk() ([]User, bool) {
-	if o == nil || IsNil(o.Admins) {
+	if o == nil || utilities.IsNil(o.Admins) {
 		return nil, false
 	}
 	return o.Admins, true
@@ -342,7 +342,7 @@ func (o *AccessRecord) GetAdminsOk() ([]User, bool) {
 
 // HasAdmins returns a boolean if a field has been set.
 func (o *AccessRecord) HasAdmins() bool {
-	if o != nil && IsNil(o.Admins) {
+	if o != nil && utilities.IsNil(o.Admins) {
 		return true
 	}
 
@@ -367,7 +367,7 @@ func (o *AccessRecord) GetGroups() []LinkedGroup {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccessRecord) GetGroupsOk() ([]LinkedGroup, bool) {
-	if o == nil || IsNil(o.Groups) {
+	if o == nil || utilities.IsNil(o.Groups) {
 		return nil, false
 	}
 	return o.Groups, true
@@ -375,7 +375,7 @@ func (o *AccessRecord) GetGroupsOk() ([]LinkedGroup, bool) {
 
 // HasGroups returns a boolean if a field has been set.
 func (o *AccessRecord) HasGroups() bool {
-	if o != nil && IsNil(o.Groups) {
+	if o != nil && utilities.IsNil(o.Groups) {
 		return true
 	}
 
@@ -413,7 +413,7 @@ func (o *AccessRecord) SetStatements(v []Statement) {
 
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *AccessRecord) GetLinks() AccountLinks {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		var ret AccountLinks
 		return ret
 	}
@@ -423,7 +423,7 @@ func (o *AccessRecord) GetLinks() AccountLinks {
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRecord) GetLinksOk() (*AccountLinks, bool) {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		return nil, false
 	}
 	return o.Links, true
@@ -431,7 +431,7 @@ func (o *AccessRecord) GetLinksOk() (*AccountLinks, bool) {
 
 // HasLinks returns a boolean if a field has been set.
 func (o *AccessRecord) HasLinks() bool {
-	if o != nil && !IsNil(o.Links) {
+	if o != nil && !utilities.IsNil(o.Links) {
 		return true
 	}
 
@@ -456,7 +456,7 @@ func (o *AccessRecord) GetTags() map[string]string {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccessRecord) GetTagsOk() (*map[string]string, bool) {
-	if o == nil || IsNil(o.Tags) {
+	if o == nil || utilities.IsNil(o.Tags) {
 		return nil, false
 	}
 	return &o.Tags, true
@@ -464,7 +464,7 @@ func (o *AccessRecord) GetTagsOk() (*map[string]string, bool) {
 
 // HasTags returns a boolean if a field has been set.
 func (o *AccessRecord) HasTags() bool {
-	if o != nil && IsNil(o.Tags) {
+	if o != nil && utilities.IsNil(o.Tags) {
 		return true
 	}
 
@@ -486,23 +486,23 @@ func (o AccessRecord) MarshalJSON() ([]byte, error) {
 
 func (o AccessRecord) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.RecordId) {
+	if !utilities.IsNil(o.RecordId) {
 		toSerialize["recordId"] = o.RecordId
 	}
 	toSerialize["name"] = o.Name
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()
 	}
-	if !IsNil(o.Capacity) {
+	if !utilities.IsNil(o.Capacity) {
 		toSerialize["capacity"] = o.Capacity
 	}
-	if !IsNil(o.LastUpdated) {
+	if !utilities.IsNil(o.LastUpdated) {
 		toSerialize["lastUpdated"] = o.LastUpdated
 	}
-	if !IsNil(o.Status) {
+	if !utilities.IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
-	if !IsNil(o.Account) {
+	if !utilities.IsNil(o.Account) {
 		toSerialize["account"] = o.Account
 	}
 	if o.Users != nil {
@@ -515,7 +515,7 @@ func (o AccessRecord) ToMap() (map[string]interface{}, error) {
 		toSerialize["groups"] = o.Groups
 	}
 	toSerialize["statements"] = o.Statements
-	if !IsNil(o.Links) {
+	if !utilities.IsNil(o.Links) {
 		toSerialize["links"] = o.Links
 	}
 	if o.Tags != nil {

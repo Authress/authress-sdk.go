@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the UserIdentity type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &UserIdentity{}
+var _ utilities.MappedNullable = &UserIdentity{}
 
 // UserIdentity The composite user identity stored in Authress sourced by the customer SSO/SAML/OAuth IdP.
 type UserIdentity struct {
@@ -69,7 +69,7 @@ func (o *UserIdentity) SetUserId(v string) {
 
 // GetName returns the Name field value if set, zero value otherwise.
 func (o *UserIdentity) GetName() string {
-	if o == nil || IsNil(o.Name) {
+	if o == nil || utilities.IsNil(o.Name) {
 		var ret string
 		return ret
 	}
@@ -79,7 +79,7 @@ func (o *UserIdentity) GetName() string {
 // GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UserIdentity) GetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.Name) {
+	if o == nil || utilities.IsNil(o.Name) {
 		return nil, false
 	}
 	return o.Name, true
@@ -87,7 +87,7 @@ func (o *UserIdentity) GetNameOk() (*string, bool) {
 
 // HasName returns a boolean if a field has been set.
 func (o *UserIdentity) HasName() bool {
-	if o != nil && !IsNil(o.Name) {
+	if o != nil && !utilities.IsNil(o.Name) {
 		return true
 	}
 
@@ -101,7 +101,7 @@ func (o *UserIdentity) SetName(v string) {
 
 // GetPicture returns the Picture field value if set, zero value otherwise.
 func (o *UserIdentity) GetPicture() string {
-	if o == nil || IsNil(o.Picture) {
+	if o == nil || utilities.IsNil(o.Picture) {
 		var ret string
 		return ret
 	}
@@ -111,7 +111,7 @@ func (o *UserIdentity) GetPicture() string {
 // GetPictureOk returns a tuple with the Picture field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UserIdentity) GetPictureOk() (*string, bool) {
-	if o == nil || IsNil(o.Picture) {
+	if o == nil || utilities.IsNil(o.Picture) {
 		return nil, false
 	}
 	return o.Picture, true
@@ -119,7 +119,7 @@ func (o *UserIdentity) GetPictureOk() (*string, bool) {
 
 // HasPicture returns a boolean if a field has been set.
 func (o *UserIdentity) HasPicture() bool {
-	if o != nil && !IsNil(o.Picture) {
+	if o != nil && !utilities.IsNil(o.Picture) {
 		return true
 	}
 
@@ -133,7 +133,7 @@ func (o *UserIdentity) SetPicture(v string) {
 
 // GetEmail returns the Email field value if set, zero value otherwise.
 func (o *UserIdentity) GetEmail() string {
-	if o == nil || IsNil(o.Email) {
+	if o == nil || utilities.IsNil(o.Email) {
 		var ret string
 		return ret
 	}
@@ -143,7 +143,7 @@ func (o *UserIdentity) GetEmail() string {
 // GetEmailOk returns a tuple with the Email field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UserIdentity) GetEmailOk() (*string, bool) {
-	if o == nil || IsNil(o.Email) {
+	if o == nil || utilities.IsNil(o.Email) {
 		return nil, false
 	}
 	return o.Email, true
@@ -151,7 +151,7 @@ func (o *UserIdentity) GetEmailOk() (*string, bool) {
 
 // HasEmail returns a boolean if a field has been set.
 func (o *UserIdentity) HasEmail() bool {
-	if o != nil && !IsNil(o.Email) {
+	if o != nil && !utilities.IsNil(o.Email) {
 		return true
 	}
 
@@ -174,13 +174,13 @@ func (o UserIdentity) MarshalJSON() ([]byte, error) {
 func (o UserIdentity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["userId"] = o.UserId
-	if !IsNil(o.Name) {
+	if !utilities.IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Picture) {
+	if !utilities.IsNil(o.Picture) {
 		toSerialize["picture"] = o.Picture
 	}
-	if !IsNil(o.Email) {
+	if !utilities.IsNil(o.Email) {
 		toSerialize["email"] = o.Email
 	}
 	return toSerialize, nil

@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // ApplicationsApi Applications service
@@ -21,10 +21,10 @@ type ApiDelegateUserLoginRequest struct {
 	ctx            context.Context
 	ThisApiHandler *ApplicationsApi
 	applicationId  string
-	userId         UserId
+	userId         models.UserId
 }
 
-func (r ApiDelegateUserLoginRequest) Execute() (*ApplicationDelegation, *http.Response, error) {
+func (r ApiDelegateUserLoginRequest) Execute() (*models.ApplicationDelegation, *http.Response, error) {
 	return r.ThisApiHandler.DelegateUserLoginExecute(r)
 }
 
@@ -38,7 +38,7 @@ Redirect the user to an external application to login them in. Authress uses Ope
 	@param userId The user.
 	@return ApiDelegateUserLoginRequest
 */
-func (a *ApplicationsApi) DelegateUserLogin(ctx context.Context, applicationId string, userId UserId) ApiDelegateUserLoginRequest {
+func (a *ApplicationsApi) DelegateUserLogin(ctx context.Context, applicationId string, userId models.UserId) ApiDelegateUserLoginRequest {
 	return ApiDelegateUserLoginRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -50,12 +50,12 @@ func (a *ApplicationsApi) DelegateUserLogin(ctx context.Context, applicationId s
 // Execute executes the request
 //
 //	@return ApplicationDelegation
-func (a *ApplicationsApi) DelegateUserLoginExecute(r ApiDelegateUserLoginRequest) (*ApplicationDelegation, *http.Response, error) {
+func (a *ApplicationsApi) DelegateUserLoginExecute(r ApiDelegateUserLoginRequest) (*models.ApplicationDelegation, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *ApplicationDelegation
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.ApplicationDelegation
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ApplicationsApi.DelegateUserLogin")

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // AccountsApi Accounts service
@@ -21,10 +21,10 @@ type AccountsApi struct {
 type ApiDelegateAuthenticationRequest struct {
 	ctx             context.Context
 	ThisApiHandler  *AccountsApi
-	identityRequest *IdentityRequest
+	identityRequest *models.IdentityRequest
 }
 
-func (r ApiDelegateAuthenticationRequest) IdentityRequest(identityRequest IdentityRequest) ApiDelegateAuthenticationRequest {
+func (r ApiDelegateAuthenticationRequest) IdentityRequest(identityRequest models.IdentityRequest) ApiDelegateAuthenticationRequest {
 	r.identityRequest = &identityRequest
 	return r
 }
@@ -53,7 +53,7 @@ func (a *AccountsApi) DelegateAuthenticationExecute(r ApiDelegateAuthenticationR
 	var (
 		localVarHTTPMethod = http.MethodPost
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccountsApi.DelegateAuthentication")
@@ -123,7 +123,7 @@ type ApiGetAccountRequest struct {
 	accountId      string
 }
 
-func (r ApiGetAccountRequest) Execute() (*Account, *http.Response, error) {
+func (r ApiGetAccountRequest) Execute() (*models.Account, *http.Response, error) {
 	return r.ThisApiHandler.GetAccountExecute(r)
 }
 
@@ -147,12 +147,12 @@ func (a *AccountsApi) GetAccount(ctx context.Context, accountId string) ApiGetAc
 // Execute executes the request
 //
 //	@return Account
-func (a *AccountsApi) GetAccountExecute(r ApiGetAccountRequest) (*Account, *http.Response, error) {
+func (a *AccountsApi) GetAccountExecute(r ApiGetAccountRequest) (*models.Account, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *Account
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.Account
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccountsApi.GetAccount")
@@ -226,7 +226,7 @@ type ApiGetAccountIdentitiesRequest struct {
 	ThisApiHandler *AccountsApi
 }
 
-func (r ApiGetAccountIdentitiesRequest) Execute() (*IdentityCollection, *http.Response, error) {
+func (r ApiGetAccountIdentitiesRequest) Execute() (*models.IdentityCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetAccountIdentitiesExecute(r)
 }
 
@@ -248,12 +248,12 @@ func (a *AccountsApi) GetAccountIdentities(ctx context.Context) ApiGetAccountIde
 // Execute executes the request
 //
 //	@return IdentityCollection
-func (a *AccountsApi) GetAccountIdentitiesExecute(r ApiGetAccountIdentitiesRequest) (*IdentityCollection, *http.Response, error) {
+func (a *AccountsApi) GetAccountIdentitiesExecute(r ApiGetAccountIdentitiesRequest) (*models.IdentityCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *IdentityCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.IdentityCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccountsApi.GetAccountIdentities")
@@ -333,7 +333,7 @@ func (r ApiGetAccountsRequest) EarliestCacheTime(earliestCacheTime time.Time) Ap
 	return r
 }
 
-func (r ApiGetAccountsRequest) Execute() (*AccountCollection, *http.Response, error) {
+func (r ApiGetAccountsRequest) Execute() (*models.AccountCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetAccountsExecute(r)
 }
 
@@ -355,12 +355,12 @@ func (a *AccountsApi) GetAccounts(ctx context.Context) ApiGetAccountsRequest {
 // Execute executes the request
 //
 //	@return AccountCollection
-func (a *AccountsApi) GetAccountsExecute(r ApiGetAccountsRequest) (*AccountCollection, *http.Response, error) {
+func (a *AccountsApi) GetAccountsExecute(r ApiGetAccountsRequest) (*models.AccountCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *AccountCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.AccountCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccountsApi.GetAccounts")

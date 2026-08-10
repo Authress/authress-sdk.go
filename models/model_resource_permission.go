@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the ResourcePermission type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ResourcePermission{}
+var _ utilities.MappedNullable = &ResourcePermission{}
 
 // ResourcePermission struct for ResourcePermission
 type ResourcePermission struct {

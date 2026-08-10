@@ -3,7 +3,7 @@ package authress
 import (
 	"net/http"
 
-	. "github.com/authress/authress-sdk.go/apis"
+	"github.com/authress/authress-sdk.go/apis"
 )
 
 // Authress manages communication with the Authress API vv1
@@ -12,26 +12,26 @@ type AuthressClient struct {
 	authressSettings 	*AuthressSettings
 
 	// API Services
-	AccessRecords       *AccessRecordsApi
-	Accounts            *AccountsApi
-	Applications        *ApplicationsApi
-	Connections         *ConnectionsApi
-	Extensions          *ExtensionsApi
-	Groups              *GroupsApi
-	Invites             *InvitesApi
-	ResourcePermissions *ResourcePermissionsApi
-	Roles               *RolesApi
-	ServiceClients      *ServiceClientsApi
-	Tenants             *TenantsApi
-	UserPermissions     *UserPermissionsApi
-	Users               *UsersApi
+	AccessRecords       *apis.AccessRecordsApi
+	Accounts            *apis.AccountsApi
+	Applications        *apis.ApplicationsApi
+	Connections         *apis.ConnectionsApi
+	Extensions          *apis.ExtensionsApi
+	Groups              *apis.GroupsApi
+	Invites             *apis.InvitesApi
+	ResourcePermissions *apis.ResourcePermissionsApi
+	Roles               *apis.RolesApi
+	ServiceClients      *apis.ServiceClientsApi
+	Tenants             *apis.TenantsApi
+	UserPermissions     *apis.UserPermissionsApi
+	Users               *apis.UsersApi
 }
 
 // New creates a new Authress API client.
 func NewAuthressClient(authressSettings AuthressSettings) *AuthressClient {
-	httpClient := HttpClient{
+	httpClient := apis.HttpClient{
 		InternalClient: http.DefaultClient,
-		ClientConfiguration: &Configuration{
+		ClientConfiguration: &apis.Configuration{
 			Version:   		GetBuildInfo().Version,
 			UserAgent: 		authressSettings.UserAgent,
 			Scheme:    		authressSettings.AuthressApiUrl.Scheme,
@@ -43,19 +43,19 @@ func NewAuthressClient(authressSettings AuthressSettings) *AuthressClient {
 	}
 
 	authressClient := AuthressClient{
-		AccessRecords:		 &AccessRecordsApi{ Client: &httpClient},
-		Accounts:            &AccountsApi{Client: &httpClient},
-		Applications:        &ApplicationsApi{Client: &httpClient},
-		Connections:         &ConnectionsApi{Client: &httpClient},
-		Extensions:          &ExtensionsApi{Client: &httpClient},
-		Groups:              &GroupsApi{Client: &httpClient},
-		Invites:             &InvitesApi{Client: &httpClient},
-		ResourcePermissions: &ResourcePermissionsApi{Client: &httpClient},
-		Roles:               &RolesApi{Client: &httpClient},
-		ServiceClients:      &ServiceClientsApi{Client: &httpClient},
-		Tenants:             &TenantsApi{Client: &httpClient},
-		UserPermissions:     &UserPermissionsApi{Client: &httpClient},
-		Users:               &UsersApi{Client: &httpClient},
+		AccessRecords:		 &apis.AccessRecordsApi{ Client: &httpClient},
+		Accounts:            &apis.AccountsApi{Client: &httpClient},
+		Applications:        &apis.ApplicationsApi{Client: &httpClient},
+		Connections:         &apis.ConnectionsApi{Client: &httpClient},
+		Extensions:          &apis.ExtensionsApi{Client: &httpClient},
+		Groups:              &apis.GroupsApi{Client: &httpClient},
+		Invites:             &apis.InvitesApi{Client: &httpClient},
+		ResourcePermissions: &apis.ResourcePermissionsApi{Client: &httpClient},
+		Roles:               &apis.RolesApi{Client: &httpClient},
+		ServiceClients:      &apis.ServiceClientsApi{Client: &httpClient},
+		Tenants:             &apis.TenantsApi{Client: &httpClient},
+		UserPermissions:     &apis.UserPermissionsApi{Client: &httpClient},
+		Users:               &apis.UsersApi{Client: &httpClient},
 	}
 
 	return &authressClient

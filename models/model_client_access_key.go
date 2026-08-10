@@ -6,19 +6,19 @@ import (
 	"fmt"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the ClientAccessKey type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ClientAccessKey{}
+var _ utilities.MappedNullable = &ClientAccessKey{}
 
 // ClientAccessKey A client access key configuration. The configuration contains information about the key. On first creation the configuration also contains the raw `clientSecret` and `accessKey` for use with OAuth and the Authress SDKs.
 type ClientAccessKey struct {
 	// The unique ID of the client.
 	KeyId *string `json:"keyId,omitempty"`
 	// Specify a public key on access key creation to bring your own private key. When left blank, Authress will automatically generate a private and public key pair and then return the private key as part of the request. This property holds the public key.
-	PublicKey      NullableString `json:"publicKey,omitempty"`
-	GenerationDate *time.Time     `json:"generationDate,omitempty"`
+	PublicKey      utilities.NullableString `json:"publicKey,omitempty"`
+	GenerationDate *time.Time               `json:"generationDate,omitempty"`
 	// The unencoded OAuth client secret used with the OAuth endpoints to request a JWT using the `client_credentials` grant type. Pass the clientId and the clientSecret to the documented /tokens endpoint.
 	ClientSecret *string `json:"clientSecret,omitempty"`
 	// An encoded access key which contains identifying information for client access token creation. For direct use with the Authress SDKs. This private access key must be saved on first creation as it is discarded afterwards. Authress only saves the corresponding public key to verify the private access key.
@@ -46,7 +46,7 @@ func NewClientAccessKeyWithDefaults() *ClientAccessKey {
 
 // GetKeyId returns the KeyId field value if set, zero value otherwise.
 func (o *ClientAccessKey) GetKeyId() string {
-	if o == nil || IsNil(o.KeyId) {
+	if o == nil || utilities.IsNil(o.KeyId) {
 		var ret string
 		return ret
 	}
@@ -56,7 +56,7 @@ func (o *ClientAccessKey) GetKeyId() string {
 // GetKeyIdOk returns a tuple with the KeyId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ClientAccessKey) GetKeyIdOk() (*string, bool) {
-	if o == nil || IsNil(o.KeyId) {
+	if o == nil || utilities.IsNil(o.KeyId) {
 		return nil, false
 	}
 	return o.KeyId, true
@@ -64,7 +64,7 @@ func (o *ClientAccessKey) GetKeyIdOk() (*string, bool) {
 
 // HasKeyId returns a boolean if a field has been set.
 func (o *ClientAccessKey) HasKeyId() bool {
-	if o != nil && !IsNil(o.KeyId) {
+	if o != nil && !utilities.IsNil(o.KeyId) {
 		return true
 	}
 
@@ -78,7 +78,7 @@ func (o *ClientAccessKey) SetKeyId(v string) {
 
 // GetPublicKey returns the PublicKey field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ClientAccessKey) GetPublicKey() string {
-	if o == nil || IsNil(o.PublicKey.Get()) {
+	if o == nil || utilities.IsNil(o.PublicKey.Get()) {
 		var ret string
 		return ret
 	}
@@ -121,7 +121,7 @@ func (o *ClientAccessKey) UnsetPublicKey() {
 
 // GetGenerationDate returns the GenerationDate field value if set, zero value otherwise.
 func (o *ClientAccessKey) GetGenerationDate() time.Time {
-	if o == nil || IsNil(o.GenerationDate) {
+	if o == nil || utilities.IsNil(o.GenerationDate) {
 		var ret time.Time
 		return ret
 	}
@@ -131,7 +131,7 @@ func (o *ClientAccessKey) GetGenerationDate() time.Time {
 // GetGenerationDateOk returns a tuple with the GenerationDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ClientAccessKey) GetGenerationDateOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.GenerationDate) {
+	if o == nil || utilities.IsNil(o.GenerationDate) {
 		return nil, false
 	}
 	return o.GenerationDate, true
@@ -139,7 +139,7 @@ func (o *ClientAccessKey) GetGenerationDateOk() (*time.Time, bool) {
 
 // HasGenerationDate returns a boolean if a field has been set.
 func (o *ClientAccessKey) HasGenerationDate() bool {
-	if o != nil && !IsNil(o.GenerationDate) {
+	if o != nil && !utilities.IsNil(o.GenerationDate) {
 		return true
 	}
 
@@ -153,7 +153,7 @@ func (o *ClientAccessKey) SetGenerationDate(v time.Time) {
 
 // GetClientSecret returns the ClientSecret field value if set, zero value otherwise.
 func (o *ClientAccessKey) GetClientSecret() string {
-	if o == nil || IsNil(o.ClientSecret) {
+	if o == nil || utilities.IsNil(o.ClientSecret) {
 		var ret string
 		return ret
 	}
@@ -163,7 +163,7 @@ func (o *ClientAccessKey) GetClientSecret() string {
 // GetClientSecretOk returns a tuple with the ClientSecret field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ClientAccessKey) GetClientSecretOk() (*string, bool) {
-	if o == nil || IsNil(o.ClientSecret) {
+	if o == nil || utilities.IsNil(o.ClientSecret) {
 		return nil, false
 	}
 	return o.ClientSecret, true
@@ -171,7 +171,7 @@ func (o *ClientAccessKey) GetClientSecretOk() (*string, bool) {
 
 // HasClientSecret returns a boolean if a field has been set.
 func (o *ClientAccessKey) HasClientSecret() bool {
-	if o != nil && !IsNil(o.ClientSecret) {
+	if o != nil && !utilities.IsNil(o.ClientSecret) {
 		return true
 	}
 
@@ -185,7 +185,7 @@ func (o *ClientAccessKey) SetClientSecret(v string) {
 
 // GetAccessKey returns the AccessKey field value if set, zero value otherwise.
 func (o *ClientAccessKey) GetAccessKey() string {
-	if o == nil || IsNil(o.AccessKey) {
+	if o == nil || utilities.IsNil(o.AccessKey) {
 		var ret string
 		return ret
 	}
@@ -195,7 +195,7 @@ func (o *ClientAccessKey) GetAccessKey() string {
 // GetAccessKeyOk returns a tuple with the AccessKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ClientAccessKey) GetAccessKeyOk() (*string, bool) {
-	if o == nil || IsNil(o.AccessKey) {
+	if o == nil || utilities.IsNil(o.AccessKey) {
 		return nil, false
 	}
 	return o.AccessKey, true
@@ -203,7 +203,7 @@ func (o *ClientAccessKey) GetAccessKeyOk() (*string, bool) {
 
 // HasAccessKey returns a boolean if a field has been set.
 func (o *ClientAccessKey) HasAccessKey() bool {
-	if o != nil && !IsNil(o.AccessKey) {
+	if o != nil && !utilities.IsNil(o.AccessKey) {
 		return true
 	}
 
@@ -225,19 +225,19 @@ func (o ClientAccessKey) MarshalJSON() ([]byte, error) {
 
 func (o ClientAccessKey) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.KeyId) {
+	if !utilities.IsNil(o.KeyId) {
 		toSerialize["keyId"] = o.KeyId
 	}
 	if o.PublicKey.IsSet() {
 		toSerialize["publicKey"] = o.PublicKey.Get()
 	}
-	if !IsNil(o.GenerationDate) {
+	if !utilities.IsNil(o.GenerationDate) {
 		toSerialize["generationDate"] = o.GenerationDate
 	}
-	if !IsNil(o.ClientSecret) {
+	if !utilities.IsNil(o.ClientSecret) {
 		toSerialize["clientSecret"] = o.ClientSecret
 	}
-	if !IsNil(o.AccessKey) {
+	if !utilities.IsNil(o.AccessKey) {
 		toSerialize["accessKey"] = o.AccessKey
 	}
 	return toSerialize, nil

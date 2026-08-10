@@ -4,16 +4,16 @@ import (
 	"encoding/json"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Tenant type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Tenant{}
+var _ utilities.MappedNullable = &Tenant{}
 
 // Tenant struct for Tenant
 type Tenant struct {
-	TenantId               NullableString           `json:"tenantId,omitempty"`
-	TenantLookupIdentifier NullableString           `json:"tenantLookupIdentifier,omitempty"`
+	TenantId               utilities.NullableString `json:"tenantId,omitempty"`
+	TenantLookupIdentifier utilities.NullableString `json:"tenantLookupIdentifier,omitempty"`
 	Data                   *TenantData              `json:"data,omitempty"`
 	Connection             NullableTenantConnection `json:"connection,omitempty"`
 	CreatedTime            *time.Time               `json:"createdTime,omitempty"`
@@ -38,7 +38,7 @@ func NewTenantWithDefaults() *Tenant {
 
 // GetTenantId returns the TenantId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Tenant) GetTenantId() string {
-	if o == nil || IsNil(o.TenantId.Get()) {
+	if o == nil || utilities.IsNil(o.TenantId.Get()) {
 		var ret string
 		return ret
 	}
@@ -81,7 +81,7 @@ func (o *Tenant) UnsetTenantId() {
 
 // GetTenantLookupIdentifier returns the TenantLookupIdentifier field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Tenant) GetTenantLookupIdentifier() string {
-	if o == nil || IsNil(o.TenantLookupIdentifier.Get()) {
+	if o == nil || utilities.IsNil(o.TenantLookupIdentifier.Get()) {
 		var ret string
 		return ret
 	}
@@ -124,7 +124,7 @@ func (o *Tenant) UnsetTenantLookupIdentifier() {
 
 // GetData returns the Data field value if set, zero value otherwise.
 func (o *Tenant) GetData() TenantData {
-	if o == nil || IsNil(o.Data) {
+	if o == nil || utilities.IsNil(o.Data) {
 		var ret TenantData
 		return ret
 	}
@@ -134,7 +134,7 @@ func (o *Tenant) GetData() TenantData {
 // GetDataOk returns a tuple with the Data field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Tenant) GetDataOk() (*TenantData, bool) {
-	if o == nil || IsNil(o.Data) {
+	if o == nil || utilities.IsNil(o.Data) {
 		return nil, false
 	}
 	return o.Data, true
@@ -142,7 +142,7 @@ func (o *Tenant) GetDataOk() (*TenantData, bool) {
 
 // HasData returns a boolean if a field has been set.
 func (o *Tenant) HasData() bool {
-	if o != nil && !IsNil(o.Data) {
+	if o != nil && !utilities.IsNil(o.Data) {
 		return true
 	}
 
@@ -156,7 +156,7 @@ func (o *Tenant) SetData(v TenantData) {
 
 // GetConnection returns the Connection field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Tenant) GetConnection() TenantConnection {
-	if o == nil || IsNil(o.Connection.Get()) {
+	if o == nil || utilities.IsNil(o.Connection.Get()) {
 		var ret TenantConnection
 		return ret
 	}
@@ -199,7 +199,7 @@ func (o *Tenant) UnsetConnection() {
 
 // GetCreatedTime returns the CreatedTime field value if set, zero value otherwise.
 func (o *Tenant) GetCreatedTime() time.Time {
-	if o == nil || IsNil(o.CreatedTime) {
+	if o == nil || utilities.IsNil(o.CreatedTime) {
 		var ret time.Time
 		return ret
 	}
@@ -209,7 +209,7 @@ func (o *Tenant) GetCreatedTime() time.Time {
 // GetCreatedTimeOk returns a tuple with the CreatedTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Tenant) GetCreatedTimeOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.CreatedTime) {
+	if o == nil || utilities.IsNil(o.CreatedTime) {
 		return nil, false
 	}
 	return o.CreatedTime, true
@@ -217,7 +217,7 @@ func (o *Tenant) GetCreatedTimeOk() (*time.Time, bool) {
 
 // HasCreatedTime returns a boolean if a field has been set.
 func (o *Tenant) HasCreatedTime() bool {
-	if o != nil && !IsNil(o.CreatedTime) {
+	if o != nil && !utilities.IsNil(o.CreatedTime) {
 		return true
 	}
 
@@ -245,13 +245,13 @@ func (o Tenant) ToMap() (map[string]interface{}, error) {
 	if o.TenantLookupIdentifier.IsSet() {
 		toSerialize["tenantLookupIdentifier"] = o.TenantLookupIdentifier.Get()
 	}
-	if !IsNil(o.Data) {
+	if !utilities.IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
 	if o.Connection.IsSet() {
 		toSerialize["connection"] = o.Connection.Get()
 	}
-	if !IsNil(o.CreatedTime) {
+	if !utilities.IsNil(o.CreatedTime) {
 		toSerialize["createdTime"] = o.CreatedTime
 	}
 	return toSerialize, nil

@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Client type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Client{}
+var _ utilities.MappedNullable = &Client{}
 
 // Client A client configuration.
 type Client struct {
@@ -18,8 +18,8 @@ type Client struct {
 	ClientId    string    `json:"clientId"`
 	CreatedTime time.Time `json:"createdTime"`
 	// The name of the client
-	Name    NullableString `json:"name,omitempty"`
-	Options *ClientOptions `json:"options,omitempty"`
+	Name    utilities.NullableString `json:"name,omitempty"`
+	Options *ClientOptions           `json:"options,omitempty"`
 	// A list of the service client access keys.
 	VerificationKeys []ClientAccessKey `json:"verificationKeys,omitempty"`
 	// The tags associated with this resource, this property is an map. { key1: value1, key2: value2 }
@@ -97,7 +97,7 @@ func (o *Client) SetCreatedTime(v time.Time) {
 
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Client) GetName() string {
-	if o == nil || IsNil(o.Name.Get()) {
+	if o == nil || utilities.IsNil(o.Name.Get()) {
 		var ret string
 		return ret
 	}
@@ -140,7 +140,7 @@ func (o *Client) UnsetName() {
 
 // GetOptions returns the Options field value if set, zero value otherwise.
 func (o *Client) GetOptions() ClientOptions {
-	if o == nil || IsNil(o.Options) {
+	if o == nil || utilities.IsNil(o.Options) {
 		var ret ClientOptions
 		return ret
 	}
@@ -150,7 +150,7 @@ func (o *Client) GetOptions() ClientOptions {
 // GetOptionsOk returns a tuple with the Options field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Client) GetOptionsOk() (*ClientOptions, bool) {
-	if o == nil || IsNil(o.Options) {
+	if o == nil || utilities.IsNil(o.Options) {
 		return nil, false
 	}
 	return o.Options, true
@@ -158,7 +158,7 @@ func (o *Client) GetOptionsOk() (*ClientOptions, bool) {
 
 // HasOptions returns a boolean if a field has been set.
 func (o *Client) HasOptions() bool {
-	if o != nil && !IsNil(o.Options) {
+	if o != nil && !utilities.IsNil(o.Options) {
 		return true
 	}
 
@@ -172,7 +172,7 @@ func (o *Client) SetOptions(v ClientOptions) {
 
 // GetVerificationKeys returns the VerificationKeys field value if set, zero value otherwise.
 func (o *Client) GetVerificationKeys() []ClientAccessKey {
-	if o == nil || IsNil(o.VerificationKeys) {
+	if o == nil || utilities.IsNil(o.VerificationKeys) {
 		var ret []ClientAccessKey
 		return ret
 	}
@@ -182,7 +182,7 @@ func (o *Client) GetVerificationKeys() []ClientAccessKey {
 // GetVerificationKeysOk returns a tuple with the VerificationKeys field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Client) GetVerificationKeysOk() ([]ClientAccessKey, bool) {
-	if o == nil || IsNil(o.VerificationKeys) {
+	if o == nil || utilities.IsNil(o.VerificationKeys) {
 		return nil, false
 	}
 	return o.VerificationKeys, true
@@ -190,7 +190,7 @@ func (o *Client) GetVerificationKeysOk() ([]ClientAccessKey, bool) {
 
 // HasVerificationKeys returns a boolean if a field has been set.
 func (o *Client) HasVerificationKeys() bool {
-	if o != nil && !IsNil(o.VerificationKeys) {
+	if o != nil && !utilities.IsNil(o.VerificationKeys) {
 		return true
 	}
 
@@ -215,7 +215,7 @@ func (o *Client) GetTags() map[string]string {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Client) GetTagsOk() (*map[string]string, bool) {
-	if o == nil || IsNil(o.Tags) {
+	if o == nil || utilities.IsNil(o.Tags) {
 		return nil, false
 	}
 	return &o.Tags, true
@@ -223,7 +223,7 @@ func (o *Client) GetTagsOk() (*map[string]string, bool) {
 
 // HasTags returns a boolean if a field has been set.
 func (o *Client) HasTags() bool {
-	if o != nil && IsNil(o.Tags) {
+	if o != nil && utilities.IsNil(o.Tags) {
 		return true
 	}
 
@@ -250,10 +250,10 @@ func (o Client) ToMap() (map[string]interface{}, error) {
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()
 	}
-	if !IsNil(o.Options) {
+	if !utilities.IsNil(o.Options) {
 		toSerialize["options"] = o.Options
 	}
-	if !IsNil(o.VerificationKeys) {
+	if !utilities.IsNil(o.VerificationKeys) {
 		toSerialize["verificationKeys"] = o.VerificationKeys
 	}
 	if o.Tags != nil {

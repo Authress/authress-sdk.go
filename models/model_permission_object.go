@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the PermissionObject type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &PermissionObject{}
+var _ utilities.MappedNullable = &PermissionObject{}
 
 // PermissionObject The collective action and associate grants on a permission
 type PermissionObject struct {

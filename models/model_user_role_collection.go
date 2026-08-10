@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the UserRoleCollection type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &UserRoleCollection{}
+var _ utilities.MappedNullable = &UserRoleCollection{}
 
 // UserRoleCollection A collect of roles that the user has to a resource.
 type UserRoleCollection struct {

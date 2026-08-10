@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the ClaimRequest type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ClaimRequest{}
+var _ utilities.MappedNullable = &ClaimRequest{}
 
 // ClaimRequest struct for ClaimRequest
 type ClaimRequest struct {

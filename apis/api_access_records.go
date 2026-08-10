@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // AccessRecordsApi AccessRecords service
@@ -21,10 +21,10 @@ type AccessRecordsApi struct {
 type ApiCreateClaimRequest struct {
 	ctx            context.Context
 	ThisApiHandler *AccessRecordsApi
-	claimRequest   *ClaimRequest
+	claimRequest   *models.ClaimRequest
 }
 
-func (r ApiCreateClaimRequest) ClaimRequest(claimRequest ClaimRequest) ApiCreateClaimRequest {
+func (r ApiCreateClaimRequest) ClaimRequest(claimRequest models.ClaimRequest) ApiCreateClaimRequest {
 	r.claimRequest = &claimRequest
 	return r
 }
@@ -55,7 +55,7 @@ func (a *AccessRecordsApi) CreateClaimExecute(r ApiCreateClaimRequest) (map[stri
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
+		formFiles           []utilities.FormFile
 		localVarReturnValue map[string]interface{}
 	)
 
@@ -132,15 +132,15 @@ func (a *AccessRecordsApi) CreateClaimExecute(r ApiCreateClaimRequest) (map[stri
 type ApiCreateRecordRequest struct {
 	ctx            context.Context
 	ThisApiHandler *AccessRecordsApi
-	accessRecord   *AccessRecord
+	accessRecord   *models.AccessRecord
 }
 
-func (r ApiCreateRecordRequest) AccessRecord(accessRecord AccessRecord) ApiCreateRecordRequest {
+func (r ApiCreateRecordRequest) AccessRecord(accessRecord models.AccessRecord) ApiCreateRecordRequest {
 	r.accessRecord = &accessRecord
 	return r
 }
 
-func (r ApiCreateRecordRequest) Execute() (*AccessRecord, *http.Response, error) {
+func (r ApiCreateRecordRequest) Execute() (*models.AccessRecord, *http.Response, error) {
 	return r.ThisApiHandler.CreateRecordExecute(r)
 }
 
@@ -162,12 +162,12 @@ func (a *AccessRecordsApi) CreateRecord(ctx context.Context) ApiCreateRecordRequ
 // Execute executes the request
 //
 //	@return AccessRecord
-func (a *AccessRecordsApi) CreateRecordExecute(r ApiCreateRecordRequest) (*AccessRecord, *http.Response, error) {
+func (a *AccessRecordsApi) CreateRecordExecute(r ApiCreateRecordRequest) (*models.AccessRecord, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *AccessRecord
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.AccessRecord
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.CreateRecord")
@@ -243,15 +243,15 @@ func (a *AccessRecordsApi) CreateRecordExecute(r ApiCreateRecordRequest) (*Acces
 type ApiCreateRequestRequest struct {
 	ctx            context.Context
 	ThisApiHandler *AccessRecordsApi
-	accessRequest  *AccessRequest
+	accessRequest  *models.AccessRequest
 }
 
-func (r ApiCreateRequestRequest) AccessRequest(accessRequest AccessRequest) ApiCreateRequestRequest {
+func (r ApiCreateRequestRequest) AccessRequest(accessRequest models.AccessRequest) ApiCreateRequestRequest {
 	r.accessRequest = &accessRequest
 	return r
 }
 
-func (r ApiCreateRequestRequest) Execute() (*AccessRequest, *http.Response, error) {
+func (r ApiCreateRequestRequest) Execute() (*models.AccessRequest, *http.Response, error) {
 	return r.ThisApiHandler.CreateRequestExecute(r)
 }
 
@@ -273,12 +273,12 @@ func (a *AccessRecordsApi) CreateRequest(ctx context.Context) ApiCreateRequestRe
 // Execute executes the request
 //
 //	@return AccessRequest
-func (a *AccessRecordsApi) CreateRequestExecute(r ApiCreateRequestRequest) (*AccessRequest, *http.Response, error) {
+func (a *AccessRecordsApi) CreateRequestExecute(r ApiCreateRequestRequest) (*models.AccessRequest, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *AccessRequest
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.AccessRequest
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.CreateRequest")
@@ -383,7 +383,7 @@ func (a *AccessRecordsApi) DeleteRecordExecute(r ApiDeleteRecordRequest) (*http.
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.DeleteRecord")
@@ -481,7 +481,7 @@ func (a *AccessRecordsApi) DeleteRequestExecute(r ApiDeleteRequestRequest) (*htt
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.DeleteRequest")
@@ -553,7 +553,7 @@ type ApiGetRecordRequest struct {
 	recordId       string
 }
 
-func (r ApiGetRecordRequest) Execute() (*AccessRecord, *http.Response, error) {
+func (r ApiGetRecordRequest) Execute() (*models.AccessRecord, *http.Response, error) {
 	return r.ThisApiHandler.GetRecordExecute(r)
 }
 
@@ -577,12 +577,12 @@ func (a *AccessRecordsApi) GetRecord(ctx context.Context, recordId string) ApiGe
 // Execute executes the request
 //
 //	@return AccessRecord
-func (a *AccessRecordsApi) GetRecordExecute(r ApiGetRecordRequest) (*AccessRecord, *http.Response, error) {
+func (a *AccessRecordsApi) GetRecordExecute(r ApiGetRecordRequest) (*models.AccessRecord, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *AccessRecord
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.AccessRecord
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.GetRecord")
@@ -690,7 +690,7 @@ func (r ApiGetRecordsRequest) Status(status string) ApiGetRecordsRequest {
 	return r
 }
 
-func (r ApiGetRecordsRequest) Execute() (*AccessRecordCollection, *http.Response, error) {
+func (r ApiGetRecordsRequest) Execute() (*models.AccessRecordCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetRecordsExecute(r)
 }
 
@@ -712,12 +712,12 @@ func (a *AccessRecordsApi) GetRecords(ctx context.Context) ApiGetRecordsRequest 
 // Execute executes the request
 //
 //	@return AccessRecordCollection
-func (a *AccessRecordsApi) GetRecordsExecute(r ApiGetRecordsRequest) (*AccessRecordCollection, *http.Response, error) {
+func (a *AccessRecordsApi) GetRecordsExecute(r ApiGetRecordsRequest) (*models.AccessRecordCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *AccessRecordCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.AccessRecordCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.GetRecords")
@@ -806,7 +806,7 @@ type ApiGetRequestRequest struct {
 	requestId      string
 }
 
-func (r ApiGetRequestRequest) Execute() (*AccessRequest, *http.Response, error) {
+func (r ApiGetRequestRequest) Execute() (*models.AccessRequest, *http.Response, error) {
 	return r.ThisApiHandler.GetRequestExecute(r)
 }
 
@@ -830,12 +830,12 @@ func (a *AccessRecordsApi) GetRequest(ctx context.Context, requestId string) Api
 // Execute executes the request
 //
 //	@return AccessRequest
-func (a *AccessRecordsApi) GetRequestExecute(r ApiGetRequestRequest) (*AccessRequest, *http.Response, error) {
+func (a *AccessRecordsApi) GetRequestExecute(r ApiGetRequestRequest) (*models.AccessRequest, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *AccessRequest
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.AccessRequest
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.GetRequest")
@@ -936,7 +936,7 @@ func (r ApiGetRequestsRequest) Status(status string) ApiGetRequestsRequest {
 	return r
 }
 
-func (r ApiGetRequestsRequest) Execute() (*AccessRequestCollection, *http.Response, error) {
+func (r ApiGetRequestsRequest) Execute() (*models.AccessRequestCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetRequestsExecute(r)
 }
 
@@ -958,12 +958,12 @@ func (a *AccessRecordsApi) GetRequests(ctx context.Context) ApiGetRequestsReques
 // Execute executes the request
 //
 //	@return AccessRequestCollection
-func (a *AccessRecordsApi) GetRequestsExecute(r ApiGetRequestsRequest) (*AccessRequestCollection, *http.Response, error) {
+func (a *AccessRecordsApi) GetRequestsExecute(r ApiGetRequestsRequest) (*models.AccessRequestCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *AccessRequestCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.AccessRequestCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.GetRequests")
@@ -1047,15 +1047,15 @@ type ApiRespondToAccessRequestRequest struct {
 	ctx                   context.Context
 	ThisApiHandler        *AccessRecordsApi
 	requestId             string
-	accessRequestResponse *AccessRequestResponse
+	accessRequestResponse *models.AccessRequestResponse
 }
 
-func (r ApiRespondToAccessRequestRequest) AccessRequestResponse(accessRequestResponse AccessRequestResponse) ApiRespondToAccessRequestRequest {
+func (r ApiRespondToAccessRequestRequest) AccessRequestResponse(accessRequestResponse models.AccessRequestResponse) ApiRespondToAccessRequestRequest {
 	r.accessRequestResponse = &accessRequestResponse
 	return r
 }
 
-func (r ApiRespondToAccessRequestRequest) Execute() (*AccessRequest, *http.Response, error) {
+func (r ApiRespondToAccessRequestRequest) Execute() (*models.AccessRequest, *http.Response, error) {
 	return r.ThisApiHandler.RespondToAccessRequestExecute(r)
 }
 
@@ -1079,12 +1079,12 @@ func (a *AccessRecordsApi) RespondToAccessRequest(ctx context.Context, requestId
 // Execute executes the request
 //
 //	@return AccessRequest
-func (a *AccessRecordsApi) RespondToAccessRequestExecute(r ApiRespondToAccessRequestRequest) (*AccessRequest, *http.Response, error) {
+func (a *AccessRecordsApi) RespondToAccessRequestExecute(r ApiRespondToAccessRequestRequest) (*models.AccessRequest, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPatch
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *AccessRequest
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.AccessRequest
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.RespondToAccessRequest")
@@ -1168,11 +1168,11 @@ type ApiUpdateRecordRequest struct {
 	ctx               context.Context
 	ThisApiHandler    *AccessRecordsApi
 	recordId          string
-	accessRecord      *AccessRecord
+	accessRecord      *models.AccessRecord
 	ifUnmodifiedSince *time.Time
 }
 
-func (r ApiUpdateRecordRequest) AccessRecord(accessRecord AccessRecord) ApiUpdateRecordRequest {
+func (r ApiUpdateRecordRequest) AccessRecord(accessRecord models.AccessRecord) ApiUpdateRecordRequest {
 	r.accessRecord = &accessRecord
 	return r
 }
@@ -1209,7 +1209,7 @@ func (a *AccessRecordsApi) UpdateRecordExecute(r ApiUpdateRecordRequest) (*http.
 	var (
 		localVarHTTPMethod = http.MethodPut
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.UpdateRecord")

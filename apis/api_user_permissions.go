@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	. "github.com/authress/authress-sdk.go/models"
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/models"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // UserPermissionsApi UserPermissions service
@@ -20,9 +20,9 @@ type UserPermissionsApi struct {
 type ApiAuthorizeUserRequest struct {
 	ctx            context.Context
 	ThisApiHandler *UserPermissionsApi
-	userId         UserId
+	userId         models.UserId
 	resourceUri    string
-	permission     Action
+	permission     models.Action
 }
 
 func (r ApiAuthorizeUserRequest) Execute() (*http.Response, error) {
@@ -40,7 +40,7 @@ Performs the user authorization check. Does the user have the specified permissi
 	@param permission Permission to check, '*' and scoped permissions can also be checked here.
 	@return ApiAuthorizeUserRequest
 */
-func (a *UserPermissionsApi) AuthorizeUser(ctx context.Context, userId UserId, resourceUri string, permission Action) ApiAuthorizeUserRequest {
+func (a *UserPermissionsApi) AuthorizeUser(ctx context.Context, userId models.UserId, resourceUri string, permission models.Action) ApiAuthorizeUserRequest {
 	return ApiAuthorizeUserRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -55,7 +55,7 @@ func (a *UserPermissionsApi) AuthorizeUserExecute(r ApiAuthorizeUserRequest) (*h
 	var (
 		localVarHTTPMethod = http.MethodGet
 		localVarPostBody   interface{}
-		formFiles          []FormFile
+		formFiles          []utilities.FormFile
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "UserPermissionsApi.AuthorizeUser")
@@ -126,11 +126,11 @@ func (a *UserPermissionsApi) AuthorizeUserExecute(r ApiAuthorizeUserRequest) (*h
 type ApiGetUserPermissionsForResourceRequest struct {
 	ctx            context.Context
 	ThisApiHandler *UserPermissionsApi
-	userId         UserId
+	userId         models.UserId
 	resourceUri    string
 }
 
-func (r ApiGetUserPermissionsForResourceRequest) Execute() (*PermissionCollection, *http.Response, error) {
+func (r ApiGetUserPermissionsForResourceRequest) Execute() (*models.PermissionCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetUserPermissionsForResourceExecute(r)
 }
 
@@ -144,7 +144,7 @@ Get a summary of the permissions a user has to a particular resource.
 	@param resourceUri The uri path of a resource to validate, must be URL encoded, uri segments are allowed.
 	@return ApiGetUserPermissionsForResourceRequest
 */
-func (a *UserPermissionsApi) GetUserPermissionsForResource(ctx context.Context, userId UserId, resourceUri string) ApiGetUserPermissionsForResourceRequest {
+func (a *UserPermissionsApi) GetUserPermissionsForResource(ctx context.Context, userId models.UserId, resourceUri string) ApiGetUserPermissionsForResourceRequest {
 	return ApiGetUserPermissionsForResourceRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -156,12 +156,12 @@ func (a *UserPermissionsApi) GetUserPermissionsForResource(ctx context.Context, 
 // Execute executes the request
 //
 //	@return PermissionCollection
-func (a *UserPermissionsApi) GetUserPermissionsForResourceExecute(r ApiGetUserPermissionsForResourceRequest) (*PermissionCollection, *http.Response, error) {
+func (a *UserPermissionsApi) GetUserPermissionsForResourceExecute(r ApiGetUserPermissionsForResourceRequest) (*models.PermissionCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *PermissionCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.PermissionCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "UserPermissionsApi.GetUserPermissionsForResource")
@@ -240,10 +240,10 @@ func (a *UserPermissionsApi) GetUserPermissionsForResourceExecute(r ApiGetUserPe
 type ApiGetUserResourcesRequest struct {
 	ctx                     context.Context
 	ThisApiHandler          *UserPermissionsApi
-	userId                  UserId
+	userId                  models.UserId
 	resourceUri             *string
 	collectionConfiguration *string
-	permissions             *Action
+	permissions             *models.Action
 	limit                   *int32
 	cursor                  *string
 }
@@ -261,7 +261,7 @@ func (r ApiGetUserResourcesRequest) CollectionConfiguration(collectionConfigurat
 }
 
 // Permission to check, &#39;*&#39; and scoped permissions can also be checked here. By default if the user has any permission explicitly to a resource, it will be included in the list.
-func (r ApiGetUserResourcesRequest) Permissions(permissions Action) ApiGetUserResourcesRequest {
+func (r ApiGetUserResourcesRequest) Permissions(permissions models.Action) ApiGetUserResourcesRequest {
 	r.permissions = &permissions
 	return r
 }
@@ -278,7 +278,7 @@ func (r ApiGetUserResourcesRequest) Cursor(cursor string) ApiGetUserResourcesReq
 	return r
 }
 
-func (r ApiGetUserResourcesRequest) Execute() (*UserResourcesCollection, *http.Response, error) {
+func (r ApiGetUserResourcesRequest) Execute() (*models.UserResourcesCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetUserResourcesExecute(r)
 }
 
@@ -291,7 +291,7 @@ Get the users resources. This result is a list of resource uris that a user has 
 	@param userId The user identifier for which to list all accessible resources.
 	@return ApiGetUserResourcesRequest
 */
-func (a *UserPermissionsApi) GetUserResources(ctx context.Context, userId UserId) ApiGetUserResourcesRequest {
+func (a *UserPermissionsApi) GetUserResources(ctx context.Context, userId models.UserId) ApiGetUserResourcesRequest {
 	return ApiGetUserResourcesRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -302,12 +302,12 @@ func (a *UserPermissionsApi) GetUserResources(ctx context.Context, userId UserId
 // Execute executes the request
 //
 //	@return UserResourcesCollection
-func (a *UserPermissionsApi) GetUserResourcesExecute(r ApiGetUserResourcesRequest) (*UserResourcesCollection, *http.Response, error) {
+func (a *UserPermissionsApi) GetUserResourcesExecute(r ApiGetUserResourcesRequest) (*models.UserResourcesCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *UserResourcesCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.UserResourcesCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "UserPermissionsApi.GetUserResources")
@@ -400,11 +400,11 @@ func (a *UserPermissionsApi) GetUserResourcesExecute(r ApiGetUserResourcesReques
 type ApiGetUserRolesForResourceRequest struct {
 	ctx            context.Context
 	ThisApiHandler *UserPermissionsApi
-	userId         UserId
+	userId         models.UserId
 	resourceUri    string
 }
 
-func (r ApiGetUserRolesForResourceRequest) Execute() (*UserRoleCollection, *http.Response, error) {
+func (r ApiGetUserRolesForResourceRequest) Execute() (*models.UserRoleCollection, *http.Response, error) {
 	return r.ThisApiHandler.GetUserRolesForResourceExecute(r)
 }
 
@@ -418,7 +418,7 @@ Get a summary of the roles a user has to a particular resource. Users can be ass
 	@param resourceUri The uri path of a resource to get roles for, must be URL encoded. Checks for explicit resource roles, roles attached to parent resources are not returned.
 	@return ApiGetUserRolesForResourceRequest
 */
-func (a *UserPermissionsApi) GetUserRolesForResource(ctx context.Context, userId UserId, resourceUri string) ApiGetUserRolesForResourceRequest {
+func (a *UserPermissionsApi) GetUserRolesForResource(ctx context.Context, userId models.UserId, resourceUri string) ApiGetUserRolesForResourceRequest {
 	return ApiGetUserRolesForResourceRequest{
 		ThisApiHandler: a,
 		ctx:            ctx,
@@ -430,12 +430,12 @@ func (a *UserPermissionsApi) GetUserRolesForResource(ctx context.Context, userId
 // Execute executes the request
 //
 //	@return UserRoleCollection
-func (a *UserPermissionsApi) GetUserRolesForResourceExecute(r ApiGetUserRolesForResourceRequest) (*UserRoleCollection, *http.Response, error) {
+func (a *UserPermissionsApi) GetUserRolesForResourceExecute(r ApiGetUserRolesForResourceRequest) (*models.UserRoleCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
-		formFiles           []FormFile
-		localVarReturnValue *UserRoleCollection
+		formFiles           []utilities.FormFile
+		localVarReturnValue *models.UserRoleCollection
 	)
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "UserPermissionsApi.GetUserRolesForResource")

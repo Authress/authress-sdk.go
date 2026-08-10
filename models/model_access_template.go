@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the AccessTemplate type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &AccessTemplate{}
+var _ utilities.MappedNullable = &AccessTemplate{}
 
 // AccessTemplate A logical grouping of access related elements
 type AccessTemplate struct {

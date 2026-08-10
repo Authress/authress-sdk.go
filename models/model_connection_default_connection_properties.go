@@ -3,16 +3,16 @@ package models
 import (
 	"encoding/json"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the ConnectionDefaultConnectionProperties type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ConnectionDefaultConnectionProperties{}
+var _ utilities.MappedNullable = &ConnectionDefaultConnectionProperties{}
 
 // ConnectionDefaultConnectionProperties struct for ConnectionDefaultConnectionProperties
 type ConnectionDefaultConnectionProperties struct {
 	// Default OAuth scopes to use for every request (leave blank to remove scopes).
-	Scope                NullableString `json:"scope,omitempty"`
+	Scope                utilities.NullableString `json:"scope,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -25,7 +25,7 @@ type _ConnectionDefaultConnectionProperties ConnectionDefaultConnectionPropertie
 func NewConnectionDefaultConnectionProperties() *ConnectionDefaultConnectionProperties {
 	this := ConnectionDefaultConnectionProperties{}
 	var scope string = "profile email openid"
-	this.Scope = *NewNullableString(&scope)
+	this.Scope = *utilities.NewNullableString(&scope)
 	return &this
 }
 
@@ -35,13 +35,13 @@ func NewConnectionDefaultConnectionProperties() *ConnectionDefaultConnectionProp
 func NewConnectionDefaultConnectionPropertiesWithDefaults() *ConnectionDefaultConnectionProperties {
 	this := ConnectionDefaultConnectionProperties{}
 	var scope string = "profile email openid"
-	this.Scope = *NewNullableString(&scope)
+	this.Scope = *utilities.NewNullableString(&scope)
 	return &this
 }
 
 // GetScope returns the Scope field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ConnectionDefaultConnectionProperties) GetScope() string {
-	if o == nil || IsNil(o.Scope.Get()) {
+	if o == nil || utilities.IsNil(o.Scope.Get()) {
 		var ret string
 		return ret
 	}

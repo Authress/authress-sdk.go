@@ -3,15 +3,15 @@ package models
 import (
 	"encoding/json"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the TenantData type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &TenantData{}
+var _ utilities.MappedNullable = &TenantData{}
 
 // TenantData struct for TenantData
 type TenantData struct {
-	Name NullableString `json:"name,omitempty"`
+	Name utilities.NullableString `json:"name,omitempty"`
 }
 
 // NewTenantData instantiates a new TenantData object
@@ -33,7 +33,7 @@ func NewTenantDataWithDefaults() *TenantData {
 
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *TenantData) GetName() string {
-	if o == nil || IsNil(o.Name.Get()) {
+	if o == nil || utilities.IsNil(o.Name.Get()) {
 		var ret string
 		return ret
 	}

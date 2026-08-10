@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the ExtensionApplication type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ExtensionApplication{}
+var _ utilities.MappedNullable = &ExtensionApplication{}
 
 // ExtensionApplication The extension's application configuration. The application contains the necessary information for users to log in to the extension.
 type ExtensionApplication struct {
@@ -76,7 +76,7 @@ func (o *ExtensionApplication) GetRedirectUrls() []string {
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ExtensionApplication) GetRedirectUrlsOk() ([]string, bool) {
-	if o == nil || IsNil(o.RedirectUrls) {
+	if o == nil || utilities.IsNil(o.RedirectUrls) {
 		return nil, false
 	}
 	return o.RedirectUrls, true
@@ -84,7 +84,7 @@ func (o *ExtensionApplication) GetRedirectUrlsOk() ([]string, bool) {
 
 // HasRedirectUrls returns a boolean if a field has been set.
 func (o *ExtensionApplication) HasRedirectUrls() bool {
-	if o != nil && IsNil(o.RedirectUrls) {
+	if o != nil && utilities.IsNil(o.RedirectUrls) {
 		return true
 	}
 
@@ -98,7 +98,7 @@ func (o *ExtensionApplication) SetRedirectUrls(v []string) {
 
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *ExtensionApplication) GetLinks() Links {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		var ret Links
 		return ret
 	}
@@ -108,7 +108,7 @@ func (o *ExtensionApplication) GetLinks() Links {
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ExtensionApplication) GetLinksOk() (*Links, bool) {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		return nil, false
 	}
 	return o.Links, true
@@ -116,7 +116,7 @@ func (o *ExtensionApplication) GetLinksOk() (*Links, bool) {
 
 // HasLinks returns a boolean if a field has been set.
 func (o *ExtensionApplication) HasLinks() bool {
-	if o != nil && !IsNil(o.Links) {
+	if o != nil && !utilities.IsNil(o.Links) {
 		return true
 	}
 
@@ -142,7 +142,7 @@ func (o ExtensionApplication) ToMap() (map[string]interface{}, error) {
 	if o.RedirectUrls != nil {
 		toSerialize["redirectUrls"] = o.RedirectUrls
 	}
-	if !IsNil(o.Links) {
+	if !utilities.IsNil(o.Links) {
 		toSerialize["links"] = o.Links
 	}
 	return toSerialize, nil

@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the UserResourcesCollection type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &UserResourcesCollection{}
+var _ utilities.MappedNullable = &UserResourcesCollection{}
 
 // UserResourcesCollection A collect of permissions that the user has to a resource.
 type UserResourcesCollection struct {
@@ -44,7 +44,7 @@ func NewUserResourcesCollectionWithDefaults() *UserResourcesCollection {
 
 // GetAccount returns the Account field value if set, zero value otherwise.
 func (o *UserResourcesCollection) GetAccount() PermissionCollectionAccount {
-	if o == nil || IsNil(o.Account) {
+	if o == nil || utilities.IsNil(o.Account) {
 		var ret PermissionCollectionAccount
 		return ret
 	}
@@ -54,7 +54,7 @@ func (o *UserResourcesCollection) GetAccount() PermissionCollectionAccount {
 // GetAccountOk returns a tuple with the Account field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UserResourcesCollection) GetAccountOk() (*PermissionCollectionAccount, bool) {
-	if o == nil || IsNil(o.Account) {
+	if o == nil || utilities.IsNil(o.Account) {
 		return nil, false
 	}
 	return o.Account, true
@@ -62,7 +62,7 @@ func (o *UserResourcesCollection) GetAccountOk() (*PermissionCollectionAccount, 
 
 // HasAccount returns a boolean if a field has been set.
 func (o *UserResourcesCollection) HasAccount() bool {
-	if o != nil && !IsNil(o.Account) {
+	if o != nil && !utilities.IsNil(o.Account) {
 		return true
 	}
 
@@ -100,7 +100,7 @@ func (o *UserResourcesCollection) SetUserId(v UserId) {
 
 // GetResources returns the Resources field value if set, zero value otherwise.
 func (o *UserResourcesCollection) GetResources() []Resource {
-	if o == nil || IsNil(o.Resources) {
+	if o == nil || utilities.IsNil(o.Resources) {
 		var ret []Resource
 		return ret
 	}
@@ -110,7 +110,7 @@ func (o *UserResourcesCollection) GetResources() []Resource {
 // GetResourcesOk returns a tuple with the Resources field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UserResourcesCollection) GetResourcesOk() ([]Resource, bool) {
-	if o == nil || IsNil(o.Resources) {
+	if o == nil || utilities.IsNil(o.Resources) {
 		return nil, false
 	}
 	return o.Resources, true
@@ -118,7 +118,7 @@ func (o *UserResourcesCollection) GetResourcesOk() ([]Resource, bool) {
 
 // HasResources returns a boolean if a field has been set.
 func (o *UserResourcesCollection) HasResources() bool {
-	if o != nil && !IsNil(o.Resources) {
+	if o != nil && !utilities.IsNil(o.Resources) {
 		return true
 	}
 
@@ -132,7 +132,7 @@ func (o *UserResourcesCollection) SetResources(v []Resource) {
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
 func (o *UserResourcesCollection) GetPagination() Pagination {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		var ret Pagination
 		return ret
 	}
@@ -142,7 +142,7 @@ func (o *UserResourcesCollection) GetPagination() Pagination {
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UserResourcesCollection) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		return nil, false
 	}
 	return o.Pagination, true
@@ -150,7 +150,7 @@ func (o *UserResourcesCollection) GetPaginationOk() (*Pagination, bool) {
 
 // HasPagination returns a boolean if a field has been set.
 func (o *UserResourcesCollection) HasPagination() bool {
-	if o != nil && !IsNil(o.Pagination) {
+	if o != nil && !utilities.IsNil(o.Pagination) {
 		return true
 	}
 
@@ -196,14 +196,14 @@ func (o UserResourcesCollection) MarshalJSON() ([]byte, error) {
 
 func (o UserResourcesCollection) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Account) {
+	if !utilities.IsNil(o.Account) {
 		toSerialize["account"] = o.Account
 	}
 	toSerialize["userId"] = o.UserId
-	if !IsNil(o.Resources) {
+	if !utilities.IsNil(o.Resources) {
 		toSerialize["resources"] = o.Resources
 	}
-	if !IsNil(o.Pagination) {
+	if !utilities.IsNil(o.Pagination) {
 		toSerialize["pagination"] = o.Pagination
 	}
 	toSerialize["links"] = o.Links

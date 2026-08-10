@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the AccessRequestCollection type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &AccessRequestCollection{}
+var _ utilities.MappedNullable = &AccessRequestCollection{}
 
 // AccessRequestCollection A collection of access requests
 type AccessRequestCollection struct {
@@ -41,7 +41,7 @@ func NewAccessRequestCollectionWithDefaults() *AccessRequestCollection {
 
 // GetRecords returns the Records field value if set, zero value otherwise.
 func (o *AccessRequestCollection) GetRecords() []AccessRequest {
-	if o == nil || IsNil(o.Records) {
+	if o == nil || utilities.IsNil(o.Records) {
 		var ret []AccessRequest
 		return ret
 	}
@@ -51,7 +51,7 @@ func (o *AccessRequestCollection) GetRecords() []AccessRequest {
 // GetRecordsOk returns a tuple with the Records field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRequestCollection) GetRecordsOk() ([]AccessRequest, bool) {
-	if o == nil || IsNil(o.Records) {
+	if o == nil || utilities.IsNil(o.Records) {
 		return nil, false
 	}
 	return o.Records, true
@@ -59,7 +59,7 @@ func (o *AccessRequestCollection) GetRecordsOk() ([]AccessRequest, bool) {
 
 // HasRecords returns a boolean if a field has been set.
 func (o *AccessRequestCollection) HasRecords() bool {
-	if o != nil && !IsNil(o.Records) {
+	if o != nil && !utilities.IsNil(o.Records) {
 		return true
 	}
 
@@ -73,7 +73,7 @@ func (o *AccessRequestCollection) SetRecords(v []AccessRequest) {
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
 func (o *AccessRequestCollection) GetPagination() Pagination {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		var ret Pagination
 		return ret
 	}
@@ -83,7 +83,7 @@ func (o *AccessRequestCollection) GetPagination() Pagination {
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AccessRequestCollection) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || IsNil(o.Pagination) {
+	if o == nil || utilities.IsNil(o.Pagination) {
 		return nil, false
 	}
 	return o.Pagination, true
@@ -91,7 +91,7 @@ func (o *AccessRequestCollection) GetPaginationOk() (*Pagination, bool) {
 
 // HasPagination returns a boolean if a field has been set.
 func (o *AccessRequestCollection) HasPagination() bool {
-	if o != nil && !IsNil(o.Pagination) {
+	if o != nil && !utilities.IsNil(o.Pagination) {
 		return true
 	}
 
@@ -137,10 +137,10 @@ func (o AccessRequestCollection) MarshalJSON() ([]byte, error) {
 
 func (o AccessRequestCollection) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Records) {
+	if !utilities.IsNil(o.Records) {
 		toSerialize["records"] = o.Records
 	}
-	if !IsNil(o.Pagination) {
+	if !utilities.IsNil(o.Pagination) {
 		toSerialize["pagination"] = o.Pagination
 	}
 	toSerialize["links"] = o.Links

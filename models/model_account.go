@@ -6,19 +6,19 @@ import (
 	"fmt"
 	"time"
 
-	. "github.com/authress/authress-sdk.go/utilities"
+	"github.com/authress/authress-sdk.go/utilities"
 )
 
 // checks if the Account type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Account{}
+var _ utilities.MappedNullable = &Account{}
 
 // Account struct for Account
 type Account struct {
-	AccountId   string                 `json:"accountId"`
-	CreatedTime time.Time              `json:"createdTime"`
-	Name        NullableString         `json:"name,omitempty"`
-	Company     map[string]interface{} `json:"company"`
-	Links       *AccountLinks          `json:"links,omitempty"`
+	AccountId   string                   `json:"accountId"`
+	CreatedTime time.Time                `json:"createdTime"`
+	Name        utilities.NullableString `json:"name,omitempty"`
+	Company     map[string]interface{}   `json:"company"`
+	Links       *AccountLinks            `json:"links,omitempty"`
 }
 
 type _Account Account
@@ -93,7 +93,7 @@ func (o *Account) SetCreatedTime(v time.Time) {
 
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Account) GetName() string {
-	if o == nil || IsNil(o.Name.Get()) {
+	if o == nil || utilities.IsNil(o.Name.Get()) {
 		var ret string
 		return ret
 	}
@@ -160,7 +160,7 @@ func (o *Account) SetCompany(v map[string]interface{}) {
 
 // GetLinks returns the Links field value if set, zero value otherwise.
 func (o *Account) GetLinks() AccountLinks {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		var ret AccountLinks
 		return ret
 	}
@@ -170,7 +170,7 @@ func (o *Account) GetLinks() AccountLinks {
 // GetLinksOk returns a tuple with the Links field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Account) GetLinksOk() (*AccountLinks, bool) {
-	if o == nil || IsNil(o.Links) {
+	if o == nil || utilities.IsNil(o.Links) {
 		return nil, false
 	}
 	return o.Links, true
@@ -178,7 +178,7 @@ func (o *Account) GetLinksOk() (*AccountLinks, bool) {
 
 // HasLinks returns a boolean if a field has been set.
 func (o *Account) HasLinks() bool {
-	if o != nil && !IsNil(o.Links) {
+	if o != nil && !utilities.IsNil(o.Links) {
 		return true
 	}
 
@@ -206,7 +206,7 @@ func (o Account) ToMap() (map[string]interface{}, error) {
 		toSerialize["name"] = o.Name.Get()
 	}
 	toSerialize["company"] = o.Company
-	if !IsNil(o.Links) {
+	if !utilities.IsNil(o.Links) {
 		toSerialize["links"] = o.Links
 	}
 	return toSerialize, nil
