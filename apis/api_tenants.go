@@ -60,7 +60,7 @@ func (a *TenantsApi) CreateTenantExecute(r ApiCreateTenantRequest) (*models.Tena
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "TenantsApi.CreateTenant")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/tenants"
@@ -109,18 +109,22 @@ func (a *TenantsApi) CreateTenantExecute(r ApiCreateTenantRequest) (*models.Tena
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -165,7 +169,7 @@ func (a *TenantsApi) DeleteTenantExecute(r ApiDeleteTenantRequest) (*http.Respon
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "TenantsApi.DeleteTenant")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/tenants/{tenantId}"
@@ -210,11 +214,15 @@ func (a *TenantsApi) DeleteTenantExecute(r ApiDeleteTenantRequest) (*http.Respon
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	return localVarHTTPResponse, nil
@@ -260,7 +268,7 @@ func (a *TenantsApi) GetTenantExecute(r ApiGetTenantRequest) (*models.Tenant, *h
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "TenantsApi.GetTenant")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/tenants/{tenantId}"
@@ -305,18 +313,22 @@ func (a *TenantsApi) GetTenantExecute(r ApiGetTenantRequest) (*models.Tenant, *h
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -361,7 +373,7 @@ func (a *TenantsApi) GetTenantsExecute(r ApiGetTenantsRequest) (*models.TenantCo
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "TenantsApi.GetTenants")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/tenants"
@@ -405,18 +417,22 @@ func (a *TenantsApi) GetTenantsExecute(r ApiGetTenantsRequest) (*models.TenantCo
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -470,7 +486,7 @@ func (a *TenantsApi) UpdateTenantExecute(r ApiUpdateTenantRequest) (*models.Tena
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "TenantsApi.UpdateTenant")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/tenants/{tenantId}"
@@ -520,18 +536,22 @@ func (a *TenantsApi) UpdateTenantExecute(r ApiUpdateTenantRequest) (*models.Tena
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

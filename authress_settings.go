@@ -5,7 +5,6 @@ import (
 )
 
 type AuthressSettings struct {
-	AuthressApiUrl         *url.URL
-	ServiceClientAccessKey string
-	UserAgent              string
+	AuthressApiUrl *url.URL
+	UserAgent      string
 }

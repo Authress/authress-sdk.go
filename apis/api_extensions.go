@@ -60,7 +60,7 @@ func (a *ExtensionsApi) CreateExtensionExecute(r ApiCreateExtensionRequest) (*mo
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.CreateExtension")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/extensions"
@@ -109,18 +109,22 @@ func (a *ExtensionsApi) CreateExtensionExecute(r ApiCreateExtensionRequest) (*mo
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -165,7 +169,7 @@ func (a *ExtensionsApi) DeleteExtensionExecute(r ApiDeleteExtensionRequest) (*ht
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.DeleteExtension")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/extensions/{extensionId}"
@@ -216,11 +220,15 @@ func (a *ExtensionsApi) DeleteExtensionExecute(r ApiDeleteExtensionRequest) (*ht
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	return localVarHTTPResponse, nil
@@ -266,7 +274,7 @@ func (a *ExtensionsApi) GetExtensionExecute(r ApiGetExtensionRequest) (*models.E
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.GetExtension")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/extensions/{extensionId}"
@@ -317,18 +325,22 @@ func (a *ExtensionsApi) GetExtensionExecute(r ApiGetExtensionRequest) (*models.E
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -387,7 +399,7 @@ func (a *ExtensionsApi) GetExtensionsExecute(r ApiGetExtensionsRequest) (*models
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.GetExtensions")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/extensions"
@@ -440,18 +452,22 @@ func (a *ExtensionsApi) GetExtensionsExecute(r ApiGetExtensionsRequest) (*models
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -524,7 +540,7 @@ func (a *ExtensionsApi) LoginExecute(r ApiLoginRequest) (*models.OAuthAuthorizeR
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.Login")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/"
@@ -586,18 +602,22 @@ func (a *ExtensionsApi) LoginExecute(r ApiLoginRequest) (*models.OAuthAuthorizeR
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -651,7 +671,7 @@ func (a *ExtensionsApi) RequestTokenExecute(r ApiRequestTokenRequest) (*models.O
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.RequestToken")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/api/authentication/oauth/tokens"
@@ -700,18 +720,22 @@ func (a *ExtensionsApi) RequestTokenExecute(r ApiRequestTokenRequest) (*models.O
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -765,7 +789,7 @@ func (a *ExtensionsApi) UpdateExtensionExecute(r ApiUpdateExtensionRequest) (*mo
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ExtensionsApi.UpdateExtension")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/extensions/{extensionId}"
@@ -821,18 +845,22 @@ func (a *ExtensionsApi) UpdateExtensionExecute(r ApiUpdateExtensionRequest) (*mo
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

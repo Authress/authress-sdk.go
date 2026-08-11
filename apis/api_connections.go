@@ -3,6 +3,7 @@ package apis
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"io"
 	"net/http"
 	"net/url"
@@ -17,40 +18,8 @@ type ConnectionsApi struct {
 	Client *HttpClient
 }
 
-type ApiCreateConnectionRequest struct {
-	ctx            context.Context
-	ThisApiHandler *ConnectionsApi
-	connection     *models.Connection
-}
-
-func (r ApiCreateConnectionRequest) Connection(connection models.Connection) ApiCreateConnectionRequest {
-	r.connection = &connection
-	return r
-}
-
-func (r ApiCreateConnectionRequest) Execute() (*models.Connection, *http.Response, error) {
-	return r.ThisApiHandler.CreateConnectionExecute(r)
-}
-
-/*
-CreateConnection Create SSO connection
-
-Specify identity connection details for Authress identity aggregation.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiCreateConnectionRequest
-*/
-func (a *ConnectionsApi) CreateConnection(ctx context.Context) ApiCreateConnectionRequest {
-	return ApiCreateConnectionRequest{
-		ThisApiHandler: a,
-		ctx:            ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Connection
-func (a *ConnectionsApi) CreateConnectionExecute(r ApiCreateConnectionRequest) (*models.Connection, *http.Response, error) {
+// CreateConnection creates an SSO connection.
+func (a *ConnectionsApi) CreateConnection(ctx context.Context, connection *models.Connection) (*models.Connection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -58,40 +27,24 @@ func (a *ConnectionsApi) CreateConnectionExecute(r ApiCreateConnectionRequest) (
 		localVarReturnValue *models.Connection
 	)
 
-	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.CreateConnection")
+	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(ctx, "ConnectionsApi.CreateConnection")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/connections"
-
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.connection == nil {
+	if connection == nil {
 		return localVarReturnValue, nil, reportError("connection is required and must be specified")
 	}
 
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
+	localVarHeaderParams["Content-Type"] = "application/json"
+	localVarHeaderParams["Accept"] = "application/links+json"
+	localVarPostBody = connection
 
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/links+json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.connection
-	req, err := a.Client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.Client.prepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -108,97 +61,41 @@ func (a *ConnectionsApi) CreateConnectionExecute(r ApiCreateConnectionRequest) (
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+	if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
+	}
+	if localVarHTTPResponse.StatusCode >= 500 {
+		return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, &GenericOpenAPIError{body: localVarBody, message: err.Error()}
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiDeleteConnectionRequest struct {
-	ctx            context.Context
-	ThisApiHandler *ConnectionsApi
-	connectionId   string
-}
-
-func (r ApiDeleteConnectionRequest) Execute() (*http.Response, error) {
-	return r.ThisApiHandler.DeleteConnectionExecute(r)
-}
-
-/*
-DeleteConnection Delete SSO connection
-
-Delete an identity connection details for Authress identity aggregation.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId The connection identifier.
-	@return ApiDeleteConnectionRequest
-*/
-func (a *ConnectionsApi) DeleteConnection(ctx context.Context, connectionId string) ApiDeleteConnectionRequest {
-	return ApiDeleteConnectionRequest{
-		ThisApiHandler: a,
-		ctx:            ctx,
-		connectionId:   connectionId,
-	}
-}
-
-// Execute executes the request
-func (a *ConnectionsApi) DeleteConnectionExecute(r ApiDeleteConnectionRequest) (*http.Response, error) {
+// DeleteConnection deletes an SSO connection.
+func (a *ConnectionsApi) DeleteConnection(ctx context.Context, connectionId string) (*http.Response, error) {
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
 		formFiles          []utilities.FormFile
 	)
 
-	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.DeleteConnection")
+	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(ctx, "ConnectionsApi.DeleteConnection")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/connections/{connectionId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"connectionId"+"}", url.PathEscape(parameterValueToString(r.connectionId, "connectionId")), -1)
-
+	localVarPath = strings.Replace(localVarPath, "{"+"connectionId"+"}", url.PathEscape(parameterValueToString(connectionId, "connectionId")), -1)
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.connectionId) < 1 {
-		return nil, reportError("connectionId must have at least 1 elements")
-	}
-	if strlen(r.connectionId) > 64 {
-		return nil, reportError("connectionId must have less than 64 elements")
-	}
 
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.Client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.Client.prepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
 	}
@@ -215,48 +112,18 @@ func (a *ConnectionsApi) DeleteConnectionExecute(r ApiDeleteConnectionRequest) (
 		return localVarHTTPResponse, err
 	}
 
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarHTTPResponse, newErr
+	if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+		return localVarHTTPResponse, &ClientHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
+	}
+	if localVarHTTPResponse.StatusCode >= 500 {
+		return localVarHTTPResponse, &ServerHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
 	}
 
 	return localVarHTTPResponse, nil
 }
 
-type ApiGetConnectionRequest struct {
-	ctx            context.Context
-	ThisApiHandler *ConnectionsApi
-	connectionId   string
-}
-
-func (r ApiGetConnectionRequest) Execute() (*models.Connection, *http.Response, error) {
-	return r.ThisApiHandler.GetConnectionExecute(r)
-}
-
-/*
-GetConnection Retrieve SSO connection
-
-Get the identity connection details for Authress identity aggregation.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId The connection identifier.
-	@return ApiGetConnectionRequest
-*/
-func (a *ConnectionsApi) GetConnection(ctx context.Context, connectionId string) ApiGetConnectionRequest {
-	return ApiGetConnectionRequest{
-		ThisApiHandler: a,
-		ctx:            ctx,
-		connectionId:   connectionId,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Connection
-func (a *ConnectionsApi) GetConnectionExecute(r ApiGetConnectionRequest) (*models.Connection, *http.Response, error) {
+// GetConnection retrieves an SSO connection by ID.
+func (a *ConnectionsApi) GetConnection(ctx context.Context, connectionId string) (*models.Connection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
@@ -264,42 +131,20 @@ func (a *ConnectionsApi) GetConnectionExecute(r ApiGetConnectionRequest) (*model
 		localVarReturnValue *models.Connection
 	)
 
-	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.GetConnection")
+	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(ctx, "ConnectionsApi.GetConnection")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/connections/{connectionId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"connectionId"+"}", url.PathEscape(parameterValueToString(r.connectionId, "connectionId")), -1)
-
+	localVarPath = strings.Replace(localVarPath, "{"+"connectionId"+"}", url.PathEscape(parameterValueToString(connectionId, "connectionId")), -1)
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.connectionId) < 1 {
-		return localVarReturnValue, nil, reportError("connectionId must have at least 1 elements")
-	}
-	if strlen(r.connectionId) > 64 {
-		return localVarReturnValue, nil, reportError("connectionId must have less than 64 elements")
-	}
 
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHeaderParams["Accept"] = "application/links+json"
 
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/links+json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.Client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.Client.prepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -316,60 +161,23 @@ func (a *ConnectionsApi) GetConnectionExecute(r ApiGetConnectionRequest) (*model
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+	if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
+	}
+	if localVarHTTPResponse.StatusCode >= 500 {
+		return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, &GenericOpenAPIError{body: localVarBody, message: err.Error()}
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetConnectionCredentialsRequest struct {
-	ctx            context.Context
-	ThisApiHandler *ConnectionsApi
-	connectionId   string
-	userId         models.UserId
-}
-
-func (r ApiGetConnectionCredentialsRequest) Execute() (*models.UserConnectionCredentials, *http.Response, error) {
-	return r.ThisApiHandler.GetConnectionCredentialsExecute(r)
-}
-
-/*
-GetConnectionCredentials Retrieve user connection credentials
-
-Get the credentials for the user that were generated as part of the latest user login flow. Returns an access token that can be used with originating connection provider, based on the original scopes and approved permissions by that service.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId The connection identifier.
-	@param userId The connection user.
-	@return ApiGetConnectionCredentialsRequest
-*/
-func (a *ConnectionsApi) GetConnectionCredentials(ctx context.Context, connectionId string, userId models.UserId) ApiGetConnectionCredentialsRequest {
-	return ApiGetConnectionCredentialsRequest{
-		ThisApiHandler: a,
-		ctx:            ctx,
-		connectionId:   connectionId,
-		userId:         userId,
-	}
-}
-
-// Execute executes the request
-//
-//	@return UserConnectionCredentials
-func (a *ConnectionsApi) GetConnectionCredentialsExecute(r ApiGetConnectionCredentialsRequest) (*models.UserConnectionCredentials, *http.Response, error) {
+// GetConnectionCredentials retrieves user credentials for a connection.
+func (a *ConnectionsApi) GetConnectionCredentials(ctx context.Context, connectionId string, userId models.UserId) (*models.UserConnectionCredentials, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
@@ -377,43 +185,21 @@ func (a *ConnectionsApi) GetConnectionCredentialsExecute(r ApiGetConnectionCrede
 		localVarReturnValue *models.UserConnectionCredentials
 	)
 
-	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.GetConnectionCredentials")
+	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(ctx, "ConnectionsApi.GetConnectionCredentials")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/connections/{connectionId}/users/{userId}/credentials"
-	localVarPath = strings.Replace(localVarPath, "{"+"connectionId"+"}", url.PathEscape(parameterValueToString(r.connectionId, "connectionId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
-
+	localVarPath = strings.Replace(localVarPath, "{"+"connectionId"+"}", url.PathEscape(parameterValueToString(connectionId, "connectionId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(userId, "userId")), -1)
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.connectionId) < 1 {
-		return localVarReturnValue, nil, reportError("connectionId must have at least 1 elements")
-	}
-	if strlen(r.connectionId) > 64 {
-		return localVarReturnValue, nil, reportError("connectionId must have less than 64 elements")
-	}
 
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHeaderParams["Accept"] = "application/links+json"
 
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/links+json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.Client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.Client.prepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -430,54 +216,23 @@ func (a *ConnectionsApi) GetConnectionCredentialsExecute(r ApiGetConnectionCrede
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+	if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
+	}
+	if localVarHTTPResponse.StatusCode >= 500 {
+		return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, &GenericOpenAPIError{body: localVarBody, message: err.Error()}
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiGetConnectionsRequest struct {
-	ctx            context.Context
-	ThisApiHandler *ConnectionsApi
-}
-
-func (r ApiGetConnectionsRequest) Execute() (*models.ConnectionCollection, *http.Response, error) {
-	return r.ThisApiHandler.GetConnectionsExecute(r)
-}
-
-/*
-GetConnections List SSO connections
-
-Returns a paginated connection list for the account. Only connections the user has access to are returned.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiGetConnectionsRequest
-*/
-func (a *ConnectionsApi) GetConnections(ctx context.Context) ApiGetConnectionsRequest {
-	return ApiGetConnectionsRequest{
-		ThisApiHandler: a,
-		ctx:            ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return ConnectionCollection
-func (a *ConnectionsApi) GetConnectionsExecute(r ApiGetConnectionsRequest) (*models.ConnectionCollection, *http.Response, error) {
+// GetConnections returns a paginated list of SSO connections.
+func (a *ConnectionsApi) GetConnections(ctx context.Context) (*models.ConnectionCollection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
@@ -485,35 +240,19 @@ func (a *ConnectionsApi) GetConnectionsExecute(r ApiGetConnectionsRequest) (*mod
 		localVarReturnValue *models.ConnectionCollection
 	)
 
-	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.GetConnections")
+	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(ctx, "ConnectionsApi.GetConnections")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/connections"
-
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHeaderParams["Accept"] = "application/links+json"
 
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/links+json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.Client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.Client.prepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -530,63 +269,23 @@ func (a *ConnectionsApi) GetConnectionsExecute(r ApiGetConnectionsRequest) (*mod
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+	if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
+	}
+	if localVarHTTPResponse.StatusCode >= 500 {
+		return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, &GenericOpenAPIError{body: localVarBody, message: err.Error()}
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiUpdateConnectionRequest struct {
-	ctx            context.Context
-	ThisApiHandler *ConnectionsApi
-	connectionId   string
-	connection     *models.Connection
-}
-
-func (r ApiUpdateConnectionRequest) Connection(connection models.Connection) ApiUpdateConnectionRequest {
-	r.connection = &connection
-	return r
-}
-
-func (r ApiUpdateConnectionRequest) Execute() (*models.Connection, *http.Response, error) {
-	return r.ThisApiHandler.UpdateConnectionExecute(r)
-}
-
-/*
-UpdateConnection Update SSO connection
-
-Specify identity connection details for Authress identity aggregation.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param connectionId The connection identifier.
-	@return ApiUpdateConnectionRequest
-*/
-func (a *ConnectionsApi) UpdateConnection(ctx context.Context, connectionId string) ApiUpdateConnectionRequest {
-	return ApiUpdateConnectionRequest{
-		ThisApiHandler: a,
-		ctx:            ctx,
-		connectionId:   connectionId,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Connection
-func (a *ConnectionsApi) UpdateConnectionExecute(r ApiUpdateConnectionRequest) (*models.Connection, *http.Response, error) {
+// UpdateConnection updates an SSO connection.
+func (a *ConnectionsApi) UpdateConnection(ctx context.Context, connectionId string, connection *models.Connection) (*models.Connection, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut
 		localVarPostBody    interface{}
@@ -594,47 +293,25 @@ func (a *ConnectionsApi) UpdateConnectionExecute(r ApiUpdateConnectionRequest) (
 		localVarReturnValue *models.Connection
 	)
 
-	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ConnectionsApi.UpdateConnection")
+	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(ctx, "ConnectionsApi.UpdateConnection")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/connections/{connectionId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"connectionId"+"}", url.PathEscape(parameterValueToString(r.connectionId, "connectionId")), -1)
-
+	localVarPath = strings.Replace(localVarPath, "{"+"connectionId"+"}", url.PathEscape(parameterValueToString(connectionId, "connectionId")), -1)
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if strlen(r.connectionId) < 1 {
-		return localVarReturnValue, nil, reportError("connectionId must have at least 1 elements")
-	}
-	if strlen(r.connectionId) > 64 {
-		return localVarReturnValue, nil, reportError("connectionId must have less than 64 elements")
-	}
-	if r.connection == nil {
+	if connection == nil {
 		return localVarReturnValue, nil, reportError("connection is required and must be specified")
 	}
 
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
+	localVarHeaderParams["Content-Type"] = "application/json"
+	localVarHeaderParams["Accept"] = "application/links+json"
+	localVarPostBody = connection
 
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/links+json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.connection
-	req, err := a.Client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	req, err := a.Client.prepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
 	}
@@ -651,21 +328,16 @@ func (a *ConnectionsApi) UpdateConnectionExecute(r ApiUpdateConnectionRequest) (
 		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+	if localVarHTTPResponse.StatusCode >= 400 && localVarHTTPResponse.StatusCode < 500 {
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
+	}
+	if localVarHTTPResponse.StatusCode >= 500 {
+		return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{GenericOpenAPIError{statusCode: localVarHTTPResponse.StatusCode, body: localVarBody, message: fmt.Sprintf("Authress API: %s", localVarHTTPResponse.Status)}}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, &GenericOpenAPIError{body: localVarBody, message: err.Error()}
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil

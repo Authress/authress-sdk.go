@@ -61,7 +61,7 @@ func (a *AccessRecordsApi) CreateClaimExecute(r ApiCreateClaimRequest) (map[stri
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.CreateClaim")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/claims"
@@ -110,18 +110,22 @@ func (a *AccessRecordsApi) CreateClaimExecute(r ApiCreateClaimRequest) (map[stri
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -172,7 +176,7 @@ func (a *AccessRecordsApi) CreateRecordExecute(r ApiCreateRecordRequest) (*model
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.CreateRecord")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/records"
@@ -221,18 +225,22 @@ func (a *AccessRecordsApi) CreateRecordExecute(r ApiCreateRecordRequest) (*model
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -283,7 +291,7 @@ func (a *AccessRecordsApi) CreateRequestExecute(r ApiCreateRequestRequest) (*mod
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.CreateRequest")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/requests"
@@ -332,18 +340,22 @@ func (a *AccessRecordsApi) CreateRequestExecute(r ApiCreateRequestRequest) (*mod
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -388,7 +400,7 @@ func (a *AccessRecordsApi) DeleteRecordExecute(r ApiDeleteRecordRequest) (*http.
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.DeleteRecord")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/records/{recordId}"
@@ -439,11 +451,15 @@ func (a *AccessRecordsApi) DeleteRecordExecute(r ApiDeleteRecordRequest) (*http.
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	return localVarHTTPResponse, nil
@@ -486,7 +502,7 @@ func (a *AccessRecordsApi) DeleteRequestExecute(r ApiDeleteRequestRequest) (*htt
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.DeleteRequest")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/requests/{requestId}"
@@ -537,11 +553,15 @@ func (a *AccessRecordsApi) DeleteRequestExecute(r ApiDeleteRequestRequest) (*htt
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	return localVarHTTPResponse, nil
@@ -587,7 +607,7 @@ func (a *AccessRecordsApi) GetRecordExecute(r ApiGetRecordRequest) (*models.Acce
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.GetRecord")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/records/{recordId}"
@@ -638,18 +658,22 @@ func (a *AccessRecordsApi) GetRecordExecute(r ApiGetRecordRequest) (*models.Acce
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -722,7 +746,7 @@ func (a *AccessRecordsApi) GetRecordsExecute(r ApiGetRecordsRequest) (*models.Ac
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.GetRecords")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/records"
@@ -781,18 +805,22 @@ func (a *AccessRecordsApi) GetRecordsExecute(r ApiGetRecordsRequest) (*models.Ac
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -840,7 +868,7 @@ func (a *AccessRecordsApi) GetRequestExecute(r ApiGetRequestRequest) (*models.Ac
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.GetRequest")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/requests/{requestId}"
@@ -891,18 +919,22 @@ func (a *AccessRecordsApi) GetRequestExecute(r ApiGetRequestRequest) (*models.Ac
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -968,7 +1000,7 @@ func (a *AccessRecordsApi) GetRequestsExecute(r ApiGetRequestsRequest) (*models.
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.GetRequests")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/requests"
@@ -1024,18 +1056,22 @@ func (a *AccessRecordsApi) GetRequestsExecute(r ApiGetRequestsRequest) (*models.
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1089,7 +1125,7 @@ func (a *AccessRecordsApi) RespondToAccessRequestExecute(r ApiRespondToAccessReq
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.RespondToAccessRequest")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/requests/{requestId}"
@@ -1145,18 +1181,22 @@ func (a *AccessRecordsApi) RespondToAccessRequestExecute(r ApiRespondToAccessReq
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1214,7 +1254,7 @@ func (a *AccessRecordsApi) UpdateRecordExecute(r ApiUpdateRecordRequest) (*http.
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "AccessRecordsApi.UpdateRecord")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/records/{recordId}"
@@ -1273,11 +1313,15 @@ func (a *AccessRecordsApi) UpdateRecordExecute(r ApiUpdateRecordRequest) (*http.
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	return localVarHTTPResponse, nil

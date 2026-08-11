@@ -57,7 +57,7 @@ func (a *ResourcePermissionsApi) GetPermissionedResourceExecute(r ApiGetPermissi
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ResourcePermissionsApi.GetPermissionedResource")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/resources/{resourceUri}"
@@ -108,18 +108,22 @@ func (a *ResourcePermissionsApi) GetPermissionedResourceExecute(r ApiGetPermissi
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -164,7 +168,7 @@ func (a *ResourcePermissionsApi) GetPermissionedResourcesExecute(r ApiGetPermiss
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ResourcePermissionsApi.GetPermissionedResources")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/resources"
@@ -208,18 +212,22 @@ func (a *ResourcePermissionsApi) GetPermissionedResourcesExecute(r ApiGetPermiss
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -281,7 +289,7 @@ func (a *ResourcePermissionsApi) GetResourceUsersExecute(r ApiGetResourceUsersRe
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ResourcePermissionsApi.GetResourceUsers")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/resources/{resourceUri}/users"
@@ -341,18 +349,22 @@ func (a *ResourcePermissionsApi) GetResourceUsersExecute(r ApiGetResourceUsersRe
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarReturnValue, localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarReturnValue, localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	err = a.Client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 	if err != nil {
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
-			error: err.Error(),
+			message: err.Error(),
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -404,7 +416,7 @@ func (a *ResourcePermissionsApi) UpdatePermissionedResourceExecute(r ApiUpdatePe
 
 	localBasePath, err := a.Client.ClientConfiguration.ServerURLWithContext(r.ctx, "ResourcePermissionsApi.UpdatePermissionedResource")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{message: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/v1/resources/{resourceUri}"
@@ -460,11 +472,15 @@ func (a *ResourcePermissionsApi) UpdatePermissionedResourceExecute(r ApiUpdatePe
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
+		apiErr := GenericOpenAPIError{
+			statusCode: localVarHTTPResponse.StatusCode,
+			body:       localVarBody,
+			message:    "Authress API: " + localVarHTTPResponse.Status,
 		}
-		return localVarHTTPResponse, newErr
+		if localVarHTTPResponse.StatusCode >= 500 {
+			return localVarHTTPResponse, &ServerHttpError{apiErr}
+		}
+		return localVarHTTPResponse, &ClientHttpError{apiErr}
 	}
 
 	return localVarHTTPResponse, nil
