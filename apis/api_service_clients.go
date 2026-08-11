@@ -294,7 +294,7 @@ func (a *ServiceClientsApi) DeleteClient(ctx context.Context, clientId string) (
 }
 
 // RequestAccessKey generates an access key for a service client.
-func (a *ServiceClientsApi) RequestAccessKey(ctx context.Context, clientId string) (*models.ClientAccessKey, *http.Response, error) {
+func (a *ServiceClientsApi) RequestAccessKey(ctx context.Context, clientId string, body *models.ClientAccessKey) (*models.ClientAccessKey, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -314,7 +314,9 @@ func (a *ServiceClientsApi) RequestAccessKey(ctx context.Context, clientId strin
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	localVarHeaderParams["Content-Type"] = "application/json"
 	localVarHeaderParams["Accept"] = "application/links+json"
+	localVarPostBody = body
 
 	req, err := a.Client.prepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
