@@ -25,9 +25,15 @@ import (
 	"github.com/authress/authress-sdk.go/utilities"
 )
 
+// TokenProvider resolves a bearer token per-request.
+type TokenProvider interface {
+	GetToken(ctx context.Context) (string, error)
+}
+
 type HttpClient struct {
 	ClientConfiguration *Configuration
 	InternalClient      *http.Client
+	TokenProvider       TokenProvider
 }
 
 var (
@@ -49,7 +55,7 @@ func selectHeaderContentType(contentTypes []string) string {
 	if contains(contentTypes, "application/json") {
 		return "application/json"
 	}
-	return contentTypes[0] // use the first content type specified in 'consumes'
+	return contentTypes[0]
 }
 
 // selectHeaderAccept join all accept types and return
@@ -57,11 +63,9 @@ func selectHeaderAccept(accepts []string) string {
 	if len(accepts) == 0 {
 		return ""
 	}
-
 	if contains(accepts, "application/json") {
 		return "application/json"
 	}
-
 	return strings.Join(accepts, ",")
 }
 
@@ -77,12 +81,9 @@ func contains(haystack []string, needle string) bool {
 
 // Verify optional parameters are of the correct type.
 func typeCheckParameter(obj interface{}, expected string, name string) error {
-	// Make sure there is an object.
 	if obj == nil {
 		return nil
 	}
-
-	// Check the type is as expected.
 	if reflect.TypeOf(obj).String() != expected {
 		return fmt.Errorf("expected %s to be of type %s but received %s", name, expected, reflect.TypeOf(obj).String())
 	}
@@ -105,7 +106,6 @@ func parameterValueToString(obj interface{}, key string) string {
 }
 
 // parameterAddToHeaderOrQuery adds the provided object to the request header or url query
-// supporting deep object syntax
 func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix string, obj interface{}, collectionType string) {
 	var v = reflect.ValueOf(obj)
 	var value = ""
@@ -359,21 +359,20 @@ func (c *HttpClient) prepareRequest(
 	localVarRequest.Header.Add("User-Agent", fmt.Sprintf("Authress SDK; Go; %s; %s", version, serviceName))
 
 	if ctx != nil {
-		// add context to the request
 		localVarRequest = localVarRequest.WithContext(ctx)
+	}
 
-		// Walk through any authentication.
-
-		// AccessToken Authentication
-		if auth, ok := ctx.Value(ContextAccessToken).(string); ok {
-			localVarRequest.Header.Add("Authorization", "Bearer "+auth)
+	// Resolve token via TokenProvider
+	if c.TokenProvider != nil {
+		token, tokenErr := c.TokenProvider.GetToken(ctx)
+		if tokenErr != nil {
+			return nil, tokenErr
 		}
-
+		if token != "" {
+			localVarRequest.Header.Set("Authorization", "Bearer "+token)
+		}
 	}
 
-	for header, value := range c.ClientConfiguration.DefaultHeader {
-		localVarRequest.Header.Add(header, value)
-	}
 	return localVarRequest, nil
 }
 
@@ -416,15 +415,15 @@ func (c *HttpClient) decode(v interface{}, b []byte, contentType string) (err er
 		return nil
 	}
 	if JsonCheck.MatchString(contentType) {
-		if actualObj, ok := v.(interface{ GetActualInstance() interface{} }); ok { // oneOf, anyOf schemas
-			if unmarshalObj, ok := actualObj.(interface{ UnmarshalJSON([]byte) error }); ok { // make sure it has UnmarshalJSON defined
+		if actualObj, ok := v.(interface{ GetActualInstance() interface{} }); ok {
+			if unmarshalObj, ok := actualObj.(interface{ UnmarshalJSON([]byte) error }); ok {
 				if err = unmarshalObj.UnmarshalJSON(b); err != nil {
 					return err
 				}
 			} else {
 				return errors.New("Unknown type with GetActualInstance but no unmarshalObj.UnmarshalJSON defined")
 			}
-		} else if err = json.Unmarshal(b, v); err != nil { // simple model
+		} else if err = json.Unmarshal(b, v); err != nil {
 			return err
 		}
 		return nil
@@ -538,7 +537,6 @@ func parseCacheControl(headers http.Header) cacheControl {
 
 // CacheExpires helper function to determine remaining time before repeating a request.
 func CacheExpires(r *http.Response) time.Time {
-	// Figure out when the cache expires.
 	var expires time.Time
 	now, err := time.Parse(time.RFC1123, r.Header.Get("date"))
 	if err != nil {
@@ -571,60 +569,35 @@ func strlen(s string) int {
 
 // GenericOpenAPIError Provides access to the body, error and model on returned errors.
 type GenericOpenAPIError struct {
-	body  []byte
-	error string
-	model interface{}
+	statusCode int
+	body       []byte
+	message    string
 }
 
 // Error returns non-empty string if there was an error.
-func (e GenericOpenAPIError) Error() string {
-	return e.error
+func (e *GenericOpenAPIError) Error() string {
+	return e.message
+}
+
+// StatusCode returns the HTTP status code of the error response.
+func (e *GenericOpenAPIError) StatusCode() int {
+	return e.statusCode
 }
 
 // Body returns the raw bytes of the response
-func (e GenericOpenAPIError) Body() []byte {
+func (e *GenericOpenAPIError) Body() []byte {
 	return e.body
 }
 
-// Model returns the unpacked model of the error
-func (e GenericOpenAPIError) Model() interface{} {
-	return e.model
+// ClientHttpError represents a 4xx HTTP response (caller's problem).
+type ClientHttpError struct {
+	GenericOpenAPIError
 }
 
-// format error message using title and detail when model implements rfc7807
-func formatErrorMessage(status string, v interface{}) string {
-	str := ""
-	metaValue := reflect.ValueOf(v).Elem()
-
-	if metaValue.Kind() == reflect.Struct {
-		field := metaValue.FieldByName("Title")
-		if field != (reflect.Value{}) {
-			str = fmt.Sprintf("%s", field.Interface())
-		}
-
-		field = metaValue.FieldByName("Detail")
-		if field != (reflect.Value{}) {
-			str = fmt.Sprintf("%s (%s)", str, field.Interface())
-		}
-	}
-
-	return strings.TrimSpace(fmt.Sprintf("%s %s", status, str))
+// ServerHttpError represents a 5xx HTTP response (server problem).
+type ServerHttpError struct {
+	GenericOpenAPIError
 }
-
-// contextKeys are used to identify the type of value in the context.
-// Since these are string, it is possible to get a short description of the
-// context key for logging and debugging using key.String().
-
-type contextKey string
-
-func (c contextKey) String() string {
-	return "auth " + string(c)
-}
-
-var (
-	// ContextAccessToken takes a string oauth2 access token as authentication for the request.
-	ContextAccessToken = contextKey("accesstoken")
-)
 
 // ServerVariable stores the information about a server variable
 type ServerVariable struct {
@@ -635,12 +608,11 @@ type ServerVariable struct {
 
 // Configuration stores the configuration of the API client
 type Configuration struct {
-	Version       string            `json:"version,omitempty"`
-	Host          string            `json:"host,omitempty"`
-	Scheme        string            `json:"scheme,omitempty"`
-	DefaultHeader map[string]string `json:"defaultHeader,omitempty"`
-	Debug         bool              `json:"debug,omitempty"`
-	UserAgent     string            `json:"userAgent,omitempty"`
+	Version   string `json:"version,omitempty"`
+	Host      string `json:"host,omitempty"`
+	Scheme    string `json:"scheme,omitempty"`
+	Debug     bool   `json:"debug,omitempty"`
+	UserAgent string `json:"userAgent,omitempty"`
 }
 
 // ServerURLWithContext returns a new server URL given an endpoint
