@@ -314,9 +314,12 @@ func (a *ServiceClientsApi) RequestAccessKey(ctx context.Context, clientId strin
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	localVarHeaderParams["Content-Type"] = "application/json"
 	localVarHeaderParams["Accept"] = "application/links+json"
-	localVarPostBody = body
+	// The API rejects readOnly properties and unknown keys, so the request is narrower than the model that also serves responses.
+	if requestBody := accessKeyRequestBody(body); requestBody != nil {
+		localVarHeaderParams["Content-Type"] = "application/json"
+		localVarPostBody = requestBody
+	}
 
 	req, err := a.Client.prepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
@@ -348,6 +351,23 @@ func (a *ServiceClientsApi) RequestAccessKey(ctx context.Context, clientId strin
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+func accessKeyRequestBody(body *models.ClientAccessKey) map[string]interface{} {
+	if body == nil {
+		return nil
+	}
+	requestBody := map[string]interface{}{}
+	if body.PublicKey.IsSet() {
+		requestBody["publicKey"] = body.PublicKey.Get()
+	}
+	if body.Algorithm.IsSet() {
+		requestBody["algorithm"] = body.Algorithm.Get()
+	}
+	if len(requestBody) == 0 {
+		return nil
+	}
+	return requestBody
 }
 
 // DeleteAccessKey deletes an access key for a service client.
