@@ -3,6 +3,7 @@ package accesskey
 import (
 	"context"
 	"crypto/ed25519"
+	"crypto/x509"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
@@ -40,19 +41,14 @@ func NewTokenProvider(accessKey string, authressCustomDomain ...string) authress
 	accountId := parts[2]
 	keyData := parts[3]
 
-	seed, err := base64.RawURLEncoding.DecodeString(keyData)
+	// Authress issues the key segment as standard base64, newer keys use base64url, so both alphabets are normalized to base64url before decoding.
+	normalizedKeyData := strings.TrimRight(strings.NewReplacer("+", "-", "/", "_").Replace(keyData), "=")
+	decodedKey, err := base64.RawURLEncoding.DecodeString(normalizedKeyData)
 	if err != nil {
-		seed, err = base64.URLEncoding.DecodeString(keyData)
-		if err != nil {
-			panic(fmt.Sprintf("accesskey.NewTokenProvider: failed to decode private key: %v", err))
-		}
+		panic(fmt.Sprintf("accesskey.NewTokenProvider: failed to decode private key: %v", err))
 	}
 
-	if len(seed) != ed25519.SeedSize {
-		panic(fmt.Sprintf("accesskey.NewTokenProvider: decoded key must be %d bytes, got %d", ed25519.SeedSize, len(seed)))
-	}
-
-	privateKey := ed25519.NewKeyFromSeed(seed)
+	privateKey := privateKeyFromDecodedKey(decodedKey)
 
 	issuerUrl := fmt.Sprintf("https://%s.api.authress.io", accountId)
 	if len(authressCustomDomain) > 0 && authressCustomDomain[0] != "" {
@@ -73,6 +69,22 @@ func NewTokenProvider(accessKey string, authressCustomDomain ...string) authress
 		issuerUrl:  issuerUrl,
 		clock:      time.Now,
 	}
+}
+
+// privateKeyFromDecodedKey accepts the PKCS8 DER that the Authress API issues in every access key, and the bare 32 byte Ed25519 seed that earlier versions of this provider required.
+func privateKeyFromDecodedKey(decodedKey []byte) ed25519.PrivateKey {
+	if len(decodedKey) == ed25519.SeedSize {
+		return ed25519.NewKeyFromSeed(decodedKey)
+	}
+	parsedKey, err := x509.ParsePKCS8PrivateKey(decodedKey)
+	if err != nil {
+		panic(fmt.Sprintf("accesskey.NewTokenProvider: decoded key must be a %d byte Ed25519 seed or PKCS8 DER, got %d bytes that are not PKCS8: %v", ed25519.SeedSize, len(decodedKey), err))
+	}
+	ed25519Key, isEd25519 := parsedKey.(ed25519.PrivateKey)
+	if !isEd25519 {
+		panic(fmt.Sprintf("accesskey.NewTokenProvider: the PKCS8 private key must be Ed25519, got %T", parsedKey))
+	}
+	return ed25519Key
 }
 
 func (p *accessKeyTokenProvider) GetToken(_ context.Context) (string, error) {

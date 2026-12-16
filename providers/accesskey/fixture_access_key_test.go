@@ -2,9 +2,14 @@ package accesskey
 
 import (
 	"context"
+	"crypto/ecdsa"
 	"crypto/ed25519"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/x509"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"os"
 	"strings"
 	"testing"
@@ -199,19 +204,76 @@ func TestFixtureAccessKey_TokenIsCachedUntilWithinOneHourOfExpiry(t *testing.T) 
 	assert.Equal(t, float64(now.Unix()), regeneratedPayload["iat"])
 }
 
-func TestNewTokenProvider_WrongSeedLengthPanicsWithDecodedLengthMessage(t *testing.T) {
-	cases := map[string]struct {
-		seedBytes int
-		message   string
-	}{
-		"31 bytes, one short": {31, "accesskey.NewTokenProvider: decoded key must be 32 bytes, got 31"},
-		"33 bytes, one long":  {33, "accesskey.NewTokenProvider: decoded key must be 32 bytes, got 33"},
-		"zero bytes":          {0, "accesskey.NewTokenProvider: decoded key must be 32 bytes, got 0"},
+func TestNewTokenProvider_KeyThatIsNeitherASeedNorPkcs8PanicsWithTheDecodedLength(t *testing.T) {
+	cases := map[string]int{
+		"31 bytes, one short of a seed":    31,
+		"33 bytes, one longer than a seed": 33,
+		"zero bytes":                       0,
 	}
-	for name, c := range cases {
+	for name, keyBytes := range cases {
 		t.Run(name, func(t *testing.T) {
-			accessKey := "sc_fixture.sc-ed-1.acc_fixture." + base64.RawURLEncoding.EncodeToString(make([]byte, c.seedBytes))
-			assert.PanicsWithValue(t, c.message, func() { NewTokenProvider(accessKey) })
+			accessKey := "sc_fixture.sc-ed-1.acc_fixture." + base64.RawURLEncoding.EncodeToString(make([]byte, keyBytes))
+			assert.PanicsWithValue(t,
+				fmt.Sprintf("accesskey.NewTokenProvider: decoded key must be a 32 byte Ed25519 seed or PKCS8 DER, got %d bytes that are not PKCS8: %v", keyBytes, pkcs8ParseError(make([]byte, keyBytes))),
+				func() { NewTokenProvider(accessKey) })
+		})
+	}
+}
+
+func pkcs8ParseError(der []byte) error {
+	_, err := x509.ParsePKCS8PrivateKey(der)
+	return err
+}
+
+func TestNewTokenProvider_Pkcs8KeyThatIsNotEd25519Panics(t *testing.T) {
+	ecKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	require.NoError(t, err)
+	der, err := x509.MarshalPKCS8PrivateKey(ecKey)
+	require.NoError(t, err)
+
+	assert.PanicsWithValue(t,
+		"accesskey.NewTokenProvider: the PKCS8 private key must be Ed25519, got *ecdsa.PrivateKey",
+		func() { NewTokenProvider("sc_fixture.sc-ed-1.acc_fixture." + base64.StdEncoding.EncodeToString(der)) })
+}
+
+func TestNewTokenProvider_KeySegmentThatIsNotBase64Panics(t *testing.T) {
+	assert.PanicsWithValue(t,
+		"accesskey.NewTokenProvider: failed to decode private key: illegal base64 data at input byte 3",
+		func() { NewTokenProvider("sc_fixture.sc-ed-1.acc_fixture.not!base64") })
+}
+
+func verifiesAgainstFixturePublicJwk(t *testing.T, token string, fixture fixtureServiceClientAccessKey) bool {
+	t.Helper()
+	parts := strings.Split(token, ".")
+	require.Len(t, parts, 3)
+	jwkX, err := base64.RawURLEncoding.DecodeString(fixture.PublicJwk.X)
+	require.NoError(t, err)
+	signature, err := base64.RawURLEncoding.DecodeString(parts[2])
+	require.NoError(t, err)
+	return ed25519.Verify(ed25519.PublicKey(jwkX), []byte(parts[0]+"."+parts[1]), signature)
+}
+
+func TestNewTokenProvider_FixtureAccessKeyInEveryKeySegmentEncodingSignsATokenTheFixtureJwkVerifies(t *testing.T) {
+	fixture := loadServiceClientFixture(t)
+	segments := strings.SplitN(fixture.AccessKey, ".", 4)
+	require.Contains(t, segments[3], "+", "the fixture key segment must contain a character that differs between the base64 alphabets")
+	der, err := base64.StdEncoding.DecodeString(segments[3])
+	require.NoError(t, err)
+
+	cases := map[string]string{
+		"standard base64 with padding, as the server issues it": base64.StdEncoding.EncodeToString(der),
+		"standard base64 without padding":                       base64.RawStdEncoding.EncodeToString(der),
+		"base64url with padding":                                base64.URLEncoding.EncodeToString(der),
+		"base64url without padding":                             base64.RawURLEncoding.EncodeToString(der),
+	}
+	for name, keySegment := range cases {
+		t.Run(name, func(t *testing.T) {
+			provider := NewTokenProvider(strings.Join([]string{segments[0], segments[1], segments[2], keySegment}, ".")).(*accessKeyTokenProvider)
+			provider.clock = func() time.Time { return fixtureNow }
+
+			token, err := provider.GetToken(context.Background())
+			require.NoError(t, err)
+			assert.True(t, verifiesAgainstFixturePublicJwk(t, token, fixture))
 		})
 	}
 }
@@ -222,12 +284,14 @@ func TestNewTokenProvider_FewerThanFourSegmentsPanics(t *testing.T) {
 		func() { NewTokenProvider("sc_fixture.sc-ed-1.acc_fixture") })
 }
 
-func TestWillChangeInPhase1_NewTokenProviderPanicsOnTheFixturePkcs8AccessKeyBecauseStandardBase64IsNotBase64Url(t *testing.T) {
+func TestNewTokenProvider_FixtureAccessKeyExactlyAsIssuedSignsATokenTheFixtureJwkVerifies(t *testing.T) {
 	fixture := loadServiceClientFixture(t)
+	provider := NewTokenProvider(fixture.AccessKey).(*accessKeyTokenProvider)
+	provider.clock = func() time.Time { return fixtureNow }
 
-	assert.PanicsWithValue(t,
-		"accesskey.NewTokenProvider: failed to decode private key: illegal base64 data at input byte 51",
-		func() { NewTokenProvider(fixture.AccessKey) })
+	token, err := provider.GetToken(context.Background())
+	require.NoError(t, err)
+	assert.True(t, verifiesAgainstFixturePublicJwk(t, token, fixture))
 }
 
 func TestNewTokenProvider_AcceptsPaddedBase64UrlSeedThroughUrlEncodingFallback(t *testing.T) {
