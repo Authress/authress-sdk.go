@@ -16,6 +16,8 @@ var _ utilities.MappedNullable = &ClientAccessKey{}
 type ClientAccessKey struct {
 	// The unique ID of the client.
 	KeyId *string `json:"keyId,omitempty"`
+	// The unique ID of the service client the access key belongs to.
+	ClientId *string `json:"clientId,omitempty"`
 	// Specify a public key on access key creation to bring your own private key. When left blank, Authress will automatically generate a private and public key pair and then return the private key as part of the request. This property holds the public key.
 	PublicKey utilities.NullableString `json:"publicKey,omitempty"`
 	// The signing algorithm of the key. When specifying a `publicKey` this is optional, when it is not specified it is determined from the key: Ed25519 keys are EdDSA and RSA keys are RS512. Keys that Authress generates are always EdDSA.
@@ -76,6 +78,38 @@ func (o *ClientAccessKey) HasKeyId() bool {
 // SetKeyId gets a reference to the given string and assigns it to the KeyId field.
 func (o *ClientAccessKey) SetKeyId(v string) {
 	o.KeyId = &v
+}
+
+// GetClientId returns the ClientId field value if set, zero value otherwise.
+func (o *ClientAccessKey) GetClientId() string {
+	if o == nil || utilities.IsNil(o.ClientId) {
+		var ret string
+		return ret
+	}
+	return *o.ClientId
+}
+
+// GetClientIdOk returns a tuple with the ClientId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientAccessKey) GetClientIdOk() (*string, bool) {
+	if o == nil || utilities.IsNil(o.ClientId) {
+		return nil, false
+	}
+	return o.ClientId, true
+}
+
+// HasClientId returns a boolean if a field has been set.
+func (o *ClientAccessKey) HasClientId() bool {
+	if o != nil && !utilities.IsNil(o.ClientId) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientId gets a reference to the given string and assigns it to the ClientId field.
+func (o *ClientAccessKey) SetClientId(v string) {
+	o.ClientId = &v
 }
 
 // GetPublicKey returns the PublicKey field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -272,6 +306,9 @@ func (o ClientAccessKey) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !utilities.IsNil(o.KeyId) {
 		toSerialize["keyId"] = o.KeyId
+	}
+	if !utilities.IsNil(o.ClientId) {
+		toSerialize["clientId"] = o.ClientId
 	}
 	if o.PublicKey.IsSet() {
 		toSerialize["publicKey"] = o.PublicKey.Get()

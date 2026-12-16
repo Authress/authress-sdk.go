@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **KeyId** | Pointer to **string** | The unique ID of the client. | [optional] [readonly] 
+**ClientId** | Pointer to **string** | The unique ID of the service client the access key belongs to. | [optional] [readonly] 
 **PublicKey** | Pointer to **NullableString** | Specify a public key on access key creation to bring your own private key. When left blank, Authress will automatically generate a private and public key pair and then return the private key as part of the request. This property holds the public key. | [optional] 
 **Algorithm** | Pointer to **NullableString** | The signing algorithm of the key. When specifying a &#x60;publicKey&#x60; this is optional, when it is not specified it is determined from the key: Ed25519 keys are EdDSA and RSA keys are RS512. Keys that Authress generates are always EdDSA. | [optional] 
 **GenerationDate** | Pointer to **time.Time** |  | [optional] [readonly] 
@@ -54,6 +55,31 @@ SetKeyId sets KeyId field to given value.
 `func (o *ClientAccessKey) HasKeyId() bool`
 
 HasKeyId returns a boolean if a field has been set.
+
+### GetClientId
+
+`func (o *ClientAccessKey) GetClientId() string`
+
+GetClientId returns the ClientId field if non-nil, zero value otherwise.
+
+### GetClientIdOk
+
+`func (o *ClientAccessKey) GetClientIdOk() (*string, bool)`
+
+GetClientIdOk returns a tuple with the ClientId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClientId
+
+`func (o *ClientAccessKey) SetClientId(v string)`
+
+SetClientId sets ClientId field to given value.
+
+### HasClientId
+
+`func (o *ClientAccessKey) HasClientId() bool`
+
+HasClientId returns a boolean if a field has been set.
 
 ### GetPublicKey
 
