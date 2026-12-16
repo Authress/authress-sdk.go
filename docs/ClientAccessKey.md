@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **KeyId** | Pointer to **string** | The unique ID of the client. | [optional] [readonly] 
 **PublicKey** | Pointer to **NullableString** | Specify a public key on access key creation to bring your own private key. When left blank, Authress will automatically generate a private and public key pair and then return the private key as part of the request. This property holds the public key. | [optional] 
+**Algorithm** | Pointer to **NullableString** | The signing algorithm of the key. When specifying a &#x60;publicKey&#x60; this is optional, when it is not specified it is determined from the key: Ed25519 keys are EdDSA and RSA keys are RS512. Keys that Authress generates are always EdDSA. | [optional] 
 **GenerationDate** | Pointer to **time.Time** |  | [optional] [readonly] 
 **ClientSecret** | Pointer to **string** | The unencoded OAuth client secret used with the OAuth endpoints to request a JWT using the &#x60;client_credentials&#x60; grant type. Pass the clientId and the clientSecret to the documented /tokens endpoint. | [optional] [readonly] 
 **AccessKey** | Pointer to **string** | An encoded access key which contains identifying information for client access token creation. For direct use with the Authress SDKs. This private access key must be saved on first creation as it is discarded afterwards. Authress only saves the corresponding public key to verify the private access key. | [optional] [readonly] 
@@ -89,6 +90,41 @@ HasPublicKey returns a boolean if a field has been set.
 `func (o *ClientAccessKey) UnsetPublicKey()`
 
 UnsetPublicKey ensures that no value is present for PublicKey, not even an explicit nil
+### GetAlgorithm
+
+`func (o *ClientAccessKey) GetAlgorithm() string`
+
+GetAlgorithm returns the Algorithm field if non-nil, zero value otherwise.
+
+### GetAlgorithmOk
+
+`func (o *ClientAccessKey) GetAlgorithmOk() (*string, bool)`
+
+GetAlgorithmOk returns a tuple with the Algorithm field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAlgorithm
+
+`func (o *ClientAccessKey) SetAlgorithm(v string)`
+
+SetAlgorithm sets Algorithm field to given value.
+
+### HasAlgorithm
+
+`func (o *ClientAccessKey) HasAlgorithm() bool`
+
+HasAlgorithm returns a boolean if a field has been set.
+
+### SetAlgorithmNil
+
+`func (o *ClientAccessKey) SetAlgorithmNil()`
+
+ SetAlgorithmNil sets the value for Algorithm to be an explicit nil
+
+### UnsetAlgorithm
+`func (o *ClientAccessKey) UnsetAlgorithm()`
+
+UnsetAlgorithm ensures that no value is present for Algorithm, not even an explicit nil
 ### GetGenerationDate
 
 `func (o *ClientAccessKey) GetGenerationDate() time.Time`

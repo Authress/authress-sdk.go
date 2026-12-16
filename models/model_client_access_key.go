@@ -17,7 +17,9 @@ type ClientAccessKey struct {
 	// The unique ID of the client.
 	KeyId *string `json:"keyId,omitempty"`
 	// Specify a public key on access key creation to bring your own private key. When left blank, Authress will automatically generate a private and public key pair and then return the private key as part of the request. This property holds the public key.
-	PublicKey      utilities.NullableString `json:"publicKey,omitempty"`
+	PublicKey utilities.NullableString `json:"publicKey,omitempty"`
+	// The signing algorithm of the key. When specifying a `publicKey` this is optional, when it is not specified it is determined from the key: Ed25519 keys are EdDSA and RSA keys are RS512. Keys that Authress generates are always EdDSA.
+	Algorithm      utilities.NullableString `json:"algorithm,omitempty"`
 	GenerationDate *time.Time               `json:"generationDate,omitempty"`
 	// The unencoded OAuth client secret used with the OAuth endpoints to request a JWT using the `client_credentials` grant type. Pass the clientId and the clientSecret to the documented /tokens endpoint.
 	ClientSecret *string `json:"clientSecret,omitempty"`
@@ -117,6 +119,49 @@ func (o *ClientAccessKey) SetPublicKeyNil() {
 // UnsetPublicKey ensures that no value is present for PublicKey, not even an explicit nil
 func (o *ClientAccessKey) UnsetPublicKey() {
 	o.PublicKey.Unset()
+}
+
+// GetAlgorithm returns the Algorithm field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ClientAccessKey) GetAlgorithm() string {
+	if o == nil || utilities.IsNil(o.Algorithm.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Algorithm.Get()
+}
+
+// GetAlgorithmOk returns a tuple with the Algorithm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ClientAccessKey) GetAlgorithmOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Algorithm.Get(), o.Algorithm.IsSet()
+}
+
+// HasAlgorithm returns a boolean if a field has been set.
+func (o *ClientAccessKey) HasAlgorithm() bool {
+	if o != nil && o.Algorithm.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAlgorithm gets a reference to the given NullableString and assigns it to the Algorithm field.
+func (o *ClientAccessKey) SetAlgorithm(v string) {
+	o.Algorithm.Set(&v)
+}
+
+// SetAlgorithmNil sets the value for Algorithm to be an explicit nil
+func (o *ClientAccessKey) SetAlgorithmNil() {
+	o.Algorithm.Set(nil)
+}
+
+// UnsetAlgorithm ensures that no value is present for Algorithm, not even an explicit nil
+func (o *ClientAccessKey) UnsetAlgorithm() {
+	o.Algorithm.Unset()
 }
 
 // GetGenerationDate returns the GenerationDate field value if set, zero value otherwise.
@@ -230,6 +275,9 @@ func (o ClientAccessKey) ToMap() (map[string]interface{}, error) {
 	}
 	if o.PublicKey.IsSet() {
 		toSerialize["publicKey"] = o.PublicKey.Get()
+	}
+	if o.Algorithm.IsSet() {
+		toSerialize["algorithm"] = o.Algorithm.Get()
 	}
 	if !utilities.IsNil(o.GenerationDate) {
 		toSerialize["generationDate"] = o.GenerationDate
